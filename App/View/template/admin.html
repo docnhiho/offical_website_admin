@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+    <head>
+        <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+        <title>{{title}}</title>
+
+        <!-- For indentify properties -->
+        <meta name="title" content="{{title}}"/>
+
+        <!-- For display properties -->
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <meta name="theme-color" content="#d2c5ff" />
+
+
+        <!-- For assets -->
+        <base href="{{baseurl}}">
+        {{data.css|html}}
+
+        <link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
+    </head>
+    <body class="mainbody">
+        <div id="bodyloading-affect-box">
+            <div id="bodyloading-affect-icon"></div>
+        </div>
+        <header>
+            <div class="bg-linear-opacity">
+                <div class="max-width-page">
+                    <div class="admin-header-main">
+                        <img class="logo" src="../../../assets/img/system/liviLogo.png" alt="">
+                        <div class="right-cta">
+                            <input type="button" id="cta" value="Go to live website "></input>
+                            <div class="divider"></div>
+                            <div class="avatar-block">
+                                <div class="shape">
+                                </div>
+                                <div class="info">
+                                    <p>Chi Pham</p>
+                                    <p style="color: #BDBDBD;">Content Creator</p>
+                                </div>
+                            </div>
+                            <div class="chevrin-down">
+                                <img src="../../../assets/img/system/Chevron down.svg" alt="">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </header>
+
+
+        <div class="main">
+            <div class="admin-page">
+                <div class="max-width-page">
+                    <div class="admin-main">
+                        <div class="admin-navi-left">
+                            <div class="admin-navi-left-fix-minheight padding-bottom-3">
+                                <div class="admin-navi-left-content">
+                                    {{nav|html}}
+                                </div>
+                                <div class="clear_both"></div>
+                            </div>
+                        </div>
+                        <div class="admin-content">
+                            {{content|html}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <div class="max-width-page">
+                <div class="footer-copyRight">
+                    <div class="footer-copyRight-theLine">
+                        <div class="footer-copyRight-line-1"></div>
+                        <div class="footer-copyRight-square">
+                            <div class="footer-copyRight-square-2"></div>
+                        </div>
+                        <div class="footer-copyRight-line-2"></div>
+                    </div>
+                    <p class="footer-copyRight-content">&copy; {{year}} - {{author}} </p>
+                </div>
+            </div>
+        </footer>
+        <div id="dialogs"></div>
+        <div id="showMsg-main"></div>
+        <div 
+            class="hide" 
+            id="pageSetting"></div>
+        {{data.js_body_end|html}}
+    </body>
+</html>

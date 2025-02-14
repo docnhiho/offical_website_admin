@@ -1,0 +1,60 @@
+<!-- <div class="login-page">
+    <div class="login-mainContent">
+        <div class="logIn-form logIn-form-bg">
+
+            <h2 class="single-Title">{{user.logInTitle||trans}}</h2>
+
+            <form action="javascript:void(0)" class="margin-top-5 logIn-form-main" method="post">
+                <input type="text" placeholder="{{user.logInUsername||trans}}" class="margin-bottom-3" id="login-page-username"
+                       required>
+                <input type="password" placeholder="{{user.logInPassword||trans}}" class="margin-bottom-3" id="login-page-password"
+                       required>
+                <span class="myicon myicon-eye showPw"></span>
+                <button type="submit" class="btn login-btn margin-vertical-3">{{user.logIn||trans}}</button>
+                <span class="login-forgetPassword">{{user.logInForgetPwBtn||trans}}</span>
+            </form>
+        </div>
+        <div class="login-transRegister logIn-form-bg">
+            <p>{{user.logInTransRegisterTitle||trans}}</p>
+            <div class="btn textColor-white margin-vertical-3"><a href="user\register">{{user.register||trans}}</a></div>
+        </div>
+    </div>
+    <div class='hide' id='login-page-redirect' data-rdr='{{redirect_login}}'></div>
+</div>  -->
+
+<div class="login-page">
+    <div class="img">
+        <img src="../../../../assets/img/page/user/register/Login.png" alt="">
+    </div>
+    <div class="mainContent login-mainContent">
+        <form class="formLog logIn-form-main" action="javascript:void(0)" method="post">
+            <p class="textTitle"> Welcome back,</p>
+            <div class="formTitle">
+                <p class="titleForm">Account ID</p>
+                <input type="text" placeholder="Enter your username" id="login-page-username">
+            </div>
+            <div class="formTitle">
+                <p class="titleForm">Password</p>
+                <input type="password" placeholder="Enter your password" id="login-page-password">
+                
+            </div>
+            <div class="formTitle">
+                <span>
+                    <input type="checkbox" name="" id="">
+                    <span>Remember me</span>
+                </span>
+                <span style="float: right;">
+                    Forgot password?
+                </span>
+            </div>
+            <div class="formTitle">
+                <!-- <input class="btnSummit" type="button" value="Log in"> -->
+                <button type="submit" class="btnSummit btn login-btn margin-vertical-3">Log in</button>
+            </div>
+        </form>
+        <div class="account">
+            <p>Don't have an account? </p>
+            <a href="#" class="register"> Register now!</a>
+        </div>
+    </div>
+</div>

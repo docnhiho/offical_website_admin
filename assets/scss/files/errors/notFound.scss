@@ -1,0 +1,285 @@
+@import "../../_common.scss";
+
+$col-sky-top: #4682B4;
+$col-sky-bottom: #1A2B6D;
+$col-blood: #dd4040;
+$col-ground: #f6f9fa;
+$col-fg: #5d7399;
+
+@mixin trees($direction, $size) {
+    $shadow: ();
+
+    @for $i from 1 through 16 {
+        $space: $size * 1.2;
+        $rand:  (random(20)*0.1 - 1) * 50px;
+        $shadow: append($shadow, ($direction * $i * $space + $rand) (($direction * -$i * $space) + $rand) 15px lighten($col-fg, random(20) + 10%), comma);
+    }
+
+    box-shadow: $shadow;
+}
+
+.notfound-content {
+    height: 100%;
+    min-height: 650px;
+    position: relative;
+    font-family: 'Dosis', sans-serif;
+    font-size: 32px;
+    font-weight: 500;
+    color: #000;
+    z-index: 1;
+    overflow: hidden;
+
+    &:after{
+        content: "";
+        background-color: mix($col-sky-top, $col-sky-bottom);
+        background-image: linear-gradient(to bottom, $col-sky-top 0%, $col-sky-bottom 100%);
+        opacity: 0.4;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        right: 0;
+        position: absolute;
+        z-index: -1;
+    }
+
+    .notfound-snow {
+        position: absolute;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        z-index: 20;
+    }
+    .notfound-main-text {
+        padding: 20px 20px 0 20px;
+        text-align: center;
+        font-size: 40px;
+
+        .notfound-home-link {
+            font-size: 0.6em;
+            color: darken($main-color-blue, 30%);
+            text-decoration: none;
+            border-bottom: 1px dashed transparentize($col-fg, 0.5);
+            &:hover {
+                color: #000;
+            }
+        }
+    }
+
+    .notfound-ground {
+        height: 160px;
+        width: 100%;
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        background: $col-ground;
+        box-shadow: 0 0 10px 10px $col-ground;
+
+        $treeSize: 250px;
+        &:before, &:after {
+
+            // Trees
+            content: '';
+            display: block;
+            width: $treeSize;
+            height: $treeSize;
+            position: absolute;
+            top: -$treeSize * 0.25;
+
+            z-index: -1;
+            background: transparent;
+            transform: scaleX(0.2) rotate(45deg);
+        }
+
+        &:after {
+            left: 50%;
+            margin-left: -$treeSize * 0.666666667;
+            @include trees(-1, $treeSize);
+        }
+
+        &:before {
+            right: 50%;
+            margin-right: -$treeSize * 0.666666667;
+            @include trees(1, $treeSize);
+        }
+
+        .notfound-mound {
+            margin-top: -105px;
+            font-weight: 800;
+            font-size: 180px;
+            text-align: center;
+            color: $col-blood;
+            pointer-events: none;
+
+            $from-top: 50px;
+
+            &:before {
+                $w: 600px;
+                $h: 200px;
+
+                content: '';
+                display: block;
+                width: $w;
+                height: $h;
+                position: absolute;
+                left: 50%;
+                margin-left: -$w*0.5;
+                top: $from-top;
+                z-index: 1;
+
+                border-radius: 100%;
+                background-color: $col-sky-bottom;
+                background-image: linear-gradient(to bottom, lighten($col-sky-top, 10%), $col-ground 60px);
+            }
+
+            &:after {
+                // Blood
+                $w: 28px;
+                $h: 6px;
+                content: '';
+                display: block;
+                width: $w;
+                height: $h;
+                position: absolute;
+                left: 50%;
+                margin-left: - 150px;
+                top: $from-top + 18px;
+
+                z-index: 2;
+                background: $col-blood;
+                border-radius: 100%;
+                transform: rotate(-15deg);
+                box-shadow: -($w * 2) ($h * 2) 0 1px $col-blood, -($w * 4.5) ($h) 0 2px $col-blood, -($w * 7) ($h * 4) 0 3px $col-blood
+            }
+            .notfound-mound-text {
+                transform: rotate(6deg);
+            }
+            .notfound-mound-spade {
+                display: block;
+                width: 35px;
+                height: 30px;
+                position: absolute;
+                right: 50%;
+                top: 42%;
+                margin-right: -250px;
+                z-index: 0;
+                transform: rotate(35deg);
+                background: $col-blood;
+
+                &:before,
+                    &:after {
+                    content: '';
+                    display: block;
+                    position: absolute;
+                }
+
+                &:before {
+                    width: 40%;
+                    height: 30px;
+                    bottom: 98%;
+                    left: 50%;
+                    margin-left: -20%;
+
+                    background: $col-blood;
+                }
+
+                &:after {
+                    width: 100%;
+                    height: 30px;
+                    top: -55px;
+                    left: 0%;
+                    box-sizing: border-box;
+
+                    border: 10px solid $col-blood;
+                    border-radius: 4px 4px 20px 20px;
+                }
+            }
+        }
+    }
+}
+
+@include responsiveMax(768px){
+    .notfound-content{
+        min-height: 600px;
+        .notfound-main-text{
+            .notfound-noticeMsg{
+                font-size: 36px;
+            }
+        }
+        .notfound-ground{
+            .notfound-mound {
+                margin-top: -55px;
+                font-size: 120px;
+                .notfound-mound-spade {
+                    top: 27%;
+                    margin-right: -160px;
+                }
+            }
+        }
+    }
+}
+@include responsiveMax(425px) {
+    .notfound-content{
+        .notfound-main-text{
+            .notfound-exclamatory{
+                font-size: 48px;
+            }
+            .notfound-noticeMsg{
+                font-size: 30px;
+            }
+        }
+
+        .notfound-ground{
+            .notfound-mound {
+                margin-top: -20px;
+                font-size: 80px;
+
+                .notfound-mound-spade {
+                    top: 30%;
+                    margin-right: -135px;
+                    width: 21px;
+                    height: 18px;
+                    &:before {
+                        height: 21px;
+                        top: -20px;
+                    }
+
+                    &:after {
+                        height: 20px;
+                        top: -38px;
+                        border: 7px solid #dd4040;
+                    }
+                }
+            }
+        }
+    }
+}
+
+@include responsiveMax(375px) {
+    .notfound-content{
+        .notfound-ground{
+            .notfound-mound {
+                margin-top: 0px;
+                font-size: 60px;
+
+                .notfound-mound-spade {
+                    top: 30%;
+                    margin-right: -100px;
+                    width: 14px;
+                    height: 12px;
+
+                    &:before {
+                        height: 14px;
+                        top: -13px;
+                    }
+
+                    &:after {
+                        height: 16px;
+                        top: -27px;
+                        left: 0px;
+                        border: 5px solid #dd4040;
+                    }
+                }
+            }
+        }
+    }
+}

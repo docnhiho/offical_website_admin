@@ -1,0 +1,214 @@
+.notfound-content {
+  height: 100%;
+  min-height: 650px;
+  position: relative;
+  font-family: "Dosis", sans-serif;
+  font-size: 32px;
+  font-weight: 500;
+  color: #000;
+  z-index: 1;
+  overflow: hidden;
+}
+.notfound-content:after {
+  content: "";
+  background-color: #305791;
+  background-image: linear-gradient(to bottom, #4682B4 0%, #1A2B6D 100%);
+  opacity: 0.4;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  position: absolute;
+  z-index: -1;
+}
+.notfound-content .notfound-snow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 20;
+}
+.notfound-content .notfound-main-text {
+  padding: 20px 20px 0 20px;
+  text-align: center;
+  font-size: 40px;
+}
+.notfound-content .notfound-main-text .notfound-home-link {
+  font-size: 0.6em;
+  color: #003dc2;
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(93, 115, 153, 0.5);
+}
+.notfound-content .notfound-main-text .notfound-home-link:hover {
+  color: #000;
+}
+.notfound-content .notfound-ground {
+  height: 160px;
+  width: 100%;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  background: #f6f9fa;
+  box-shadow: 0 0 10px 10px #f6f9fa;
+}
+.notfound-content .notfound-ground:before, .notfound-content .notfound-ground:after {
+  content: "";
+  display: block;
+  width: 250px;
+  height: 250px;
+  position: absolute;
+  top: -62.5px;
+  z-index: -1;
+  background: transparent;
+  transform: scaleX(0.2) rotate(45deg);
+}
+.notfound-content .notfound-ground:after {
+  left: 50%;
+  margin-left: -166.66666675px;
+  box-shadow: -345px 255px 15px #a1aec6, -570px 630px 15px #a4b1c8, -900px 900px 15px #8e9eba, -1245px 1155px 15px #a7b4c9, -1545px 1455px 15px #9aa9c2, -1810px 1790px 15px #9aa9c2, -2140px 2060px 15px #7e90b0, -2365px 2435px 15px #8e9eba, -2705px 2695px 15px #94a3be, -3025px 2975px 15px #9aa9c2, -3290px 3310px 15px #a7b4c9, -3555px 3645px 15px #a7b4c9, -3945px 3855px 15px #b4bed1, -4235px 4165px 15px #9dabc4, -4500px 4500px 15px #97a6c0, -4805px 4795px 15px #b4bed1;
+}
+.notfound-content .notfound-ground:before {
+  right: 50%;
+  margin-right: -166.66666675px;
+  box-shadow: 275px -325px 15px #97a6c0, 585px -615px 15px #8193b2, 880px -920px 15px #a1aec6, 1190px -1210px 15px #bac4d5, 1540px -1460px 15px #9dabc4, 1815px -1785px 15px #a7b4c9, 2090px -2110px 15px #aab6cb, 2400px -2400px 15px #9aa9c2, 2745px -2655px 15px #8193b2, 3000px -3000px 15px #a4b1c8, 3260px -3340px 15px #7e90b0, 3620px -3580px 15px #91a1bc, 3885px -3915px 15px #a7b4c9, 4250px -4150px 15px #b0bccf, 4485px -4515px 15px #97a6c0, 4830px -4770px 15px #bac4d5;
+}
+.notfound-content .notfound-ground .notfound-mound {
+  margin-top: -105px;
+  font-weight: 800;
+  font-size: 180px;
+  text-align: center;
+  color: #dd4040;
+  pointer-events: none;
+}
+.notfound-content .notfound-ground .notfound-mound:before {
+  content: "";
+  display: block;
+  width: 600px;
+  height: 200px;
+  position: absolute;
+  left: 50%;
+  margin-left: -300px;
+  top: 50px;
+  z-index: 1;
+  border-radius: 100%;
+  background-color: #1A2B6D;
+  background-image: linear-gradient(to bottom, #699bc4, #f6f9fa 60px);
+}
+.notfound-content .notfound-ground .notfound-mound:after {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 6px;
+  position: absolute;
+  left: 50%;
+  margin-left: -150px;
+  top: 68px;
+  z-index: 2;
+  background: #dd4040;
+  border-radius: 100%;
+  transform: rotate(-15deg);
+  box-shadow: -56px 12px 0 1px #dd4040, -126px 6px 0 2px #dd4040, -196px 24px 0 3px #dd4040;
+}
+.notfound-content .notfound-ground .notfound-mound .notfound-mound-text {
+  transform: rotate(6deg);
+}
+.notfound-content .notfound-ground .notfound-mound .notfound-mound-spade {
+  display: block;
+  width: 35px;
+  height: 30px;
+  position: absolute;
+  right: 50%;
+  top: 42%;
+  margin-right: -250px;
+  z-index: 0;
+  transform: rotate(35deg);
+  background: #dd4040;
+}
+.notfound-content .notfound-ground .notfound-mound .notfound-mound-spade:before, .notfound-content .notfound-ground .notfound-mound .notfound-mound-spade:after {
+  content: "";
+  display: block;
+  position: absolute;
+}
+.notfound-content .notfound-ground .notfound-mound .notfound-mound-spade:before {
+  width: 40%;
+  height: 30px;
+  bottom: 98%;
+  left: 50%;
+  margin-left: -20%;
+  background: #dd4040;
+}
+.notfound-content .notfound-ground .notfound-mound .notfound-mound-spade:after {
+  width: 100%;
+  height: 30px;
+  top: -55px;
+  left: 0%;
+  box-sizing: border-box;
+  border: 10px solid #dd4040;
+  border-radius: 4px 4px 20px 20px;
+}
+
+@media only screen and (max-width: 768px) {
+  .notfound-content {
+    min-height: 600px;
+  }
+  .notfound-content .notfound-main-text .notfound-noticeMsg {
+    font-size: 36px;
+  }
+  .notfound-content .notfound-ground .notfound-mound {
+    margin-top: -55px;
+    font-size: 120px;
+  }
+  .notfound-content .notfound-ground .notfound-mound .notfound-mound-spade {
+    top: 27%;
+    margin-right: -160px;
+  }
+}
+@media only screen and (max-width: 425px) {
+  .notfound-content .notfound-main-text .notfound-exclamatory {
+    font-size: 48px;
+  }
+  .notfound-content .notfound-main-text .notfound-noticeMsg {
+    font-size: 30px;
+  }
+  .notfound-content .notfound-ground .notfound-mound {
+    margin-top: -20px;
+    font-size: 80px;
+  }
+  .notfound-content .notfound-ground .notfound-mound .notfound-mound-spade {
+    top: 30%;
+    margin-right: -135px;
+    width: 21px;
+    height: 18px;
+  }
+  .notfound-content .notfound-ground .notfound-mound .notfound-mound-spade:before {
+    height: 21px;
+    top: -20px;
+  }
+  .notfound-content .notfound-ground .notfound-mound .notfound-mound-spade:after {
+    height: 20px;
+    top: -38px;
+    border: 7px solid #dd4040;
+  }
+}
+@media only screen and (max-width: 375px) {
+  .notfound-content .notfound-ground .notfound-mound {
+    margin-top: 0px;
+    font-size: 60px;
+  }
+  .notfound-content .notfound-ground .notfound-mound .notfound-mound-spade {
+    top: 30%;
+    margin-right: -100px;
+    width: 14px;
+    height: 12px;
+  }
+  .notfound-content .notfound-ground .notfound-mound .notfound-mound-spade:before {
+    height: 14px;
+    top: -13px;
+  }
+  .notfound-content .notfound-ground .notfound-mound .notfound-mound-spade:after {
+    height: 16px;
+    top: -27px;
+    left: 0px;
+    border: 5px solid #dd4040;
+  }
+}

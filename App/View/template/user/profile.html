@@ -1,0 +1,37 @@
+<div class="profile-page">
+    <div class="profile-banner">
+        <div class="profile-banner-cross"></div>
+        <div class="profile-banner-cross profile-banner-cross2"></div>
+    </div>
+    <div class="profile-main">
+        <div class="profile-title padding-bottom-1">
+            <div class="img-box-1-1 display-inline-block align-middle border border-color-ccc">
+                <img
+                    class=""
+                    src="{{avatar}}"
+                    alt="{{name}}"/>
+            </div>
+            <p class="profile-name">{{name}}</p>
+        </div>
+        <div class="profile-content">
+            <div class="profile-item profile-gender">
+                <span class="profile-item-title">{{user.gender|trans}}: </span>
+                <span class="profile-item-data profile-gender-data">{{gender_text}}</span>
+            </div>
+
+            <div class="single-Title"></div>
+
+            <div class="profile-item profile-dateStart margin-top-5">
+                <span class="profile-item-title">{{user.participationTime|trans}}: </span>
+                <span class="profile-item-data profile-dateStart-data">{{register_date}}</span>
+            </div>
+
+            <div class="single-Title"></div>
+
+            <div class="profile-item profile-lastDate margin-top-5">
+                <span class="profile-item-title">{{user.publicPageLastAccessTime|trans}}: </span>
+                <span class="profile-item-data profile-lastDate-data">{{last_time}}</span>
+            </div>
+        </div>
+    </div>
+</div>

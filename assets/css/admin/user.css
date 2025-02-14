@@ -1,0 +1,17 @@
+.admin-user-page .admin-user-content #admin-user-list .list-content .list-item .list-item-icon {
+  display: inline-block;
+  vertical-align: middle;
+}
+@media only screen and (min-width: 992px) {
+  .admin-user-page .admin-user-content #admin-user-list .list-content .list-item .list-item-icon {
+    display: none;
+  }
+}
+.admin-user-page .admin-user-content #admin-user-list .list-content .list-item .list-item-text {
+  display: none;
+}
+@media only screen and (min-width: 992px) {
+  .admin-user-page .admin-user-content #admin-user-list .list-content .list-item .list-item-text {
+    display: inline-block;
+  }
+}

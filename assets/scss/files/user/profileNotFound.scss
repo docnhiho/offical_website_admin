@@ -1,0 +1,66 @@
+@import "../../_common.scss";
+
+.profile-notfound-page{
+    position: relative;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 30px;
+    margin-top: 30px;
+    .profile-notfound-box{
+        position: absolute;
+        border: 2px solid;
+    }
+    .profile-notfound-box-top-left-1{
+        top: 5px;
+        left: 0;
+        bottom: 0;
+        right: 5px;
+        margin-right: 50%;
+        border-color: $main-color-violet;
+        border-bottom: none;
+        border-right: none;
+    }
+    .profile-notfound-box-top-left-2{
+        top: 0;
+        left: 5px;
+        bottom: 5px;
+        right: 0;
+        margin-right: 50%;
+        border-color: $main-color-blue;
+        border-bottom: none;
+        border-right: none;
+    }
+    .profile-notfound-box-bottom-right-1{
+        top: 0;
+        right: 0;
+        bottom: 5px;
+        left: 5px;
+        margin-left: 50%;
+        border-color: $main-color-blue;
+        border-top: none;
+        border-left: none;
+    }
+    .profile-notfound-box-bottom-right-2{
+        top: 5px;
+        right: 5px;
+        bottom: 0;
+        left: 0;
+        margin-left: 50%;
+        border-color: $main-color-violet;
+        border-top: none;
+        border-left: none;
+    }
+
+    .profile-notfound-page-main{
+        padding: 30px;
+        position: relative;
+        p{
+            margin-bottom: 15px;
+            a{
+                color: $main-color-violet;
+                font-style: italic;
+            }
+        }
+    }
+}

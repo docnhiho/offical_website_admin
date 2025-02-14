@@ -1,0 +1,68 @@
+$main-hotColor: #F6515E;
+$main-hotColor-light: #ff8788;
+
+$main-color-dark: #1A2B6D;
+$main-color-light: #0376A9;
+
+$main-bg-dark: lighten($main-color-dark, 20%);
+$main-bg-light: lighten($main-color-light, 20%);
+
+$main-bg-light-blue: #E4F5FF;
+
+$main-color-text-light: #fefefe;
+$main-color-text-grey: #9E9E9E;
+$main-color-text-dark: #1e1e1e;
+
+// animation
+
+@mixin keyFrames($name){
+    @keyframes #{$name}{
+        @content;
+    }
+}
+
+// responsive
+
+@mixin responsiveMax($maxW) {
+    @media only screen and (max-width: $maxW) {
+        @content;
+    }
+}
+
+@mixin responsiveMin($minW) {
+    @media only screen and (min-width: $minW) {
+        @content;
+    }
+}
+
+@mixin responsiveSpace($minW, $maxW) {
+    @media only screen and (min-width: $minW) and (max-width: $maxW) {
+        @content;
+    }
+}
+
+@mixin textColorLinear(){
+    background: linear-gradient($main-color-light, $main-color-dark);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+@mixin btnModel($colorOfBtn){
+    background-color: rgba($colorOfBtn, 0.6);
+    box-shadow: 5px 5px rgba($colorOfBtn, 0.2);
+}
+@mixin posCenter{
+    max-width: 920px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 30px 15px;
+
+}
+
+@mixin strokeText($textColor, $strokeColor, $strokeWidth){
+    color: $textColor;
+    text-shadow:
+            #{-$strokeWidth}px #{-$strokeWidth}px 0 $strokeColor,
+            #{$strokeWidth}px #{-$strokeWidth}px 0 $strokeColor,
+            #{-$strokeWidth}px  #{$strokeWidth}px 0 $strokeColor,
+            #{$strokeWidth}px  #{$strokeWidth}px 0 $strokeColor;
+}

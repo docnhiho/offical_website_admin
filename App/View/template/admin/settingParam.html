@@ -1,0 +1,102 @@
+<div class="admin-settingParam-page">
+    <div class="admin-content-title">
+        <div>
+            <i class="fa fa-angle-left admin-open-btn"></i>
+            <p class="admin-content-title-text">
+                Setting param
+            </p>
+        </div>
+    </div>
+    <div class="admin-settingParam-content">
+        <button class="btn  margin-vertical-3 margin-right-1 admin-settingParam-addParam-btn">
+            <i class="fa-solid fa-plus margin-right"></i>
+            Add param
+        </button>
+        <button class="btn  margin-vertical-3 margin-right-1 admin-settingParam-addGroup-btn">
+            <i class="fa-solid fa-plus margin-right"></i>
+            Add param group
+        </button>
+        <button class="btn  margin-vertical-3 margin-right-1 admin-settingParam-refresh-btn">
+            <i class="fa-solid fa-arrows-rotate margin-right"></i>
+            Refresh
+        </button>
+
+        <div class="admin-settingParam-list"></div>
+    </div>
+
+    <!--    template    -->
+    <template id="settingParam-list-groupParam-temp">
+        <div class="margin-vertical-5 admin-settingParam-item param-group-item-[[indexGroupParam]]" data-groupparam="[[indexGroupParam]]">
+            <div class="admin-item-header padding-vertical-2 padding-horizontal-3">
+                <span class="admin-item-group-name cursor-pointer">[[nameGroup]]</span>
+                <span class="admin-settingParam-action float-right">
+                    <i class="fa-regular fa-trash-can redColor icon-delete-paramGroup"></i>
+                    <i class="fa-regular fa-pen-to-square margin-horizontal-2 icon-edit-paramGroup"></i>
+                    <i class="fa-solid fa-caret-up icon-show-list"></i>
+                </span>
+                <div class="clear-both"></div>
+            </div>
+            <div class="admin-item-content padding-vertical-2 padding-horizontal-3 hide">
+            </div>
+        </div>
+    </template>
+
+    <template id="settingParam-list-param-temp">
+        <div class="admin-item-param padding-vertical-2 padding-horizontal-3 param-item-[[indexParam]]" data-param="[[indexParam]]">
+            <div class="admin-item-param-name margin-bottom-3">
+                <i class="fa-solid fa-caret-up icon-show-list-child margin-right-3"></i>
+                <span class="admin-param-name cursor-pointer">[[nameParam]]</span>
+            </div>
+            <div class="admin-item-info hide">
+                <textarea class="admin-item-info-value margin-bottom-3">[[value]]</textarea>
+                <select name="item-group" class="admin-item-group" data-group="[[idGroup]]"></select>
+                <div class="admin-item-btn margin-vertical-3">
+                    <button class="btn  margin-right-3 save-param-btn"><i class="fa-regular fa-paper-plane"></i> Save</button>
+                    <button class="btn btn-colorNegative delete-param-btn"><i class="fa-regular fa-trash-can"></i> Delete</button>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="settingParam-addNew-groupParam-temp">
+        <input type="text" placeholder="Title" class="margin-vertical-3 admin-settingParam-popup-name" id="admin-addGroup-name">
+        <textarea name="admin-addGroup-comment" class="margin-vertical-3 admin-settingParam-popup-textarea" id="admin-addGroup-note" placeholder="Note"></textarea>
+        <button class="btn  float-right admin-settingParam-addGroup">Add</button>
+        <div class="clear-both"></div>
+    </template>
+
+    <template id="settingParam-addNew-param-temp">
+        <input type="text" placeholder="Name" class="margin-vertical-3 admin-settingParam-popup-name" id="admin-addParam-name">
+        <textarea name="admin-addParam-value" class="margin-vertical-3 admin-settingParam-popup-textarea" id="admin-addParam-value" placeholder="Value"></textarea>
+        <textarea name="admin-addParam-comment" class="margin-vertical-3 admin-settingParam-popup-textarea" id="admin-addParam-comment" placeholder="Note"></textarea>
+        <button class="btn  float-right admin-settingParam-addParam">Add</button>
+        <div class="clear-both"></div>
+    </template>
+
+    <template id="settingParam-del-groupParam-temp">
+        <p>Are you sure you want to delete the group " [[nameGroupDeleted]] "? When performing group deletion, the params in the group will be set to "unknown" group.</p>
+        <div class="align-center margin-top-3">
+            <button class="btn btn-colorNegative close-btn margin-right-3">Close</button>
+            <button class="btn delete-btn">Confirm deletion</button>
+        </div>
+    </template>
+
+    <template id="settingParam-del-param-temp">
+        <p>Are you sure you want to delete the param " [[name]] "? When deleting, related sections that use this param will receive blank values.</p>
+        <div class="align-center margin-top-3">
+            <button class="btn btn-colorNegative close-btn margin-right-3">Close</button>
+            <button class="btn delete-btn">Confirm deletion</button>
+        </div>
+    </template>
+
+    <template id="settingParam-edit-groupParam-temp">
+        <input type="text" placeholder="Title" class="margin-vertical-3 admin-settingParam-popup-name admin-settingParam-popup-edit-name" value="[[name]]">
+        <textarea name="admin-addGroup-comment" placeholder="Note" class="margin-vertical-3 admin-settingParam-popup-edit-note">[[note]]</textarea>
+        <div class="align-right margin-top-3">
+            <button class="btn btn-colorNegative close-btn margin-right-3">Close</button>
+            <button class="btn save-btn">Save</button>
+        </div>
+        <div class="clear-both"></div>
+    </template>
+
+</div>

@@ -1,0 +1,12 @@
+{{domain_name|html}}
+{{user.resetPw||trans}}
+
+{{user.resetPwHi||trans}} {{user_name}}.
+
+{{user.resetMailReason||trans}}
+{{user.resetMailPlainClick||trans}}
+{{link|html}}
+
+{{user.resetMailCancel||trans}}
+
+{{user.resetMailBestRegards||trans}}

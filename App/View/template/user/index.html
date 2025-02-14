@@ -1,0 +1,117 @@
+<div class="user-page">
+    <div class="max-width-page">
+        <div class="user-main">
+            <div class="user-info">
+                <div class="user-info-content">
+                    <div class="user-info-content-box user-info-content-box-first"></div>
+                    <div class="user-info-content-box user-info-content-box-second"></div>
+                    <div class="user-info-content-main">
+                        <div class="row">
+                            <div class="col-12 col-md-6">
+                                <div class="user-info-basic-main">
+                                    <div class="user-info-basic">
+                                        <div class="user-info-basic-avatar user-info-basic-item">
+                                            <div class="img-box-1-1">
+                                                <img 
+                                                    class=""
+                                                    src="{{avatar}}"
+                                                    alt="{{name}}"
+                                                    />
+                                            </div>
+                                            <span class="myicon myicon-camera user-avatar-update-btn"></span>
+                                            <input id="user-upload-avatar-default-btn" type="file" hidden>
+
+                                        </div>
+
+                                        <div class="user-info-basic-detail user-info-basic-item">
+                                            <span class="myicon myicon-id-card user-item-icon"></span>
+                                            <span class="user-info-basic-name">{{name}}</span>
+                                            <span> - </span>
+                                            <span class="user-info-basic-birthday">{{birthday}}</span>
+                                        </div>
+
+                                        <a href="user/profile/{{id}}" class="user-info-basic-public user-info-basic-item">
+                                            <span class="myicon myicon-globe user-item-icon"></span>
+                                            {{user.profilePublicPage|trans}}
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <div class="user-point-main">
+                                    <p class="user-info-main-title">{{user.profileRole|trans}}</p>
+                                    <span class="myicon myicon-users-gear user-item-icon"></span>
+                                    <span class="user-info-data-item">{{role_text}}</span>
+
+                                    <p class="user-info-main-title">{{user.participationTime|trans}}</p>
+                                    <span class="myicon myicon-calender-check user-item-icon"></span>
+                                    <span class="user-info-data-item">{{register_date}}</span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="user-edit-info">
+
+                <h2 class="single-Title">{{user.profileEdit|trans}}</h2>
+
+                <div class="user-edit-main">
+                    <div class="user-edit-content">
+                        <input type="hidden" id="user-edit-id" value="{{id}}">
+                        <div class="row">
+                            <div class="col-12 col-md-6">
+                                <div class="user-edit-item user-edit-name">
+                                    <p class="user-edit-item-title">{{user.fullName|trans}}</p>
+                                    <input type="text" class="margin-bottom-3" id="user-edit-name" value="{{name}}">
+                                </div>
+                                <div class="user-edit-item user-edit-gender">
+                                    <p class="user-edit-item-title">{{user.gender|trans}}</p>
+                                    <select class="margin-bottom-3" id="user-edit-gender">
+                                        <option value="1" {{gender_male_selected|html}}>{{user.genderM|trans}}</option>
+                                        <option value="2" {{gender_female_selected|html}}>{{user.genderF|trans}}</option>
+                                    </select>
+                                </div>
+                                <div class="user-edit-item user-edit-birthday">
+                                    <p class="user-edit-item-title">{{user.birthday|trans}}</p>
+                                    <input type="date" class="margin-bottom-3" id="user-edit-birthday" value="{{birthday}}">
+                                </div>
+                                <div class="user-edit-item user-edit-password">
+                                    <p class="user-edit-item-title">{{user.profileChangeThePw|trans}}</p>
+                                    <div class="row">
+                                        <div class="col-12 col-md-6">
+                                            <input type="password" class="margin-bottom-3" id="user-edit-password-old" placeholder="{{user.profileOldPw|trans}}">
+                                        </div>
+                                        <div class="col-12 col-md-6">
+                                            <input type="password" class="margin-bottom-3" id="user-edit-password-new" placeholder="{{user.profileNewPw|trans}}">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-md-6">
+                                <div class="user-edit-item user-edit-phone">
+                                    <p class="user-edit-item-title">{{user.phoneNumber|trans}}</p>
+                                    <input type="text" class="margin-bottom-3" id="user-edit-phone" value="{{phone}}">
+                                </div>
+                                <div class="user-edit-item user-edit-email">
+                                    <p class="user-edit-item-title">{{user.emailUser|trans}}</p>
+                                    <input type="text" class="margin-bottom-3" id="user-edit-email" value="{{email}}">
+                                </div>
+
+                                <div class="user-edit-item user-edit-address">
+                                    <p class="user-edit-item-title">{{user.addressUser|trans}}</p>
+                                    <input type="text" class="margin-bottom-3" id="user-edit-address" value="{{address}}">
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn  margin-vertical-3 float-right" id="user-edit-btn">{{user.profileUpdateBtn|trans}}</button>
+                        <div class="clear-both"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

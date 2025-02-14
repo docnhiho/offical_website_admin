@@ -1,0 +1,177 @@
+@import "../../_common.scss";
+
+// .login-page{
+//     position: relative;
+//     &:after{
+//         content: "";
+//         background-image: url("assets/img/page/user/register/Login.jpg");
+//         background-repeat: repeat-y;
+//         background-size: cover;
+//         opacity: 0.6;
+//         top: 0;
+//         left: 0;
+//         bottom: 0;
+//         right: 0;
+//         position: absolute;
+//         z-index: -1;
+//     }
+
+//     .login-mainContent{
+//         @include posCenter;
+//         max-width: 500px;
+//         .logIn-form-bg{
+//             background-color: rgba(#ffffff, 0.5);
+//             padding: 15px;
+//             border-radius: 20px;
+//             margin-bottom: 30px;
+//         }
+//         .logIn-form{
+//             &-main{
+//                 position: relative;
+//                 .showPw{
+//                     position: absolute;
+//                     top: 67px;
+//                     right: 10px;
+//                 }
+//             }
+//             .login-btn{
+//                 font-size: 16px;
+//                 margin-right: 50px;
+//             }
+//             .login-forgetPassword{
+//                 font-style: italic;
+//                 color: $main-color-light;
+//                 cursor: pointer;
+//             }
+//         }
+//         .login-forgetPassword-transparent{
+//             background-color: rgba(0,0,0,0.5);
+//             position: fixed;
+//             top: 0;
+//             bottom: 0;
+//             left: 0;
+//             right: 0;
+//             display: none;
+//             align-items: center;
+//             justify-content: center;
+//             z-index: 999;
+//             @include keyFrames(login-forgetPassword-popup-appear){
+//                 0%{
+//                     padding-top: 30px;
+//                     opacity: 0;
+//                 }
+//                 100%{
+//                     padding-top: 0px;
+//                     opacity: 1;
+//                 }
+//             }
+//             &.active{
+//                 display: flex;
+//                 animation: login-forgetPassword-popup-appear 0.35s ease-out;
+//             }
+
+//             .login-forgetPassword-popup{
+//                 width: 400px;
+//                 background-color: #fff;
+//                 padding: 15px;
+//                 margin: 7.5px 15px;
+//                 border-radius: 20px;
+//                 border: 1px #ccc solid;
+
+
+
+//                 .login-forgetPassword-title{
+//                     border-bottom: 4px $main-color-blue double;
+//                     margin-bottom: 30px;
+//                     span{
+//                         font-style: italic;
+//                     }
+//                     .login-forgetPassword-cancel{
+//                         width: 30px;
+//                         height: 30px;
+//                         color: red;
+//                     }
+//                 }
+//                 .login-forgetPassword-content{
+//                     .login-forgetPassword-titleData{
+//                         margin-bottom: 15px;
+//                     }
+//                     .login-forgetPassword-data{
+//                     }
+//                 }
+//             }
+//         }
+//     }
+// }
+
+.login-page {
+    background-color: #fafafa;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: 1fr;
+    grid-column-gap: 10px;
+    grid-row-gap: 0px;
+
+    .mainContent {
+        background-color: #ffffff;
+        border-radius: 16px;
+        box-shadow: 0px 4px 4px 0px var(--Black-Black-100, rgba(12, 12, 13, 0.05)), 0px 16px 32px 0px var(--Black-Black-200, rgba(12, 12, 13, 0.10));
+        grid-area: 1 / 8 / 2 / 12;
+        margin: auto 0;
+
+        font-family: var(--Body-Font-family, Inter);
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 24px;
+        .formLog {
+            padding: 32px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+
+            .textTitle {
+                color: $main-color-light;
+                font-size: 32px;
+                font-weight: 400;
+                line-height: 48px;
+                letter-spacing: 0.25px;
+            }
+
+            .formTitle {
+                .titleForm {
+                    letter-spacing: 0.5px;
+                    &::after {
+                        content: " *";
+                        color: var(--Text-Danger-Default, #DE480C);
+                        letter-spacing: 0.5px;
+                    }
+                   
+                }
+                .btnSummit{
+                    background-color: $main-color-light;
+                    color: #ffffff;
+                    letter-spacing: 0.5px;
+                }
+
+            }
+
+        }
+        .account{
+            display: flex;
+            gap: 5px;
+            flex-direction: row;
+            justify-content: center;
+            padding: 0 24px 32px 24px;
+            .register{
+                font-weight: 700;
+                text-decoration-line: underline;
+                text-decoration-style: solid;
+            }
+        }
+    }
+
+    .img {
+        grid-area: 1 / 1 / 2 / 7
+    }
+}

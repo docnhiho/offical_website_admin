@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" >
+    <url>
+    <loc>http://websomot.local/post-content/co-so-du-lieu-la-gi-khai-niem-va-uu-diem-cua-co-so-du-lieu-3.html</loc>
+    <image:image>
+        <image:loc>http://websomot.local/assets/img/default/post-content.png</image:loc>
+        <image:caption>Cơ sở dữ liệu là gì ? Khái niệm và ưu điểm của cơ sở dữ liệu</image:caption>
+    </image:image>
+    <lastmod>2023-02-23T18:08:04+07:00</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+</url>
+<url>
+    <loc>http://websomot.local/post-content/huong-dan-tich-hop-font-chu-google-vao-website-8.html</loc>
+    <image:image>
+        <image:loc>http://websomot.local/assets/img/default/post-content.png</image:loc>
+        <image:caption>Hướng dẫn tích hợp font chữ google vào website</image:caption>
+    </image:image>
+    <lastmod>2023-02-11T08:55:13+07:00</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+</url>
+<url>
+    <loc>http://websomot.local/post-content/cach-su-dung-thu-vien-trong-css-7.html</loc>
+    <image:image>
+        <image:loc>http://websomot.local/assets/img/default/post-content.png</image:loc>
+        <image:caption>Cách sử dụng thư viện trong css</image:caption>
+    </image:image>
+    <lastmod>2023-02-10T15:27:09+07:00</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+</url>
+<url>
+    <loc>http://websomot.local/post-content/thuc-hanh-upload-file-bang-javascript-co-code-mau-6.html</loc>
+    <image:image>
+        <image:loc>http://websomot.local/upload/img/post-content/original/6.jpg</image:loc>
+        <image:caption>Thực hành upload file bằng javascript có code mẫu</image:caption>
+    </image:image>
+    <lastmod>2023-02-10T15:27:09+07:00</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+</url>
+</urlset>

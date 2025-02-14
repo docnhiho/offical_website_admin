@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8"/>
+    <title>{{title}}</title>
+
+    <!-- For DC properties -->
+    <meta name="dc.language" content="VI"/>
+    <meta name="dc.source" content="{{dc_source}}"/>
+    <meta name="dc.creator" content="{{dc_creator}}"/>
+    <meta name="distribution" content="Global"/>
+
+    <!-- For GEO properties -->
+    <meta name="geo.placename" content="Vietnamese"/>
+    <meta name="geo.region" content="Vietnamese"/>
+
+    <!-- For indentify properties -->
+    <meta name="title" content="{{title}}"/>
+    <meta name="description" content="{{description}}"/>
+    <meta name="keywords" content="{{keyword}}"/>
+    <meta name="news_keywords" content="{{keyword}}"/>
+    <meta name="author" content="{{author}}"/>
+
+    <!-- For search machine properties -->
+    <meta name="robots" content="index, follow"/>
+    <meta name='revisit-after' content='1 days'/>
+
+    <!-- For social properties -->
+    <meta property="og:locale" content="vi_VN"/>
+    <meta property="og:site_name" content="{{og_sitename}}"/>
+    <meta property="og:url" content="{{og_url}}"/>
+    <meta property="og:type" content="website"/>
+    <meta property="og:title" content="{{og_title}}"/>
+    <meta property="og:description" content="{{og_description}}"/>
+    <meta property="og:image" content="{{og_image}}"/>
+
+    <!-- For display properties -->
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <meta name="theme-color" content="#d2c5ff"/>
+
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon"/>
+    <link rel="canonical" href="{{canoncial}}"/>
+
+    <!-- For assets -->
+    <base href="{{baseurl}}">
+    {{data.css|html}}
+</head>
+<body class="mainbody">
+<div id="bodyloading-affect-box">
+    <div id="bodyloading-affect-icon"></div>
+</div>
+<div class="page-cover"></div>
+<!-- <header>
+    <div class="header-cover textLevel-1 padding-3 border-bottom border-color-ccc">
+        <div class="max-width-page">
+            <div class="header-main">
+                <div class="header-main-item header-logo-area">
+                    <a href="">
+                        <img src="assets/img/system/liviLogo.png"
+                             alt="Logo"
+                             class="header-logo desktop-show-logo"/>
+                        <img src="assets/img/system/favico.png"
+                             alt="Logo"
+                             class="header-logo mobile-show-logo"/>
+                    </a>
+
+                </div>
+                <div class="header-main-item header-menu-box">
+                    <span class="float-left header-menu-btnshow">
+                        <span class="header-menu-btnshow-top"></span>
+                        <span class="header-menu-btnshow-middle"></span>
+                        <span class="header-menu-btnshow-bottom"></span>
+                    </span>
+                    <div class="align-left header-menu header-menu-display-desktop">
+                        <ul>
+                            <li class="header-item-menu {{header-item-menu-active-home}}">
+                                <a href="" class="header-link-menu " title="home">{{common.menuHome||trans}}</a>
+                            </li>
+                            <li class="header-item-menu {{header-item-menu-active-technology}}">
+                                <a href="lvIntelligence.html" class="header-link-menu"
+                                   title="{{common.menuTechnology||trans}}">{{common.menuTechnology||trans}}</a>
+                                <ul class="header-submenu">
+                                    <li class="header-item-menu {{header-item-menu-active-technology-lv}}">
+                                        <a href="lvIntelligence.html" class="header-link-menu" title="LV Intelligence">LV
+                                            Intelligence</a>
+                                    </li>
+                                    <li class="header-item-menu {{header-item-menu-active-technology-ir}}">
+                                        <a href="irEngine.html" class="header-link-menu" title="IR engine">IR engine</a>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="header-item-menu {{header-item-menu-active-service}}">
+                                <a href="aiparking.html" class="header-link-menu" title="{{common.menuService||trans}}">{{common.menuService||trans}}</a>
+                                <ul class="header-submenu">
+                                    <li class="header-item-menu {{header-item-menu-active-service-parking}}">
+                                        <a href="aiparking.html" class="header-link-menu" title="AI Parking">AI
+                                            Parking</a>
+                                    </li>
+                                    <li class="header-item-menu {{header-item-menu-active-service-xtalab}}">
+                                        <a href="xtalab.html" class="header-link-menu" title="Xtalab">Xtalab</a>
+                                    </li>
+                                    <li class="header-item-menu {{header-item-menu-active-service-visionVerse}}">
+                                        <a href="visionverse.html" class="header-link-menu" title="Vision Verse">Vision Verse</a>
+                                    </li>
+                                    <li class="header-item-menu {{header-item-menu-active-service-elp}}">
+                                        <a href="elp.html" class="header-link-menu" title="ELP">ELP</a>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="header-item-menu">
+                                <span class="header-link-menu" title="SNS">SNS</span>
+                                <ul class="header-submenu">
+                                    <li class="header-item-menu">
+                                        <span class="header-link-menu" title="{{common.subMenuBlog||trans}}">{{common.subMenuBlog||trans}}</span>
+                                        <ul class="header-submenu-child">
+                                            <li class="header-item-menu">
+                                                <a href="https://blog.naver.com/livi_livi/222806299133"
+                                                   class="header-link-menu" title="{{common.menuAddNews||trans}}"
+                                                   target="_blank">{{common.menuAddNews||trans}}</a>
+                                            </li>
+                                            <li class="header-item-menu">
+                                                <a href="https://blog.naver.com/livi_livi/222626998440"
+                                                   class="header-link-menu" title="{{common.menuBZItems||trans}}"
+                                                   target="_blank">{{common.menuBZItems||trans}}</a>
+                                            </li>
+                                            <li class="header-item-menu">
+                                                <a href="https://blog.naver.com/livi_livi/222986712280"
+                                                   class="header-link-menu" title="{{common.menuLiviLife||trans}}"
+                                                   target="_blank">{{common.menuLiviLife||trans}}</a>
+                                            </li>
+                                            <li class="header-item-menu">
+                                                <a href="https://blog.naver.com/livi_livi/222254652355"
+                                                   class="header-link-menu" title="{{common.menuNotice||trans}}"
+                                                   target="_blank">{{common.menuNotice||trans}}</a>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li class="header-item-menu">
+                                        <a href="https://www.youtube.com/@user-jn4pr4ql9n" class="header-link-menu"
+                                           title="Youtube" target="_blank">{{common.subMenuYoutube||trans}}</a>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="header-item-menu {{header-item-menu-active-recruitment}}">
+                                <a href="recruitment.html" class="header-link-menu"
+                                   title="{{common.menuRecruitment||trans}}">{{common.menuRecruitment||trans}}</a>
+                            </li>
+                            <li class="header-item-menu {{header-item-menu-active-contact}}">
+                                <a href="contact.html" class="header-link-menu" title="{{common.menuContact||trans}}">{{common.menuContact||trans}}</a>
+                            </li>
+                            <li class="header-item-menu {{header-item-menu-active-pdfSynthetic}}">
+                                <a href="pdfSynthetic.html" class="header-link-menu"
+                                   title="{{common.menuPdfSynthetic||trans}}">{{common.menuPdfSynthetic||trans}}</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="header-main-item header-zoomText">
+                    <span class="myicon myicon-search-minus zoomText-icon shrinkText"></span>
+                    <span class="myicon myicon-search-plus zoomText-icon enlargeText"></span>
+                </div>
+                <div class="header-main-item header-lang">
+                    <span class="translate-icon">
+                        <span class="margin-right header-lang-current"></span>
+                        <span class="myicon myicon-chevron-down"></span>
+                    </span>
+                    <div class="lang-area hide">
+                        <a href="web/setLanguage/en" class="lang-item en margin-bottom-2">
+                            <img src="assets/img/page/public/lang-eng.png"
+                                 alt="lang"
+                                 class=""/>
+                            <span class="lang-item-text">EN</span>
+                        </a>
+                        <a href="web/setLanguage/ko" class="lang-item ko margin-bottom-2">
+                            <img src="assets/img/page/public/lang-ko.png"
+                                 alt="lang"
+                                 class=""/>
+                            <span class="lang-item-text">KO</span>
+                        </a>
+                        <a href="web/setLanguage/vi" class="lang-item vi margin-bottom-2">
+                            <img src="assets/img/page/public/lang-vie.png"
+                                 alt="lang"
+                                 class=""/>
+                            <span class="lang-item-text">VI</span>
+                        </a>
+                        <a href="web/setLanguage/rus" class="lang-item rus margin-bottom-2">
+                            <img src="assets/img/page/public/lang-rus.png"
+                                 alt="lang"
+                                 class=""/>
+                            <span class="lang-item-text">RUS</span>
+                        </a>
+                        <a href="web/setLanguage/fr" class="lang-item fr">
+                            <img src="assets/img/page/public/lang-fr.png"
+                                 alt="lang"
+                                 class=""/>
+                            <span class="lang-item-text">FR</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="header-main-item header-info">
+                    <div class="header-user-area">
+                        {{header_user_area|html}}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header> -->
+
+<div class="main">
+    {{dynamic_content|html}}
+</div>
+
+<!-- <footer>
+    <div class="footer-bg">
+        <div class="max-width-page">
+            <div class="footer-logo-area padding-top-3 margin-bottom-5">
+                <img src="assets/img/system/liviLogo.png"
+                     alt="Logo"
+                     class="header-logo"
+                     height="50"/>
+            </div>
+            <div class="row">
+                <div class="col-12 col-md-9 col-lg-4 margin-vertical-3">
+                    <div class="display-flex-nowrap">
+                        <span class="margin-right-2">{{common.footerAddress||trans}}</span>
+                        <span>{{common.footerAddressContent||trans}}</span>
+                    </div>
+                    <div class="display-flex-nowrap margin-top-3">
+                        <span class="margin-right-2">{{common.footerBusiness||trans}}</span>
+                        <span>{{common.footerBusinessContent||trans}}</span>
+                    </div>
+                    <div class="display-flex-nowrap margin-top-3">
+                        <span class="margin-right-2">{{common.footerRepresentative||trans}}</span>
+                        <span>{{common.footerRepresentativeContent||trans}}</span>
+                    </div>
+                    <div class="display-flex-nowrap margin-top-3">
+                        <span class="margin-right-2">{{common.footerPhoneNumber||trans}}</span>
+                        <span>{{common.footerPhoneNumberContent||trans}}</span>
+                    </div>
+                </div>
+                <div class="col-12 col-md-3 col-lg-4 margin-vertical-3">
+                    <div class="footer-border-frame">
+
+                        <a href="" class="footer-item-menu footer-link-home footer-hover-affect footer-line" data-menu-key="home">
+                            <span>
+                                <span class=" margin-right myicon myicon-fan footer-hover-affect-icon"></span>
+                                {{common.menuHome||trans}}
+                            </span>
+                        </a>
+                        <a href="company.html" class="footer-item-menu footer-link-service footer-hover-affect footer-line" data-menu-key="">
+                            <span>
+                                <span class="margin-right myicon myicon-fan footer-hover-affect-icon"></span>
+                                {{common.footerAboutUs||trans}}
+                            </span>
+                        </a>
+                        <a href="termsofuse.html" class="footer-item-menu footer-link-technology footer-hover-affect footer-line" data-menu-key="">
+                            <span>
+                                <span class=" margin-right myicon myicon-fan footer-hover-affect-icon"></span>
+                                {{common.footerTermsOfUse||trans}}
+                            </span>
+                        </a>
+                        <a href="policy.html" class="footer-item-menu footer-link-privacyPolicy footer-hover-affect footer-line" data-menu-key="">
+                            <span>
+                                <span class=" margin-right myicon myicon-fan footer-hover-affect-icon"></span>
+                                {{common.footerPrivacyPolicy||trans}}
+                            </span>
+                        </a>
+                        <a href="contact.html" class="footer-item-menu footer-link-contact footer-hover-affect footer-line" data-menu-key="contact">
+                            <span>
+                                <span class=" margin-right myicon myicon-fan footer-hover-affect-icon"></span>
+                                {{common.menuContact||trans}}
+                            </span>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-4 margin-vertical-3">
+                    <form action="javascript:void(0)" class="footer-quickContact">
+                        <div>
+                            <input type="text" class="footer-quickContact-item footer-quickContact-name"
+                                   placeholder="{{common.footerContactFormName||trans}}" required>
+                        </div>
+                        <div class="margin-top-3">
+                            <input type="email" class="footer-quickContact-item footer-quickContact-email"
+                                   placeholder="{{common.footerContactFormEmail||trans}}" required>
+                        </div>
+                        <div class="margin-top-3">
+                            <textarea class="footer-quickContact-item footer-quickContact-content"
+                                      placeholder="{{common.footerContactFormContent||trans}}"
+                                      required></textarea>
+                        </div>
+                        <div class="margin-bottom-3 align-right">
+                            <button type="submit" class="btn margin-vertical-3 footer-quickQuestion-btn">
+                                <span class="myicon myicon-send margin-right"></span>
+                                {{common.sendBtn||trans}}
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-copyRight margin-top-5">
+                <p class="footer-copyRight-content">{{author}} &copy; {{year}}</p>
+            </div>
+        </div>
+    </div>
+</footer> -->
+<!-- <div id="dialogs"></div>
+<div id="showMsg-main"></div>
+<span class="myicon myicon-circle-caret-up hide" id='goToTop-button' title='{{common.goToTop||trans}}'></span>
+<div class="public-fast-contact">
+    <a rel="noreferrer" href="tel:07087347900" class="public-fast-contact-btn phone" title="Gọi điện">
+        <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+             viewBox="0 0 512 512" style="enable-background:new 0 0 512 512;" xml:space="preserve">
+                <circle cx="256" cy="256" r="256" fill="#ffffff"></circle>
+            <g>
+                    <g>
+                        <path d="M436.992,74.953c-99.989-99.959-262.08-99.935-362.039,0.055s-99.935,262.08,0.055,362.039s262.08,99.935,362.039-0.055
+                              c48.006-48.021,74.968-113.146,74.953-181.047C511.986,188.055,485.005,122.951,436.992,74.953z M387.703,356.605
+                              c-0.011,0.011-0.022,0.023-0.034,0.034v-0.085l-12.971,12.885c-16.775,16.987-41.206,23.976-64.427,18.432
+                              c-23.395-6.262-45.635-16.23-65.877-29.525c-18.806-12.019-36.234-26.069-51.968-41.899
+                              c-14.477-14.371-27.483-30.151-38.827-47.104c-12.408-18.242-22.229-38.114-29.184-59.051
+                              c-7.973-24.596-1.366-51.585,17.067-69.717l15.189-15.189c4.223-4.242,11.085-4.257,15.326-0.034
+                              c0.011,0.011,0.023,0.022,0.034,0.034l47.957,47.957c4.242,4.223,4.257,11.085,0.034,15.326c-0.011,0.011-0.022,0.022-0.034,0.034
+                              l-28.16,28.16c-8.08,7.992-9.096,20.692-2.389,29.867c10.185,13.978,21.456,27.131,33.707,39.339
+                              c13.659,13.718,28.508,26.197,44.373,37.291c9.167,6.394,21.595,5.316,29.525-2.56l27.221-27.648
+                              c4.223-4.242,11.085-4.257,15.326-0.034c0.011,0.011,0.022,0.022,0.034,0.034l48.043,48.128
+                              C391.911,345.502,391.926,352.363,387.703,356.605z" style="fill: #26a1dd;"></path>
+                    </g>
+                </g>
+            </svg>
+    </a>
+    <a rel="noreferrer" href="https://zalo.me/0903308700" target="_blank" class="public-fast-contact-btn zalo"
+       title="Zalo chat">
+        <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+             x="0px" y="0px" viewBox="0 0 512.007 512.007" style="enable-background:new 0 0 512.007 512.007;"
+             xml:space="preserve">
+                <circle style="fill:#E6EFF4;" cx="256.003" cy="256.003" r="256.003"></circle>
+            <path style="fill:#B6D1DD;" d="M385.581,107.256L385.581,107.256c-5.101-5.102-12.148-8.258-19.932-8.258H146.354
+                      c-15.567,0-28.187,12.619-28.187,28.187v219.295c0,7.785,3.156,14.832,8.258,19.933l0,0l145.105,145.105
+                      C405.682,503.489,512.001,392.169,512.001,256c0-8.086-0.393-16.081-1.126-23.976L385.581,107.256z"></path>
+            <path style="fill:#41A0D7;" d="M365.647,98.999H146.353c-15.567,0-28.187,12.619-28.187,28.187v219.294
+                      c0,15.567,12.619,28.187,28.187,28.187h43.971v38.334l53.377-38.334h121.946c15.567,0,28.187-12.619,28.187-28.187V127.185
+                      C393.834,111.618,381.215,98.999,365.647,98.999z"></path>
+            <path style="fill:#FFFFFF;" d="M393.834,340.942v-44.17c-5.73-5.85-13.714-9.484-22.55-9.484h-64.188l86.738-118.175V131.24
+                      c-4.466-3.988-10.304-6.31-16.5-6.31h-131.2c-17.435,0-31.57,14.135-31.57,31.57s14.135,31.57,31.57,31.57h55.168L212,311.089
+                      c-5.474,7.539-6.255,17.512-2.024,25.812c4.231,8.3,12.76,13.526,22.077,13.526h139.232
+                      C380.121,350.426,388.104,346.792,393.834,340.942z"></path>
+            <circle style="fill: transparent;stroke: #26a1dd;stroke-width: 10px;" cx="256.003" cy="256.003"
+                    r="246.003"></circle>
+            </svg>
+    </a>
+
+    <a rel="noreferrer" href="https://pf.kakao.com/_xmIszs" target="_blank" class="public-fast-contact-btn kakaotalk"
+       title="Kakao Talk">
+        <svg x="0px" y="0px" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#FFE812"
+                  d="M256 236c0 11.046-8.954 20-20 20H20c-11.046 0-20-8.954-20-20V20C0 8.954 8.954 0 20 0h216c11.046 0 20 8.954 20 20v216z"/>
+            <path d="M128 36C70.562 36 24 72.713 24 118c0 29.279 19.466 54.97 48.748 69.477-1.593 5.494-10.237 35.344-10.581 37.689 0 0-.207 1.762.934 2.434s2.483.15 2.483.15c3.272-.457 37.943-24.811 43.944-29.04 5.995.849 12.168 1.29 18.472 1.29 57.438 0 104-36.712 104-82 0-45.287-46.562-82-104-82z"/>
+            <path fill="#FFE812"
+                  d="M70.5 146.625c-3.309 0-6-2.57-6-5.73V105.25h-9.362c-3.247 0-5.888-2.636-5.888-5.875s2.642-5.875 5.888-5.875h30.724c3.247 0 5.888 2.636 5.888 5.875s-2.642 5.875-5.888 5.875H76.5v35.645c0 3.16-2.691 5.73-6 5.73zM123.112 146.547c-2.502 0-4.416-1.016-4.993-2.65l-2.971-7.778-18.296-.001-2.973 7.783c-.575 1.631-2.488 2.646-4.99 2.646a9.155 9.155 0 0 1-3.814-.828c-1.654-.763-3.244-2.861-1.422-8.52l14.352-37.776c1.011-2.873 4.082-5.833 7.99-5.922 3.919.088 6.99 3.049 8.003 5.928l14.346 37.759c1.826 5.672.236 7.771-1.418 8.532a9.176 9.176 0 0 1-3.814.827c-.001 0 0 0 0 0zm-11.119-21.056L106 108.466l-5.993 17.025h11.986zM138 145.75c-3.171 0-5.75-2.468-5.75-5.5V99.5c0-3.309 2.748-6 6.125-6s6.125 2.691 6.125 6v35.25h12.75c3.171 0 5.75 2.468 5.75 5.5s-2.579 5.5-5.75 5.5H138zM171.334 146.547c-3.309 0-6-2.691-6-6V99.5c0-3.309 2.691-6 6-6s6 2.691 6 6v12.896l16.74-16.74c.861-.861 2.044-1.335 3.328-1.335 1.498 0 3.002.646 4.129 1.772 1.051 1.05 1.678 2.401 1.764 3.804.087 1.415-.384 2.712-1.324 3.653l-13.673 13.671 14.769 19.566a5.951 5.951 0 0 1 1.152 4.445 5.956 5.956 0 0 1-2.328 3.957 5.94 5.94 0 0 1-3.609 1.211 5.953 5.953 0 0 1-4.793-2.385l-14.071-18.644-2.082 2.082v13.091a6.01 6.01 0 0 1-6.002 6.003z"/>
+        </svg>
+    </a>
+</div>
+<div
+        class="hide"
+        id="pageSetting"
+        data-ga-show="{{pageSetting_gaShow}}"
+        data-ga-id="{{pageSetting_gaID}}"
+        data-lang="{{lang}}">
+</div> -->
+{{data.js_body_end|html}}
+</body>
+</html>

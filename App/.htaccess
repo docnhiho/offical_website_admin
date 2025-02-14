@@ -1,0 +1,5 @@
+<Files "*">
+    Deny from all
+</Files>
+
+Options -Indexes

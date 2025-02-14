@@ -1,0 +1,275 @@
+@import "../../_common.scss";
+
+.title-box-double-bottom-left {
+  position: relative;
+  width: fit-content;
+  padding: 7.5px 15px;
+  margin-bottom: 50px;
+  margin-right: auto;
+  margin-left: auto;
+  &:before, &:after{
+    position: absolute;
+    content: "";
+    width: 100%;
+    height: 100%;
+    border-bottom: 2px solid $main-color-dark;
+    border-right: 2px solid $main-color-dark;
+    border-bottom-right-radius: 5px;
+  }
+  &:before{
+    top: 0;
+    left: 3px;
+  }
+  &:after{
+    top: 3px;
+    left: 0;
+  }
+}
+
+.service-aiParking {
+  &-banner {
+    position: relative;
+    overflow: hidden;
+
+    &-content {
+      position: relative;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      z-index: 2;
+
+      &-text {
+        &-title {
+          margin-bottom: 50px;
+          font-size: 2rem;
+          color: white;
+          -webkit-text-stroke: 2px black;
+          text-shadow: 2px 2px 4px #aaa;
+        }
+
+        &-main {
+          margin-bottom: 50px;
+          font-size: 1.5rem;
+          -webkit-text-stroke: 1px white;
+          text-shadow: 1px 1px 2px #aaa;
+        }
+        @include responsiveMin(430px){
+          &-title {
+            font-size: 2.5rem;
+          }
+
+          &-main {
+            font-size: 2rem;
+
+          }
+        }
+        @include responsiveMin(768px){
+          &-title {
+            font-size: 3.5rem;
+          }
+
+          &-main {
+            font-size: 2.5rem;
+          }
+        }
+      }
+    }
+
+    &-bg {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100%;
+      img {
+        width: 100%;
+        display: block;
+      }
+
+      &-1 {
+        position: relative;
+        overflow: hidden;
+        &:before {
+          content: "";
+          display: block;
+          padding-top: 100%;
+          position: absolute;
+          top: 0;
+          right: 0;
+          width: 100%;
+          height: 100%;
+          background: $main-color-light;
+          opacity: 0.8;
+          transform: skewX(-30deg) translateX(-70%);
+          mix-blend-mode: screen;
+        }
+      }
+
+      &-2 {
+        opacity: 0.6;
+      }
+    }
+  }
+
+  &-current {
+    background: #eee;
+    padding-top: 30px;
+    padding-bottom: 30px;
+
+    &-content {
+      box-shadow: 0px 0px 5px 3px #ccc;
+      padding: 30px 15px 0 15px;
+
+      &-header {
+        color: white;
+        -webkit-text-stroke: 2px black;
+        text-shadow: 2px 2px 4px #aaa;
+        text-align: center;
+        padding-bottom: 30px;
+
+        &-text {
+          font-size: 2rem;
+        }
+
+        &-x {
+          @extend .service-aiParking-current-content-header-text;
+          color: red;
+        }
+      }
+
+      &-item {
+        height: 100%;
+        background: $main-color-light;
+        border-radius: 25px;
+        overflow: hidden;
+
+        &-image {
+          img {
+            display: block;
+            width: 100%;
+          }
+        }
+
+        &-text {
+          padding: 50px 30px;
+          text-align: center;
+          color: #fff;
+        }
+      }
+    }
+  }
+
+  &-feature {
+    &-item {
+      padding: 15px;
+      height: 100%;
+
+      &-content {
+        border-radius: 25px;
+        overflow: hidden;
+        height: 100%;
+        box-shadow: 0px 0px 4px 1px #333;
+
+        &-img {
+          border-radius: 25px;
+          overflow: hidden;
+        }
+
+        &-text {
+          padding: 30px 15px;
+          text-align: center;
+        }
+      }
+    }
+  }
+
+  &-advantages {
+    background: #eee;
+
+    &-content {
+      &-item {
+        &-title {
+          .icon {
+            color: #48b02c;
+            font-weight: 700;
+          }
+        }
+      }
+    }
+
+    &-downloads {
+      display: flex;
+      justify-content: center;
+
+      .try-it {
+        font: {
+          size: 2rem;
+          weight: 600;
+          style: italic;
+        }
+      }
+
+      .download-btn {
+        width: 50px;
+        height: 50px;
+        padding: 5px;
+        background: $main-bg-light;
+        border-radius: 50em;
+      }
+    }
+  }
+
+  &-applyFor {
+    background: linear-gradient(to right bottom, $main-bg-light, #fff);
+
+    .adjust-width {
+      max-width: 600px;
+    }
+
+    &-item {
+      height: 100%;
+
+      &-img {
+        width: 100%;
+        max-width: 200px;
+        padding: 50px;
+        background: #eee;
+        border: 1px solid #ccc;
+        border-radius: 50em;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      &-text {
+        text-align: center;
+        color: $main-color-text-dark;
+        font-weight: 600;
+        margin-top: 20px;
+      }
+    }
+  }
+
+  &-demo {
+    &-content {
+      &-video {
+        width: 100%;
+        max-width: 600px;
+        margin-right: auto;
+        margin-left: auto;
+      }
+      &-figures{
+        @extend .service-aiParking-demo-content-video;
+        max-width: 400px;
+      }
+      &-chart{
+        @extend .service-aiParking-demo-content-video;
+        &-main{
+          &-chartCircle{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 100%;
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+<url>
+    <loc>{{link}}</loc>
+    <image:image>
+        <image:loc>{{image_link}}</image:loc>
+        <image:caption>{{image_caption}}</image:caption>
+    </image:image>
+    <lastmod>{{lastmod}}</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+</url>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" >
+    <url>
+    <loc>http://websomot.local/post-content/huong-dan-nen-website-voi-apache-window-4.html</loc>
+    <image:image>
+        <image:loc>http://websomot.local/assets/img/default/post-content.png</image:loc>
+        <image:caption>Hướng dẫn nén website với apache window</image:caption>
+    </image:image>
+    <lastmod>--T::+07:00</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+</url>
+<url>
+    <loc>http://websomot.local/post-content/class-php-tuong-tac-voi-csdl-thong-qua-pdo-5.html</loc>
+    <image:image>
+        <image:loc>http://websomot.local/assets/img/default/post-content.png</image:loc>
+        <image:caption>Class PHP tương tác với CSDL thông qua PDO</image:caption>
+    </image:image>
+    <lastmod>--T::+07:00</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+</url>
+</urlset>

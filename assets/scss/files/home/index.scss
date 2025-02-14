@@ -1,0 +1,251 @@
+@import "../../_common.scss";
+
+.home {
+  overflow-x: hidden;
+  &-banner{
+    background-image: url("assets/img/page/home/banner-bg.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    &-main{
+      padding-bottom: 50px;
+      padding-top: 50px;
+      &-img{
+        width: 100%;
+        height: auto;
+        font-size: 0;
+      }
+    }
+  }
+  &-mission {
+    position: relative;
+    margin-top: 220px;
+    margin-bottom: 220px;
+    background: $main-bg-light;
+
+    &:before {
+      content: '';
+      width: 0;
+      height: 0;
+      border-left: 100vw solid transparent;
+      border-bottom: 120px solid $main-color-light;
+      border-top: 0 solid transparent;
+      position: absolute;
+      top: -120px;
+      left: 0;
+    }
+
+    &:after {
+      content: '';
+      width: 0;
+      height: 0;
+      border-bottom: 120px solid $main-bg-light;
+      border-right: 100vw solid transparent;
+      border-top: 0 solid transparent;
+      position: absolute;
+      top: -120px;
+      left: 0;
+    }
+
+    .home-mission-footer {
+      &:before {
+        content: '';
+        width: 0;
+        height: 0;
+        border-bottom: 120px solid $main-color-light;
+        border-right: 100vw solid transparent;
+        border-top: 0 solid transparent;
+        position: absolute;
+        bottom: -120px;
+        left: 0;
+        transform: rotateX(180deg);
+      }
+
+      &:after {
+        content: '';
+        width: 0;
+        height: 0;
+        border-bottom: 120px solid $main-bg-light;
+        border-left: 100vw solid transparent;
+        border-top: 0 solid transparent;
+        position: absolute;
+        bottom: -120px;
+        left: 0;
+        transform: rotateX(180deg);
+      }
+    }
+
+    .home-mission-content {
+      margin: 50px 0;
+      padding: 50px 0;
+    }
+  }
+
+  .home-service {
+    .home-service-item {
+      margin-bottom: 100px;
+      .home-service-btn {
+      }
+    }
+  }
+
+
+  .home-achievement {
+    @include keyFrames(openBox) {
+      0% {
+        transform: rotateX(120deg);
+        transform-origin: bottom;
+      }
+      100% {
+        transform: rotateX(0deg);
+        transform-origin: bottom;
+      }
+    }
+
+    .home-achievement-box {
+      perspective: 500px;
+
+      .home-achievement-item {
+        transform: rotateX(120deg);
+        transform-origin: bottom;
+        backface-visibility: hidden;
+        animation-fill-mode: forwards;
+        animation-duration: 1s;
+        animation-timing-function: ease;
+        background: $main-color-dark;
+        color: #fff;
+
+        &.interacted {
+          animation-name: openBox;
+        }
+
+        &.delay {
+          animation-delay: 0.8s;
+        }
+      }
+    }
+  }
+
+  .home-coreValue {
+    .home-coreValue-list {
+      background-color: $main-color-dark;
+      border-radius: 20px;
+      padding: 15px 0px;
+      margin: 15px 15px;
+      position: relative;
+      color: #ffffff;
+
+      .home-coreValue-item {
+        position: relative;
+        padding: 30px 35px;
+        border-bottom: 1px solid #ffffff;
+
+        &:before {
+          content: "";
+          width: 43px;
+          height: 40px;
+          background-image: url("/assets/img/page/home/arrow-left.png");
+          background-size: contain;
+          position: absolute;
+          left: -15px;
+          top: 50%;
+          margin-top: -20px;
+        }
+
+        &:after {
+          content: "";
+          width: 35px;
+          height: 40px;
+          background-image: url("/assets/img/page/home/arrow-right.png");
+          background-size: contain;
+          position: absolute;
+          right: -14px;
+          top: 50%;
+          margin-top: -20px;
+        }
+
+        &:last-of-type {
+          border-bottom: none;
+        }
+
+        p {
+          display: inline;
+          vertical-align: middle;
+
+        }
+      }
+
+      @include responsiveMin(992px) {
+        padding: 15px 0;
+        .home-coreValue-item {
+          padding-top: 15px;
+          padding-bottom: 15px;
+        }
+      }
+    }
+  }
+
+  .home-partner {
+    background: $main-bg-light;
+
+    .home-partner-hiddenOverflow {
+      overflow: hidden;
+
+      .home-partner-list {
+        display: flex;
+        flex-wrap: nowrap;
+        transition-duration: 0.6s;
+        .home-partner-item {
+          display: flex;
+          flex: 0 0 50%;
+          flex-direction: column;
+          justify-content: space-between;
+          padding-right: 1%;
+          padding-left: 1%;
+          margin-bottom: 30px;
+          @include responsiveMin(768px) {
+            flex: 0 0 25%;
+          }
+
+          .home-partner-item-logo {
+            width: 70%;
+            margin-right: auto;
+            margin-left: auto;
+            padding: 7.5px 15px;
+          }
+
+          .home-partner-item-name {
+            font-weight: 600;
+
+          }
+        }
+      }
+    }
+  }
+}
+
+.home-title {
+  position: relative;
+  width: fit-content;
+
+  &:before {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(to right, $main-color-light, $main-color-dark);
+  }
+
+  &:after {
+    content: "";
+    position: absolute;
+    bottom: -10px;
+    left: 25%;
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(to right, $main-color-light, $main-color-dark);
+  }
+}
+

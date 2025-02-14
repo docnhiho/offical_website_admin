@@ -1,0 +1,136 @@
+<div class="admin-content-page">
+    <div class="admin-content-title">
+        <p class="admin-content-title-text">
+            R&D Product
+        </p>
+    </div>
+    <div class="admin-dashboard-content margin-4">
+        <div class="admin-dashboard-main ">
+            <p class="ttile">LISTING</p>
+            <div class="admin-content-main ">
+                <!-- <table style="width: 100%">
+                    <tr>
+                        <th style="width: 10%">No.</th>
+                        <th style="width: 16%">Technology name</th>
+                        <th style="width: 16%">Link website (Slug)</th>
+                        <th style="width: 16%">Meta description</th>
+                        <th style="width: 16%">Create by</th>
+                        <th style="width: 16%">Create date</th>
+                        <th style="width: 10%"> </th>
+                    </tr>
+                    <tr>
+                        <td>1.</td>
+                        <td>Image</td>
+                        <td>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Soluta facilis earum nisi
+                            culpa explicabo beatae dolore a harum quis, commodi sunt, enim, aperiam ullam eos
+                            vitae vero quia consectetur praesentium.</td>
+                        <td>Lorem ipsum dolor sit amet consectetur adipisicing elit. Perferendis architecto
+                            perspiciatis eligendi reprehenderit maiores, obcaecati autem tempora modi minima
+                            natus sequi ab nam repellendus magnam, laboriosam nesciunt praesentium corrupti rem.
+                        </td>
+                        <td>abc</td>
+                        <td>zxc</td>
+
+                        <td class="module-action">
+                            <img class="table-img" src="../../../../assets/img/system/MoreVertical.png" alt="">
+                            <div class="module-content">
+                                <p class="view-btn">View</p>
+                                <p class="delete-btn">Delete</p>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2.</td>
+                        <td>Image</td>
+                        <td>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Soluta facilis earum nisi
+                            culpa explicabo beatae dolore a harum quis, commodi sunt, enim, aperiam ullam eos
+                            vitae vero quia consectetur praesentium.</td>
+                        <td>Lorem ipsum dolor sit amet consectetur adipisicing elit. Perferendis architecto
+                            perspiciatis eligendi reprehenderit maiores, obcaecati autem tempora modi minima
+                            natus sequi ab nam repellendus magnam, laboriosam nesciunt praesentium corrupti rem.
+                        </td>
+                        <td>abc</td>
+                        <td>zxc</td>
+                        <td class="module-action">
+                            <img class="table-img" src="../../../../assets/img/system/MoreVertical.png" alt="">
+                            <div class="module-content">
+                                <p class="view-btn">View</p>
+                                <p class="delete-btn">Delete</p>
+                            </div>
+                        </td>
+                    </tr>
+                </table> -->
+                <table style="width: 100%">
+                    <thead>
+                        <tr>
+                            <th style="width: 10%">No.</th>
+                            <th style="width: 16%">Technology name</th>
+                            <th style="width: 16%">Category</th>
+                            <th style="width: 16%">Short description</th>
+                            <th style="width: 16%">Create by</th>
+                            <th style="width: 16%">Create date</th>
+                            <th style="width: 10%"></th>
+                        </tr>
+                    </thead>
+                    <tbody id="tech-list"></tbody>
+                </table>
+                <div class="btn-action">
+                    <div class="cta-button technology-listing--content-button">
+                        <button class="add-btn">Add new</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- ADD NEW TECHNOLOGY PAGE -->
+<template id="add-new-technology">
+    <div class="popup ">
+        <div class="popup-form">
+
+            <div class="popup-content">
+                <div class="popup-content-sidebar">
+                    <b>R&D product settings</b>
+                    <p class="text">Configure and manage R&D product details to optimize your technology pages for search
+                        engines. Add a slug, upload Open Graph images, and define title tags and meta descriptions for
+                        improved visibility and engagement.</p>
+                </div>
+                <div class="popup-content-form">
+                    <form id="techForm" onsubmit="return false;">
+                        <div class="popup-content-form-field">
+                            <label class="require" for="technologyName">Technology name</label>
+                            <input type="text" name="technologyName" id="technologyName" placeholder="Enter technology name" required>
+                        </div>
+                        <div class="popup-content-form-field">
+                            <label class="require" for="category">Category</label>
+                            <select name="category" id="category" required>
+                                <option value=1>Material Analysis</option>
+                                <option value=2>Defect Detection for Semi-conductor process</option>
+                                <option value=3>ELP</option>
+                                <option value=7>Pose Estimation</option>
+
+                            </select>
+                        </div>
+                        <div class="popup-content-form-field">
+                            <label class="require" for="metaDescription">Short description</label>
+                            <textarea name="metaDescription" id="metaDescription" placeholder="Enter a description" required></textarea>
+                        </div>
+                        <div class="popup-content-form-field">
+                            <label class="require" for="thumbnail">Thumbnail</label>
+                            <input type="file" name="thumbnail" id="thumbnail" placeholder="Enter creator's name" required>
+                        </div>
+                        
+                        
+                    
+                        <div class="popup-content-form-field">
+                            <button type="button" class="btn-save" onclick="submitForm()">Save</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

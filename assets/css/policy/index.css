@@ -1,0 +1,15 @@
+.policy {
+  line-height: 2em;
+}
+.policy table {
+  border: none;
+}
+.policy table thead {
+  border-bottom: 2px solid #000;
+}
+.policy table tr {
+  border-bottom: 1px solid #ccc;
+}
+.policy table tr td, .policy table tr th {
+  border: none;
+}

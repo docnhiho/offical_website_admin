@@ -1,0 +1,270 @@
+@import "../../_common.scss";
+$requireColor: red;
+
+// .register-form{
+
+//     position: relative;
+//     &:after{
+//         content: "";
+//         background-image: url("assets/img/page/user/register/bg.jpg");
+//         background-repeat: repeat-y;
+//         background-size: cover;
+//         opacity: 0.6;
+//         top: 0;
+//         left: 0;
+//         bottom: 0;
+//         right: 0;
+//         position: absolute;
+//         z-index: -1;
+//     }
+
+//     /*general */
+//     .register-lineStep-desktop{
+//         display: none;
+//     }
+//     .register-lineStep-mobile{
+//         display: block;
+//         svg{
+//             display: inline-block;
+//         }
+//         .register-lineStep{
+//             display: inline-block;
+
+//         }
+//         .step-active{
+//             circle{
+//                 fill: $main-color-light;
+//             }
+//         }
+//     }
+//     .error-border{
+//         border-color: red;
+//     }
+//     .error-text{
+//         color: red;
+//         margin-bottom: 15px;
+//     }
+//     @include responsiveMin(570px){
+//         .register-lineStep-desktop{
+//             display: block;
+//             .register-lineStep{
+//                 display: inline-block;
+//                 opacity: 0.5;
+//             }
+//             .step-active{
+//                 opacity: 1;
+//                 svg{
+//                     text{
+//                         font-style: italic;
+//                         fill: #fff;
+//                     }
+//                 }
+//             }
+//         }
+//         .register-lineStep-mobile{
+//             display: none;
+//         }
+//     }
+
+//     .register-fullscreen{
+//         display: none;
+//         top:0;
+//         bottom: 0;
+//         left: 0;
+//         right: 0;
+//         height: 100%;
+//         &.register-active{
+//             display: block;
+//         }
+//     }
+//     .register-btnGroup{
+//         .register-border-right{
+//             border-right: 1px $main-color-dark dotted;
+//         }
+//         .register-step{
+//         }
+//         .register-continue-btn, .register-submit-btn{
+//             box-shadow: 5px 5px lighten($main-color-light, 15%);
+//         }
+//         .register-cancel-btn{
+//             box-shadow: 5px 5px lighten($main-color-pink-light, 15%);
+//         }
+//     }
+    
+//     /* step 1: infomation of accout */
+//     .register-infoAccount{
+//         @include posCenter;
+
+//         .register-leftPage-infoAccount{
+//             .register-sayHi{
+//                 font-size: 20px;
+//                 margin-bottom: 15px;
+//             }
+//             .register-foreword{
+//                 font-style: italic;
+//                 margin-bottom: 30px;
+//                 .register-transLogin{
+//                     color: $main-color-light;
+//                     font:{
+//                         style: normal;
+//                         weight:600;
+//                     }
+//                 }
+//             }
+//         }
+
+//         .register-rightPage-infoAccount{
+
+//             .register-infoAccount-item-title{
+//                 .register-enterRequire{
+//                     color: $requireColor;
+//                 }
+//             }
+//             .register-infoAccount-item{
+//                 padding-left: 0px;
+//                 padding-right: 0px;
+//                 .register-infoAccount-item-title{
+//                     margin-bottom: 10px;
+//                     padding-left: 0px;
+//                     padding-right: 0px;
+//                 }
+//             }
+//         }
+//         @include responsiveMin(576px){
+
+//             .register-leftPage-infoAccount{
+//                 border-right: dotted 1px #000;
+
+//             }
+//         }
+//     }
+
+
+//     /* step 2: infomation of user */
+//     .register-infoUser{
+//         @include posCenter;
+//         .register-infoUser-item{
+//             .register-infoUser-item-title{
+//                 display: flex;
+//                 align-items: center;
+//                 padding-left: 0;
+//                 padding-right: 0;
+//                 margin-bottom: 15px;
+//             }
+//         }
+//     }
+
+
+//     /* step 3: enter the captcha */
+
+//     .register-captcha{
+//         @include posCenter;
+//         .register-captcha-content{
+//             .register-captcha-preface{
+//                 margin-bottom: 30px;
+
+//             }
+//             .register-captcha-main{
+//                 margin-bottom: 30px;
+//                 .register-captcha-img{
+//                     display: inline-block;
+//                     height: 40px;
+//                 }
+//                 #register-captcha-value{
+//                     display: inline-block;
+//                     width: 50%;
+//                     margin-left: 30px;
+//                 }
+//             }
+//             .register-captcha-condition{
+//                 margin-bottom: 30px;
+//                 label[for='register-captcha-checkbox'] {
+//                     font-style: italic;
+//                     margin-left: 15px;
+//                 }
+//                 .register-captcha-highlight{
+//                     font-style: normal;
+//                     color: $main-color-light;
+//                 }
+//             }
+//         }
+//     }
+// }
+// @include responsiveMin(576px){
+//     .register-form{
+//         background-repeat: no-repeat;
+//         .register-leftPage-infoAccount{
+//             border-right: dotted 1px #000;
+//         }
+//     }
+// }
+.login-page {
+    background-color: #fafafa;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: 1fr;
+    grid-column-gap: 10px;
+    grid-row-gap: 0px;
+
+    .mainContent {
+        background-color: #ffffff;
+        border-radius: 16px;
+        box-shadow: 0px 4px 4px 0px var(--Black-Black-100, rgba(12, 12, 13, 0.05)), 0px 16px 32px 0px var(--Black-Black-200, rgba(12, 12, 13, 0.10));
+        grid-area: 1 / 8 / 2 / 12;
+        margin: auto 0;
+        font-family: var(--Body-Font-family, Inter);
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 24px;
+        .formLog {
+            padding: 32px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+
+            .textTitle {
+                color: $main-color-light;
+                font-size: 32px;
+                font-weight: 400;
+                line-height: 48px;
+                letter-spacing: 0.25px;
+            }
+
+            .formTitle {
+                .titleForm {
+                    letter-spacing: 0.5px;
+                    &::after {
+                        content: " *";
+                        color: var(--Text-Danger-Default, #DE480C);
+                        letter-spacing: 0.5px;
+                    }
+                   
+                }
+                .btnSummit{
+                    background-color: $main-color-light;
+                    color: #ffffff;
+                    letter-spacing: 0.5px;
+                }
+
+            }
+
+        }
+        .account{
+            display: flex;
+            gap: 5px;
+            flex-direction: row;
+            justify-content: center;
+            padding: 0 24px 32px 24px;
+            .register{
+                font-weight: 700;
+                text-decoration-line: underline;
+                text-decoration-style: solid;
+            }
+        }
+    }
+
+    .img {
+        grid-area: 1 / 1 / 2 / 7
+    }
+}

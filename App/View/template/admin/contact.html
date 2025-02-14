@@ -1,0 +1,196 @@
+<div class="admin-content-page">
+    <div class="admin-content-title">
+        <p class="admin-content-title-text">
+            Technology
+        </p>
+    </div>
+    <div class="admin-dashboard-content margin-4">
+
+        <div class="admin-dashboard-main ">
+            <div class="admin-content-main ">
+                <div class="content-info">
+                    <div class="content-info-title">
+                        <div class="headline">
+                            <p class="title-text">Headline</p>
+                            <p class="content-text">Improve technology, innovate the world</p>
+                        </div>
+                        <div class="sub">
+                            <p class="title-text">Subheadline</p>
+                            <p class="content-text">Our Technologies</p>
+                        </div>
+                    </div>
+                    <div class="content-info-description">
+                        <p class="title-text">Description</p>
+                        <table style="width: 100%">
+                            <thead>
+                                <tr>
+                                    <th style="width: 10%">No.</th>
+                                    <th style="width: 33%">Office name </th>
+                                    <th style="width: 33%">Phone number</th>
+                                    <th style="width: 33%">Address</th>
+                                    <th style="width: 10%"></th>
+                                </tr>
+                            </thead>
+                            <tbody id="contact-list">
+                               
+                            </tbody>
+                        </table>
+                        <div class="btn-action">
+                            <div class="edit-button ">
+                                <button class="edit-btn">Edit</button>
+                            </div>
+                            <div class="cta-button admin-contact-add-content-button ">
+                                <button class="add-btn">Add new contact</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CEO SETTING -->
+            <div class="admin-seo-setting ">
+                <div class="admin-seo-setting-content">
+                    <p class="admin-seo-setting-content-title">
+                        SEO SETTINGS
+                    </p>
+                    <div class="admin-seo-setting-image">
+                        <img src="../../../../assets/img/page/home/CEOSetingHomepage.png" alt="">
+                    </div>
+                    <div class="admin-seo-setting-content-titletag">
+                        <p class="tag">Title tag</p>
+                        <p class="text titleTag"></p>
+                    </div>
+                    <div class="divider">
+                    </div>
+                    <div class="admin-seo-setting-content-titletag">
+                        <p class="tag">Slug</p>
+                        <p class="text slug"></p>
+                    </div>
+                    <div class="divider"></div>
+
+                    <div class="admin-seo-setting-content-titletag">
+                        <p class="tag">Meta description</p>
+                        <p class="text description"></p>
+                    </div>
+                    <div class="admin-seo-setting-content-button">
+                        <input type="button" value="Update SEO" id="add-btn-seo">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<!-- POPUP EDIT SEO -->
+<template id="edit-seo-content">
+    <div class="popup ">
+        <div class="popup-form">
+
+            <div class="popup-content">
+                <div class="popup-content-sidebar">
+                    <b>SEO Settings</b>
+                    <p class="text">Configure and manage SEO details to optimize your technology pages for search
+                        engines. Add a slug, upload Open Graph images, and define title tags and meta descriptions for
+                        improved visibility and engagement.</p>
+                </div>
+                <div class="popup-content-form">
+                    <form id="seo-form">
+                        <div class="popup-content-form-field ">
+                            <label class="require" for="slug">Slug</label>
+                            <input type="text" name="slug" id="slug" placeholder="Enter a unique URL">
+                        </div>
+                        <div class="popup-content-form-field ">
+                            <label class="require" for="titleTag">Title tag</label>
+                            <input type="text" name="titleTag" id="titleTag" placeholder="Enter a unique URL">
+                        </div>
+                        <div class="popup-content-form-field ">
+                            <label class="require" for="description">Meta description</label>
+                            <input type="textarea" name="description" id="description" placeholder="Enter a unique URL">
+                        </div>
+                        <div class="popup-content-form-field ">
+                            <label class="require" for="fileInput">Meta description</label>
+                            <label class="upload-box">
+                                <input type="file" id="fileInput" hidden>
+                                <div class="upload-content">
+                                    <span class="plus-sign">+</span>
+                                    <span class="upload-text">Upload</span>
+                                </div>
+                            </label>
+                        </div>
+
+                        <div class="popup-content-form-field ">
+                            <input class="btn-save update-seo" id="save-seo" type="button" value="Save">
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>
+
+<!-- POPUP ADD CONTACT -->
+<template id="add-new-contact">
+    <div class="popup ">
+        <div class="popup-form">
+
+            <div class="popup-content">
+                <div class="popup-content-sidebar">
+                    <b>SEO Settings</b>
+                    <p class="text">Configure and manage SEO details to optimize your technology pages for search
+                        engines. Add a slug, upload Open Graph images, and define title tags and meta descriptions for
+                        improved visibility and engagement.</p>
+                </div>
+                <div class="popup-content-form">
+                    <form>
+                        <div class="popup-content-form-field ">
+                            <label class="require" for="">Representative name</label>
+                            <input type="text" name="name" id="name" placeholder="Enter the representative’s full name">
+                        </div>
+                        <div class="popup-content-form-field ">
+                            <label class="require" for="">Office name</label>
+                            <input type="text" name="office" id="office" placeholder="Enter the name of the office">
+                        </div>
+                        <div class="popup-content-form-field ">
+                            <label class="require" for="">Phone number</label>
+                            <input type="textarea" name="phoneNumber" id="phoneNumber" placeholder="Enter a valid phone number">
+                        </div>
+                        <div class="popup-content-form-field ">
+                            <label class="require" for="">Address</label>
+                            <input type="textarea" name="address" id="address" placeholder="Write the full address of the office">
+                        </div>
+                        <div class="popup-content-form-field ">
+                            <label class="require" for="">Map link</label>
+                            <input type="textarea" name="link" id="link" placeholder="Enter the URL of the Google Maps location">
+                        </div>
+
+                        <div class="popup-content-form-field ">
+                            <button type="button" class="btn-save" onclick="submitFormContact()">Save</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>
+
+<!-- <template id="admin-dashboard-template-user-new">
+    <div class="admin-dashboard-user-item align-center">
+        <div class="img-box-1-1 margin-bottom-2 padding-1 border border-color-ccc border-radius-50percent">
+            <img class="" src="[[avatar]]">
+        </div>
+        <p class="admin-dashboard-user-item-name margin-bottom-3">[[name]]</p>
+        <p class="admin-dashboard-user-item-date">[[register-date]]</p>
+    </div>
+</template>
+
+<template id="admin-dashboard-template-user-online">
+    <div class="admin-dashboard-user-item align-center">
+        <div class="img-box-1-1 margin-bottom-2 padding-1 border border-color-ccc border-radius-50percent">
+            <img class="" src="[[avatar]]">
+        </div>
+        <p class="admin-dashboard-user-item-name margin-bottom-3">[[name]]</p>
+        <p class="admin-dashboard-user-item-time">[[online-time]]</p>
+    </div>
+</template> -->

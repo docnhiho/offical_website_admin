@@ -1,0 +1,214 @@
+.title-box-double-bottom-left {
+  position: relative;
+  width: fit-content;
+  padding: 7.5px 15px;
+  margin-bottom: 50px;
+  margin-right: auto;
+  margin-left: auto;
+}
+.title-box-double-bottom-left:before, .title-box-double-bottom-left:after {
+  position: absolute;
+  content: "";
+  width: 100%;
+  height: 100%;
+  border-bottom: 2px solid #1A2B6D;
+  border-right: 2px solid #1A2B6D;
+  border-bottom-right-radius: 5px;
+}
+.title-box-double-bottom-left:before {
+  top: 0;
+  left: 3px;
+}
+.title-box-double-bottom-left:after {
+  top: 3px;
+  left: 0;
+}
+
+.service-aiParking-banner {
+  position: relative;
+  overflow: hidden;
+}
+.service-aiParking-banner-content {
+  position: relative;
+  padding-top: 50px;
+  padding-bottom: 50px;
+  z-index: 2;
+}
+.service-aiParking-banner-content-text-title {
+  margin-bottom: 50px;
+  font-size: 2rem;
+  color: white;
+  -webkit-text-stroke: 2px black;
+  text-shadow: 2px 2px 4px #aaa;
+}
+.service-aiParking-banner-content-text-main {
+  margin-bottom: 50px;
+  font-size: 1.5rem;
+  -webkit-text-stroke: 1px white;
+  text-shadow: 1px 1px 2px #aaa;
+}
+@media only screen and (min-width: 430px) {
+  .service-aiParking-banner-content-text-title {
+    font-size: 2.5rem;
+  }
+  .service-aiParking-banner-content-text-main {
+    font-size: 2rem;
+  }
+}
+@media only screen and (min-width: 768px) {
+  .service-aiParking-banner-content-text-title {
+    font-size: 3.5rem;
+  }
+  .service-aiParking-banner-content-text-main {
+    font-size: 2.5rem;
+  }
+}
+.service-aiParking-banner-bg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+}
+.service-aiParking-banner-bg img {
+  width: 100%;
+  display: block;
+}
+.service-aiParking-banner-bg-1 {
+  position: relative;
+  overflow: hidden;
+}
+.service-aiParking-banner-bg-1:before {
+  content: "";
+  display: block;
+  padding-top: 100%;
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  background: #4682B4;
+  opacity: 0.8;
+  transform: skewX(-30deg) translateX(-70%);
+  mix-blend-mode: screen;
+}
+.service-aiParking-banner-bg-2 {
+  opacity: 0.6;
+}
+.service-aiParking-current {
+  background: #eee;
+  padding-top: 30px;
+  padding-bottom: 30px;
+}
+.service-aiParking-current-content {
+  box-shadow: 0px 0px 5px 3px #ccc;
+  padding: 30px 15px 0 15px;
+}
+.service-aiParking-current-content-header {
+  color: white;
+  -webkit-text-stroke: 2px black;
+  text-shadow: 2px 2px 4px #aaa;
+  text-align: center;
+  padding-bottom: 30px;
+}
+.service-aiParking-current-content-header-text, .service-aiParking-current-content-header-x {
+  font-size: 2rem;
+}
+.service-aiParking-current-content-header-x {
+  color: red;
+}
+.service-aiParking-current-content-item {
+  height: 100%;
+  background: #4682B4;
+  border-radius: 25px;
+  overflow: hidden;
+}
+.service-aiParking-current-content-item-image img {
+  display: block;
+  width: 100%;
+}
+.service-aiParking-current-content-item-text {
+  padding: 50px 30px;
+  text-align: center;
+  color: #fff;
+}
+.service-aiParking-feature-item {
+  padding: 15px;
+  height: 100%;
+}
+.service-aiParking-feature-item-content {
+  border-radius: 25px;
+  overflow: hidden;
+  height: 100%;
+  box-shadow: 0px 0px 4px 1px #333;
+}
+.service-aiParking-feature-item-content-img {
+  border-radius: 25px;
+  overflow: hidden;
+}
+.service-aiParking-feature-item-content-text {
+  padding: 30px 15px;
+  text-align: center;
+}
+.service-aiParking-advantages {
+  background: #eee;
+}
+.service-aiParking-advantages-content-item-title .icon {
+  color: #48b02c;
+  font-weight: 700;
+}
+.service-aiParking-advantages-downloads {
+  display: flex;
+  justify-content: center;
+}
+.service-aiParking-advantages-downloads .try-it {
+  font-size: 2rem;
+  font-weight: 600;
+  font-style: italic;
+}
+.service-aiParking-advantages-downloads .download-btn {
+  width: 50px;
+  height: 50px;
+  padding: 5px;
+  background: #8db3d3;
+  border-radius: 50em;
+}
+.service-aiParking-applyFor {
+  background: linear-gradient(to right bottom, #8db3d3, #fff);
+}
+.service-aiParking-applyFor .adjust-width {
+  max-width: 600px;
+}
+.service-aiParking-applyFor-item {
+  height: 100%;
+}
+.service-aiParking-applyFor-item-img {
+  width: 100%;
+  max-width: 200px;
+  padding: 50px;
+  background: #eee;
+  border: 1px solid #ccc;
+  border-radius: 50em;
+  margin-left: auto;
+  margin-right: auto;
+}
+.service-aiParking-applyFor-item-text {
+  text-align: center;
+  color: #000080;
+  font-weight: 600;
+  margin-top: 20px;
+}
+.service-aiParking-demo-content-video, .service-aiParking-demo-content-chart, .service-aiParking-demo-content-figures {
+  width: 100%;
+  max-width: 600px;
+  margin-right: auto;
+  margin-left: auto;
+}
+.service-aiParking-demo-content-figures {
+  max-width: 400px;
+}
+.service-aiParking-demo-content-chart-main-chartCircle {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+}

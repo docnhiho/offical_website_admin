@@ -1,0 +1,21 @@
+<div style="padding: 15px; text-align: center; background-color: #5C8FFF; background: linear-gradient(#5C8FFF, #916CFF)">
+    <h1>{{domain_name}}</h1>
+    <p>{{user.resetPw||trans}}</p>
+</div>
+<div style="margin-top: 15px;">
+    {{user.resetPwHi||trans}} <b>{{user_name}}</b>
+    <br>
+    <br>
+    <p>{{user.resetMailReason||trans}}</p>
+    <p>{{user.resetMailClick||trans}}</p>
+    <a href="{{link}}" title="Reset password" style="display: inline-block; background-color: #7fb0f9; padding: 7.5px 15px; border-radius: 5px;">{{user.resetPw||trans}}</a>
+
+    <p>{{user.resetMailOtherWayToClick||trans}}</p>
+    <a href="{{link}}" title="Đặt lại mật khẩu">{{link}}</a>
+
+    <br>
+    <br>
+    <p>{{user.resetMailCancel||trans}}</p>
+
+    {{user.resetMailBestRegards||trans}}
+</div>

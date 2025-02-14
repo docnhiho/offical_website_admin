@@ -1,0 +1,49 @@
+.profile-page {
+  position: relative;
+  padding: 30px;
+}
+.profile-page .profile-banner {
+  position: absolute;
+  height: 100px;
+  width: 100%;
+  top: 1px;
+  left: 0;
+  background-color: #8db3d3;
+  opacity: 0.3;
+  z-index: -1;
+}
+.profile-page .profile-banner .profile-banner-cross {
+  position: absolute;
+  top: 34px;
+  left: 15%;
+  right: 15%;
+  height: 2px;
+  background-color: #fff;
+}
+.profile-page .profile-banner .profile-banner-cross.profile-banner-cross2 {
+  top: 67px;
+}
+.profile-page .profile-main {
+  background: #fff;
+  max-width: 600px;
+  margin-right: auto;
+  margin-left: auto;
+  padding: 15px;
+  border: 4px #4682B4 double;
+  border-radius: 30px;
+}
+.profile-page .profile-main .profile-title {
+  margin-bottom: 30px;
+  border-bottom: 2px #4682B4 dotted;
+}
+.profile-page .profile-main .profile-title .img-box-1-1 {
+  width: 50px;
+}
+.profile-page .profile-main .profile-title .profile-name {
+  display: inline-block;
+  vertical-align: middle;
+  font-size: 18px;
+  font-weight: 600;
+  margin-left: 30px;
+  color: #4682B4;
+}

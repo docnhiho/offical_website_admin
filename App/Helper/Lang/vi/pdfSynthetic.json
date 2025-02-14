@@ -1,0 +1,18 @@
+{
+  "EnVersion": "Phiên bản tiếng Anh",
+  "ViVersion": "Phiên bản tiếng Việt",
+  "aiParkingContent1": "AI Parking là dịch vụ chia sẻ chỗ đậu xe dựa trên AI với CCTV, cách mạng hóa cách mà người lái xe tìm và sử dụng chỗ đậu xe.",
+  "aiParkingContent2": "Nó cũng tạo điều kiện thuận lợi cho việc vào và ra khỏi bãi đậu xe thông qua xác thực xe tự động, và đơn giản hóa quy trình thanh toán bằng cách tự động tính phí đậu xe.",
+  "aiParkingContent3": "Các tính năng bảo mật nâng cao để phát hiện đậu xe trái phép cũng được bao gồm, tăng cường an toàn và tuân thủ.",
+  "aiParkingContent4": "Giải pháp AI Parking này mang đến trải nghiệm đậu xe hiệu quả, an toàn và tiện lợi hơn cho tất cả người dùng.",
+  "xtalabContent1": "XTALAB là một ứng dụng tiên tiến cho Phân tích Hình ảnh TEM, sử dụng công nghệ AI tiên tiến. Với khả năng dự đoán nhóm không gian của tinh thể sử dụng SADPs với độ chính xác trên 92%, XTALAB nổi bật trong lĩnh vực phân tích hình ảnh kính hiển vi.",
+  "xtalabContent2": "Ứng dụng có thể tạo ra hình ảnh giống SADP tổng hợp từ các tệp CIF và biến đổi hình ảnh giống SADP tổng hợp (hoặc mô phỏng) thành các biểu diễn thực tế hơn. XTALAB cung cấp các giao diện đơn giản và toàn diện, cho phép người dùng dễ dàng khai thác các thuật toán AI mạnh mẽ của nó. Các thuật toán này, được gắn nhãn XTALABTM, có thể mở rộng để giải quyết các thách thức nghiên cứu trong nhiều lĩnh vực khác nhau.",
+  "xtalabContent3": "Đối với phân tích hình ảnh kính hiển vi thường yêu cầu chuyên môn và thời gian phân tích dài, XTALAB cung cấp một giải pháp nhanh chóng và hiệu quả, giảm đáng kể thời gian cần thiết cho phân tích chính xác.",
+  "elpContent1": "Nền tảng họp trực tuyến sáng tạo này được thiết kế để mọi người đều có thể tiếp cận, bao gồm cả người khiếm thị.",
+  "elpContent2": "Các tính năng chính bao gồm nhận diện biểu cảm khuôn mặt theo thời gian thực, cho phép người tham gia hiểu được cảm xúc của người khác trong cuộc họp. Nền tảng cũng cho phép người dùng chia sẻ và xem trước các tập tin một cách liền mạch.",
+  "elpContent3": "Là một giải pháp dựa trên nền tảng web, nó cung cấp khả năng truy cập dễ dàng từ bất kỳ thiết bị nào có kết nối internet. Ngoài ra, nền tảng còn có chức năng dịch văn bản thành âm thanh, đặc biệt dành cho người khiếm thị.",
+  "elpContent4": "Cách tiếp cận toàn diện này đảm bảo một trải nghiệm thân thiện và bao trùm cho tất cả người tham gia.",
+  "visionVerseContent1": "VisionVerse là giải pháp hướng dẫn số tuyến xe buýt dựa trên phân tích video AI dành cho người khiếm thị, cung cấp dịch vụ nhận diện số tuyến xe buýt 'thời gian thực' với công nghệ phân tích video AI chuyên biệt của LightVision.",
+  "visionVerseContent2": "Nó cung cấp giao diện thân thiện với người dùng, cho phép ngay cả những người lần đầu sử dụng cũng có thể dễ dàng truy cập. Để cải thiện khả năng hiển thị của ứng dụng, các màu tương phản cao được sử dụng để người dùng dễ dàng phân biệt các yếu tố trên màn hình, và văn bản được hiển thị bằng phông chữ lớn và đậm. Ngoài ra, nó cung cấp âm thanh chất lượng cao để truyền tải thông tin rõ ràng và chính xác về số xe buýt và các thông tin liên quan khác.",
+  "visionVerseContent3": "VisionVerse giúp người khiếm thị sử dụng phương tiện giao thông công cộng dễ dàng hơn."
+}

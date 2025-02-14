@@ -1,0 +1,18 @@
+{
+  "EnVersion": "English Version",
+  "ViVersion": "Vietnamese Version",
+  "aiParkingContent1": "AI Parking is a CCTV-based AI parking sharing service that revolutionizes the way drivers find and use parking spaces.",
+  "aiParkingContent2": "It also facilitates smooth entry and exit to parking lots through automatic vehicle authentication, and simplifies the billing process by automatically calculating parking fees.",
+  "aiParkingContent3": "Advanced security features for detecting illegal parking are also included, enhancing safety and compliance.",
+  "aiParkingContent4": "This AI Parking solution offers a more efficient, safe, and convenient parking experience for all users.",
+  "xtalabContent1": "XTALAB is an advanced application for TEM Image Analysis, utilizing cutting-edge AI technology. With the ability to predict space groups of crystals using SADPs with over 92% accuracy, XTALAB stands out in the field of microscopic image analysis.",
+  "xtalabContent2": "The application can generate synthetic SADP-like images from CIF files and transform synthetic (or simulated) SADP-like images into more realistic representations. XTALAB offers simple and comprehensive interfaces, allowing users to easily harness its powerful AI algorithms. These algorithms, branded as XTALABTM, can be extended to address various research challenges across different fields.",
+  "xtalabContent3": "For microscopic image analysis that typically requires expertise and lengthy analysis times, XTALAB provides a rapid and efficient solution, significantly reducing the time needed for accurate analysis.",
+  "elpContent1": "This innovative online meeting platform is designed to be accessible for everyone, including the visually impaired.",
+  "elpContent2": "Key features include real-time facial expression recognition, allowing participants to understand the emotions of others during meetings. The platform also enables users to share and preview files seamlessly.",
+  "elpContent3": "As a web-based solution, it provides easy access from any device with an internet connection. Additionally, the platform includes a special function to translate text into audible speech, specifically catering to the needs of visually impaired users.",
+  "elpContent4": "This comprehensive approach ensures an inclusive and user-friendly experience for all participants.",
+  "visionVerseContent1": "VisionVerse is an AI video analysis-based bus route number guide solution for the visually impaired, providing 'real-time bus route number recognition' detection service with Lightvision's specialized AI video analysis technology.",
+  "visionVerseContent2": "It offers a user-friendly interface that allows even first-time users to easily access it. To enhance the visibility of the app, high contrast colors are used to make it easy for users to distinguish elements on the screen, and the text is displayed in large, bold fonts. In addition, it provides high-quality audio to deliver clear and accurate information about bus numbers and other relevant information.",
+  "visionVerseContent3": "VisionVerse helps visually impaired individuals use public transportation more easily."
+}

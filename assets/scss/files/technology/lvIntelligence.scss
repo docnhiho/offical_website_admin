@@ -1,0 +1,236 @@
+@import "../../_common.scss";
+
+.lvIntelligence{
+
+  &-general{
+    padding-top: 50px;
+    &-main{
+      position: relative;
+      &-item{
+        position: relative;
+        color: $main-color-text-dark;
+        padding: 20px;
+        border-bottom-left-radius: 10px;
+        text-align: justify;
+        border-bottom: 1px solid $main-color-dark;
+        border-left: 3px solid $main-color-dark;
+        &.function2, &.technical2{
+          margin-left: 10%;
+        }
+        &.technical3{
+          margin-left: 20%;
+        }
+      }
+    }
+  }
+  &-achievements{
+    &-main{
+      &-header{
+        margin-bottom: 50px;
+        padding: 20px;
+        margin-right: 10%;
+        margin-left: 10%;
+        background: $main-bg-dark;
+        color: $main-color-text-light;
+        border-radius: 15px 35px;
+
+        @include responsiveMin(576px){
+          position: relative;
+          &:after{
+            content: "";
+            display: block;
+            position: absolute;
+            bottom: -50px;
+            left: 25%;
+            width: 50%;
+            height: 50px;
+            border-left: 5px solid $main-color-dark;
+            border-right: 5px solid $main-color-dark;
+          }
+        }
+      }
+      &-item{
+        padding: 7.5px 15px;
+        border: 2px solid $main-color-dark;
+        height: 100%;
+        .item-header{
+          text-align: center;
+          margin-bottom: 30px;
+        }
+      }
+    }
+  }
+  &-diversity{
+    &-main{
+      position: relative;
+      &-content{
+        margin-right: 70px;
+        &-item{
+          text-align: justify;
+          height: 100%;
+          padding: 7.5px 15px;
+          border: 1px solid $main-color-dark;
+          box-shadow: 2px 2px 4px 2px #ccc
+        }
+      }
+      &-header{
+        padding: 20px;
+        background: $main-bg-light;
+      }
+      &-arrow{
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 60px;
+        height: 100%;
+        background: $main-bg-light;
+        overflow: hidden;
+
+        &:before, &:after{
+          content: "";
+          height: 30px;
+          width: 30px;
+          display: block;
+          background: #fff;
+        }
+        &:before{
+          transform: skewX(-45deg);
+          margin-left: -15px;
+        }
+        &:after{
+          transform: skewX(45deg);
+          margin-top: -30px;
+          margin-left: 45px;
+        }
+      }
+      @include responsiveMin(768px){
+        &-content{
+          margin-right: 95px;
+        }
+        &-arrow{
+          width: 80px;
+          &:before, &:after{
+            height: 40px;
+            width: 40px;
+          }
+          &:before{
+            margin-left: -20px;
+          }
+          &:after{
+            margin-top: -40px;
+            margin-left: 60px;
+          }
+        }
+      }
+      @include responsiveMin(992px){
+        &-content{
+          margin-right: 120px;
+        }
+        &-arrow{
+          width: 100px;
+          &:before, &:after{
+            height: 50px;
+            width: 50px;
+          }
+          &:before{
+            margin-left: -25px;
+          }
+          &:after{
+            margin-top: -50px;
+            margin-left: 75px;
+          }
+        }
+      }
+    }
+  }
+  &-awards{
+    @keyframes rotateAward {
+      0% {
+        transform: rotateY(0deg);
+      }
+      50% {
+        transform: rotateY(360deg);
+      }
+      100%{
+        transform: rotateY(0deg);
+      }
+    }
+    &-main{
+      &-header{}
+      &-logo{
+        width: 40%;
+        height: auto;
+        margin: 30px auto 80px auto;
+        animation: rotateAward infinite 6s linear;
+      }
+      &-item{
+        position: relative;
+        height: 100%;
+        margin-bottom: 80px;
+
+        &-icon{
+          width: 100px;
+          max-width: 50%;
+          position: absolute;
+          top: -50px;
+          left: 50%;
+          margin-left: -50px;
+        }
+        &-content{
+          padding: 65px 15px 15px 15px;
+          border: 1px solid $main-color-dark;
+        }
+        @include responsiveMin(576px){
+          margin-bottom: 0;
+          &-content {
+            height: 100%;
+          }
+        }
+      }
+    }
+  }
+  &-specifications{
+    &-main{
+      padding-top: 50px;
+      padding-left: 30px;
+      position: relative;
+      &-icon{
+        width: 60px;
+        position: absolute;
+        top: 20px;
+        left: 0;
+      }
+      &-content{
+        border-color: $main-color-dark;
+        width: 100%;
+        tr{
+          td,th{
+            border-color: $main-color-dark;
+          }
+        }
+        td{
+          width: 50%;
+        }
+        &-header{
+          padding-top: 50px;
+        }
+        &-footer{
+          position: relative;
+          &-item{
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            &:before{
+              content: '';
+              display: block;
+              padding-top: 100%;
+              border-right: 50% solid transparent;
+              border-top: 100px solid blue;
+            }
+          }
+        }
+      }
+    }
+  }
+}

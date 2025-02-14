@@ -1,0 +1,19 @@
+<div class="resetPw">
+    <div class="max-width-page">
+        <div class="resetPw-main">
+            <h1 class="main-title">{{user.resetPw|trans}}</h1>
+            <div class="resetPw-main-content">
+                {{user.resetPwHi|trans}}
+                <b>{{user_name}} !</b>
+
+                <p class="margin-top-4">{{user.resetSuccessful|trans}}</p>
+                <div class="margin-vertical-5">
+                    <span class="myicon myicon-turn-down-right margin-right"></span>
+                    <a href="user/login" class="display-inline-block" title="{user.resetPwMoveToLogin|trans}}">
+                        <span class="btn">{{user.logIn|trans}}</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

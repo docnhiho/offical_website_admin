@@ -1,0 +1,32 @@
+<div class="header-userIcon" >
+    <!--<i class="fa-regular fa-user user" id="header-infoUserIcon"></i>-->
+    <img class="user" id="header-infoUserIcon" src="{{avatar}}">
+    <div class="header-popupInfoUser">
+        <ul>
+            <li class="header-link-menu-user margin-bottom">
+                <a href="user">
+                    <div class="header-link-menu-user-icon">
+                        <span class="myicon myicon-info "></span>
+                    </div>
+                    {{common.profileBtn||trans}}
+                </a>
+            </li>
+            <li class="header-link-menu-user {{goto_admin_class}} margin-bottom">
+                <a href="admin">
+                    <div class="header-link-menu-user-icon">
+                        <span class="myicon myicon-gears "></span>
+                    </div>
+                    {{common.managerBtn||trans}}
+                </a>
+            </li>
+            <li class="header-link-menu-user  margin-bottom">
+                <a href="user/logout">
+                    <div class="header-link-menu-user-icon">
+                        <span class="myicon myicon-arrow-right-from-bracket "></span>
+                    </div>
+                    {{common.logoutBtn||trans}}
+                </a>
+            </li>
+        </ul>
+    </div>
+</div>

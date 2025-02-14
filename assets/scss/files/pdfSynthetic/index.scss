@@ -1,0 +1,24 @@
+@import "../../_common.scss";
+
+.pdfSynthetic{
+  &-item{
+    margin-bottom: 50px;
+    padding-top: 50px;
+    @include responsiveMin(768px){
+      margin-bottom: 70px;
+    }
+    @include responsiveMin(992px){
+      margin-bottom: 100px;
+    }
+    &:not(:last-child):after{
+      content: "";
+      display: block;
+      width: 50%;
+      margin-left: auto;
+      margin-right: auto;
+      margin-top: 50px;
+      height: 3px;
+      background: linear-gradient(to right, $main-color-dark, $main-color-light);
+    }
+  }
+}

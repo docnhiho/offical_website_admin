@@ -1,0 +1,219 @@
+@import "../../_common.scss";
+
+.elp {
+  &-banner {
+    padding-top: 50px;
+    padding-bottom: 30px;
+    position: relative;
+
+    @include responsiveMin(576px) {
+      &:before {
+        content: "";
+        background: #efefef;
+        position: absolute;
+        top: 0;
+        left: 50%;
+        width: 50%;
+        height: 100%;
+      }
+    }
+
+    &-item-left {
+      padding-bottom: 100px;
+      &-textH1 {
+        font-size: 200%;
+      }
+
+      &-textP {
+        font-size: 24px;
+        text-align: justify;
+      }
+      &-slideText {
+        font-size: 200%;
+        margin-top: 50px;
+        margin-bottom: 50px;
+        margin-left: 50px;
+      }
+    }
+
+    &-item-right {
+      padding-bottom: 100px;
+      &-slideImg {}
+
+      &-slideBar {
+        text-align: center;
+        margin-top: 30px;
+        &-line{
+          position: relative;
+          display: inline-block;
+          height: 2px;
+          width: 30%;
+          background: #efefef;
+          &:before, &:after{
+            position: absolute;
+            display: inline-block;
+            content: "";
+            height: 20px;
+            width: 20px;
+            background: #efefef;
+            border-radius: 50em;
+            top: 0;
+            margin-top: -9px;
+          }
+          &:before{
+            left: 0;
+          }
+          &:after{
+            right: 0;
+          }
+          &.line-1, &.line-2{
+            margin-left: -23px;
+          }
+          &.active{
+            background: $main-color-light;
+            &:before, &:after{
+              background: $main-color-light;
+              z-index: 999;
+            }
+          }
+          @include responsiveMin(576px){
+            background: #fff;
+            &:before, &:after{
+              background: #fff;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  &-feature {
+    background: #efefef;
+    &-video{
+      width: 100%;
+      max-width: 600px;
+      margin-right: auto;
+      margin-left: auto;
+    }
+
+    &-main {
+      display: flex;
+      justify-content: center;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      height: 100%;
+      &-item {
+        padding: 30px;
+        height: 200px;
+        width: 200px;
+        display: inline-flex;
+        border-radius: 50em;
+        align-items: center;
+        justify-content: center;
+
+        &:nth-child(1) {
+          background: rgba(#000, 0.5);
+        }
+
+        &:nth-child(2) {
+          background: rgba($main-color-dark, 0.5);
+          margin-left: -25px;
+        }
+
+        &:nth-child(3) {
+          background: rgba($main-color-light, 0.5);
+          margin-top: 175px;
+          margin-left: -375px;
+        }
+
+        &:nth-child(4) {
+          background: rgba(#fff, 0.5);
+          margin-top: 175px;
+          margin-left: -25px;
+        }
+      }
+    }
+  }
+
+  &-advantage {
+    &-item {
+      margin-bottom: 30px;
+      display: flex;
+      flex-direction: column;
+
+      &-header {
+        max-width: 50%;
+        display: inline-block;
+        padding: 15px;
+        background: $main-bg-light;
+        border: 1px solid $main-color-dark;
+        color: $main-color-dark;
+      }
+
+      &-content {
+        display: inline-block;
+        padding: 15px;
+        border: 1px solid #ccc;
+        @include responsiveMin(576px) {
+          border-top-right-radius: 50em;
+          border-bottom-right-radius: 50em;
+        }
+      }
+
+      @include responsiveMin(768px) {
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        &-header {
+          width: 20%;
+        }
+
+        &-content {
+          width: 79%;
+        }
+      }
+    }
+  }
+}
+
+@include keyFrames(bannerRun) {
+  0% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  40% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.slideRun-effect{
+  position: relative;
+  overflow: hidden;
+  &-item{
+    position: absolute;
+    background: #fff;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    animation-name: bannerRun;
+    animation-duration: 12s;
+    animation-iteration-count: infinite;
+  }
+  &-item-1{
+    animation-delay: 0s;
+    position: static;
+  }
+  &-item-2{
+    animation-delay: 4s;
+  }
+  &-item-3{
+    animation-delay: 8s;
+  }
+}

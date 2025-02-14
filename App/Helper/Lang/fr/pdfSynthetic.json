@@ -1,0 +1,18 @@
+{
+  "EnVersion": "Version anglaise",
+  "ViVersion": "Version vietnamienne",
+  "aiParkingContent1": "Parking intelligent (AI Parking) est un service de partage de parking basé sur l'IA et la vidéosurveillance, qui révolutionne la manière dont les conducteurs trouvent et utilisent des places de parking.",
+  "aiParkingContent2": "Il facilite également l'entrée et la sortie des parkings grâce à l'authentification automatique des véhicules et simplifie le processus de facturation en calculant automatiquement les frais de stationnement.",
+  "aiParkingContent3": "Des fonctionnalités de sécurité avancées pour la détection de stationnement illégal sont également incluses, renforçant ainsi la sécurité et la conformité.",
+  "aiParkingContent4": "Cette solution AI Parking offre une expérience de stationnement plus efficace, sûre et pratique pour tous les utilisateurs.",
+  "xtalabContent1": "XTALAB est une application avancée pour l'analyse d'images TEM, utilisant une technologie d'IA de pointe. Avec la capacité de prédire les groupes spatiaux des cristaux en utilisant des SADP avec une précision de plus de 92 %, XTALAB se distingue dans le domaine de l'analyse d'images microscopiques.",
+  "xtalabContent2": "L'application peut générer des images synthétiques de type SADP à partir de fichiers CIF et transformer ces images synthétiques (ou simulées) en représentations plus réalistes. XTALAB offre des interfaces simples et complètes, permettant aux utilisateurs de tirer facilement parti de ses puissants algorithmes d'IA. Ces algorithmes, sous la marque XTALAB™, peuvent être étendus pour s'attaquer à divers défis de recherche dans différents domaines.",
+  "xtalabContent3": "Pour l'analyse d'images microscopiques qui nécessite généralement une expertise et des temps d'analyse longs, XTALAB fournit une solution rapide et efficace, réduisant considérablement le temps nécessaire à une analyse précise.",
+  "elpContent1": "Cette plateforme de réunion en ligne innovante est conçue pour être accessible à tous, y compris aux personnes malvoyantes.",
+  "elpContent2": "Les principales fonctionnalités incluent la reconnaissance d'expression faciale en temps réel, permettant aux participants de comprendre les émotions des autres pendant les réunions. La plateforme permet également aux utilisateurs de partager et de prévisualiser les fichiers sans difficulté.",
+  "elpContent3": "En tant que solution web, elle est facilement accessible depuis n'importe quel appareil connecté à Internet. De plus, la plateforme inclut une fonction spéciale pour traduire le texte en discours audible, répondant spécifiquement aux besoins des utilisateurs malvoyants.",
+  "elpContent4": "Cette approche complète garantit une expérience inclusive et conviviale pour tous les participants.",
+  "visionVerseContent1": "VisionVerse est une solution de guidage des numéros de lignes de bus basée sur l'analyse vidéo IA pour les personnes malvoyantes, offrant un service de détection de 'reconnaissance des numéros de lignes de bus en temps réel' grâce à la technologie d'analyse vidéo IA spécialisée de Lightvision.",
+  "visionVerseContent2": "Elle propose une interface conviviale qui permet même aux nouveaux utilisateurs d'y accéder facilement. Pour améliorer la visibilité de l'application, des couleurs à contraste élevé sont utilisées pour faciliter la distinction des éléments à l'écran, et le texte est affiché en grandes polices grasses. De plus, elle fournit un son de haute qualité pour transmettre des informations claires et précises sur les numéros de bus et d'autres informations pertinentes.",
+  "visionVerseContent3": "VisionVerse aide les personnes malvoyantes à utiliser plus facilement les transports en commun."
+}

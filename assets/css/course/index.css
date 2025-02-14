@@ -1,0 +1,464 @@
+p{
+    line-height: 1.3em;
+}
+
+/* main ******************************************************************/
+/* Common */
+.intro,
+.service,
+.customer,
+.contact{
+    position: relative;
+}
+.linkTo{
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+/* Slide block ***********************/
+.slide{
+    text-shadow: 0 0 3px #ffffff, 0 0 5px #000000;
+    color: #ffffff;
+    font-weight: bold;
+    padding-left: 15px;
+    padding-right: 15px;
+    text-align: center;
+
+    background-position: center bottom;
+    padding-bottom: 30%;
+    padding-top: 1px;
+    background-size: cover;
+    max-height: 80vh;
+}
+@keyframes slideTitle{
+    0%{
+        color: #ffa56a;
+    }
+    50%{
+        color: #ef782b;
+    }
+    100%{
+        color: #ffa56a;
+    }
+}
+.slide-title{
+    margin: 30px 0;
+    color: #ffa56a;
+    animation: slideTitle 2s linear infinite;
+}
+.slide-content{
+    margin-bottom: 30px;
+}
+
+@media(min-width:768px){
+    .slide{
+        padding-bottom: 35%;
+        padding-top: 5%;
+    }
+}
+@media(max-width:360px){
+    .slide{
+        background-image: url("/assets/img/page/course/mobile/bg-small.jpg");
+    }
+}
+@media(min-width: 361px) and (max-width:575px){
+    .slide{
+        background-image: url("/assets/img/page/course/mobile/bg.jpg");
+    }
+}
+@media(min-width:576px){
+    .slide{
+        background-image: url("/assets/img/page/course/destop/bg.jpg");
+    }
+}
+@media(min-width:992px){
+    .slide-title{
+        font-size: 40px;
+    }
+    .slide-content{
+        font-size: 24px;
+    }
+}
+@media(min-width:1920px){
+    .slide{
+        max-height: 80vh;
+    }
+}
+
+/* Intro block ************************/
+.intro, .customer{
+    margin:7.5px 15px;
+}
+
+.item{
+    color: #336db8;
+    margin: 15px 0px;
+}
+.intro-content{
+    margin-bottom: 7.5px;
+}
+.intro-content:last-of-type{
+    margin-bottom: 0;
+}
+@media(min-width:992px){
+    .intro{
+        padding-bottom: 30px;
+    }
+}
+
+
+/* Service block ********************/
+.service{
+    background-color: #F5F5F5;
+    padding: 7.5px 15px;
+    padding-bottom: 30px
+}
+
+.service-item p{
+    margin-bottom: 7.5px;
+    padding-left: 25px;
+    position: relative;
+
+}
+.service-item p>i{
+    position: absolute;
+    top: 0;
+    left: 5px;
+    line-height: 20px;
+}
+.title-item{
+    margin-bottom: 15px;
+    text-align: center;
+}
+.item1, .item2, .item3, .item4{
+    background-color: #FFFFFF;
+    vertical-align: middle;
+    padding: 15px;
+    padding-top: 50px;
+    margin-bottom: 50px;
+    border-radius: 20px;
+    position: relative;
+    border: 1px solid #ffa500;
+    height: calc(100% - 50px);
+}
+
+.service-item-contact{
+    margin-top: 40px;
+    text-align: center;
+}
+
+.service-item-contact .call-btn-box{
+    margin-top: 0;
+}
+.service-item p.service-item-contact-title{
+    padding-left: 0;
+}
+
+/* Customer block ******************/
+.customer{
+    padding-bottom: 90px;
+}
+
+.customer-list{
+    background-color: #265cb6;
+    border-radius: 20px;
+    padding: 15px 0px;
+    margin: 15px 15px;
+    position: relative;
+    color: #ffffff;
+}
+
+
+/*start bg*/
+.bg-bubbles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    overflow: hidden;
+}
+.bg-bubbles li {
+    position: absolute;
+    list-style: none;
+    display: block;
+    width: 40px;
+    height: 40px;
+    background-color: rgba(255, 255, 255, 0.15);
+    bottom: -160px;
+    -webkit-animation: square 25s infinite;
+    animation: square 25s infinite;
+    transition-timing-function: linear;
+}
+.bg-bubbles li:nth-child(1) {
+    left: 10%;
+}
+.bg-bubbles li:nth-child(2) {
+    left: 20%;
+    width: 80px;
+    height: 80px;
+    -webkit-animation-delay: 2s;
+    animation-delay: 2s;
+    -webkit-animation-duration: 17s;
+    animation-duration: 17s;
+}
+.bg-bubbles li:nth-child(3) {
+    left: 25%;
+    -webkit-animation-delay: 4s;
+    animation-delay: 4s;
+}
+.bg-bubbles li:nth-child(4) {
+    left: 40%;
+    width: 60px;
+    height: 60px;
+    -webkit-animation-duration: 22s;
+    animation-duration: 22s;
+    background-color: rgba(255, 255, 255, 0.25);
+}
+.bg-bubbles li:nth-child(5) {
+    left: 70%;
+}
+.bg-bubbles li:nth-child(6) {
+    left: 80%;
+    width: 120px;
+    height: 120px;
+    -webkit-animation-delay: 3s;
+    animation-delay: 3s;
+    background-color: rgba(255, 255, 255, 0.2);
+}
+.bg-bubbles li:nth-child(7) {
+    left: 32%;
+    width: 160px;
+    height: 160px;
+    -webkit-animation-delay: 7s;
+    animation-delay: 7s;
+}
+.bg-bubbles li:nth-child(8) {
+    left: 55%;
+    width: 20px;
+    height: 20px;
+    -webkit-animation-delay: 15s;
+    animation-delay: 15s;
+    -webkit-animation-duration: 40s;
+    animation-duration: 40s;
+}
+.bg-bubbles li:nth-child(9) {
+    left: 25%;
+    width: 10px;
+    height: 10px;
+    -webkit-animation-delay: 2s;
+    animation-delay: 2s;
+    -webkit-animation-duration: 40s;
+    animation-duration: 40s;
+    background-color: rgba(255, 255, 255, 0.3);
+}
+.bg-bubbles li:nth-child(10) {
+    left: 90%;
+    width: 160px;
+    height: 160px;
+    -webkit-animation-delay: 11s;
+    animation-delay: 11s;
+}
+@-webkit-keyframes square {
+    0% {
+        transform: translateY(0);
+    }
+    100% {
+        transform: translateY(-700px) rotate(600deg);
+    }
+}
+@keyframes square {
+    0% {
+        transform: translateY(0);
+    }
+    100% {
+        transform: translateY(-700px) rotate(600deg);
+    }
+}
+
+/*end*/
+
+.customer-item{
+    position: relative;
+    padding: 30px 35px;
+    border-bottom: 1px solid #ffffff;
+
+}
+.customer-item:before{
+    content: "";
+    width: 43px;
+    height: 40px;
+    background-image: url("/assets/img/page/course/arrow-left.png");
+    background-size: contain;
+    position: absolute;
+    left: -15px;
+    top: 50%;
+    margin-top: -20px;
+}
+
+.customer-item:after{
+    content: "";
+    width: 35px;
+    height: 40px;
+    background-image: url("/assets/img/page/course/arrow-right.png");
+    background-size: contain;
+    position: absolute;
+    right: -14px;
+    top: 50%;
+    margin-top: -20px;
+}
+
+.customer-item:last-of-type{
+    border-bottom: none;
+}
+
+.customer-item p{
+    display: inline;
+    vertical-align: middle;
+
+}
+
+.projects{
+    border-bottom: #ffa500 solid 2px;
+    text-align: center;
+}
+.project-title{
+    display: inline-block;
+    background-color: #ffa500;
+    padding: 7.5px 15px;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+    color: #FFFFFF;
+    font-weight: 300;
+    font-size: 18px;
+}
+@media(min-width:992px){
+    .customer-list{
+        padding: 15px 0;
+        font-size: 20px;
+    }
+    .customer-item{
+        padding-top:15px;
+        padding-bottom: 15px;
+    }
+}
+
+@media(min-width:1200px){
+    .customer-img-item .item-logo{
+        max-width: 100%;
+        width: auto;
+    }
+}
+
+
+
+/*block contact*/
+.contact{
+    background-color: #f5f5f5;
+    padding: 7.5px 15px;
+    margin-bottom: 0;
+    position: relative;
+    border-top: 2px solid #ffa500;
+    background-image: url(/assets/img/page/course/mobile/contact-bg.jpg);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: right top;
+}
+.contact .item{
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    width: 140px;
+    height: 70px;
+    margin-top: -77.5px;
+    padding-top: 25px;
+    border-top-left-radius: 70px;
+    border-top-right-radius: 70px;
+    color: #ffffff;
+    background-color: #ffa500;
+    text-align: center;
+}
+.contact p{
+    margin: 15px 0;
+}
+.contact i{
+    width: 25px;
+}
+.contact-item{
+    margin-bottom: 15px;
+}
+.contact-item .item-image{
+    width: 40px;
+    height: 40px;
+    margin-right: 0.5em;
+    font-size: 40px;
+    vertical-align: middle;
+}
+.contact-item .item-text{
+    vertical-align: middle;
+}
+.callme{
+    border-top: #ffa500 solid 1px;
+    text-align: center;
+    margin-top: 30px;
+}
+.callme-text{
+    background-color: #f5f5f5;
+    color: #ffa500;
+    top: -12px;
+    display: inline-block;
+    position: relative;
+    padding: 0 10px;
+    border-radius: 5px;
+}
+.call-btn-box{
+    text-align: center;
+    margin-top: -12px;
+}
+.call-btn{
+    
+
+}
+.call-btn a{
+    
+}
+.call-btn .myicon{
+    -webkit-animation: vibrate 2s cubic-bezier(.36, .07, .19, .97) infinite;
+    animation: vibrate 2s cubic-bezier(.36, .07, .19, .97) infinite;
+    -webkit-transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0);
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    -webkit-perspective: 300px;
+    perspective: 300px;
+}
+
+.contact-worktime{
+    display: none;
+}
+@media(min-width:768px){
+    .contact-worktime{
+        display: block;
+        text-align: left;
+    }
+    .contact-worktime p{
+        text-align: left;
+    }
+}
+@media(max-width:360px){
+    .contact{
+        background-image: url(/assets/img/page/course/mobile/contact-bg-small.jpg);
+    }
+}
+@media(min-width:361px) and (max-width:575px){
+    .contact{
+        background-image: url(/assets/img/page/course/mobile/contact-bg.jpg);
+    }
+}
+@media(min-width:576px){
+    .contact{
+        background-image: url(/assets/img/page/course/destop/contact-bg.jpg);
+    }
+}

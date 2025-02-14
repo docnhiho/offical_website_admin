@@ -1,0 +1,22 @@
+<div class="resetPw">
+    <div class="max-width-page">
+        <div class="resetPw-main">
+            <h1 class="main-title">{{user.resetPw|trans}}</h1>
+            <div class="resetPw-main-content">
+                <div>
+                    {{user.resetPwHi|trans}}
+                    <b>{{user_name}} !</b>
+                </div>
+                <p class="margin-vertical-2">{{user.resetPwGreeting1|trans}}</p>
+                <p class="margin-bottom-2">{{user.resetPwGreeting2|trans}}</p>
+
+                <form action="{{link}}" method="post">
+                    <input type="password" name="password" class="margin-bottom-2 width-auto display-block" placeholder="{{user.resetPwNewPw|trans}}">
+                    <input type="password" name="repassword" class="width-auto display-block margin-bottom-2" placeholder="{{user.resetPwNewPwRepeat|trans}}">
+                    <p class="redColor">{{errors|html}}</p>
+                    <button class="btn margin-top-2 margin-bottom-3" type="submit" name="submit" value="ok">{{user.resetPwOKBtn|trans}}</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,4 @@
+<sitemap>
+    <loc>{{link}}</loc>
+    <lastmod>{{lastmod}}</lastmod>
+</sitemap>

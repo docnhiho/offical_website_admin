@@ -1,0 +1,63 @@
+.profile-notfound-page {
+  position: relative;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 30px;
+  margin-top: 30px;
+}
+.profile-notfound-page .profile-notfound-box {
+  position: absolute;
+  border: 2px solid;
+}
+.profile-notfound-page .profile-notfound-box-top-left-1 {
+  top: 5px;
+  left: 0;
+  bottom: 0;
+  right: 5px;
+  margin-right: 50%;
+  border-color: #916CFF;
+  border-bottom: none;
+  border-right: none;
+}
+.profile-notfound-page .profile-notfound-box-top-left-2 {
+  top: 0;
+  left: 5px;
+  bottom: 5px;
+  right: 0;
+  margin-right: 50%;
+  border-color: #5C8FFF;
+  border-bottom: none;
+  border-right: none;
+}
+.profile-notfound-page .profile-notfound-box-bottom-right-1 {
+  top: 0;
+  right: 0;
+  bottom: 5px;
+  left: 5px;
+  margin-left: 50%;
+  border-color: #5C8FFF;
+  border-top: none;
+  border-left: none;
+}
+.profile-notfound-page .profile-notfound-box-bottom-right-2 {
+  top: 5px;
+  right: 5px;
+  bottom: 0;
+  left: 0;
+  margin-left: 50%;
+  border-color: #916CFF;
+  border-top: none;
+  border-left: none;
+}
+.profile-notfound-page .profile-notfound-page-main {
+  padding: 30px;
+  position: relative;
+}
+.profile-notfound-page .profile-notfound-page-main p {
+  margin-bottom: 15px;
+}
+.profile-notfound-page .profile-notfound-page-main p a {
+  color: #916CFF;
+  font-style: italic;
+}

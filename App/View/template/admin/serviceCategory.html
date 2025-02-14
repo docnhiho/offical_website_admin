@@ -1,0 +1,69 @@
+<div class="admin-content-page">
+    <div class="admin-content-title">
+        <p class="admin-content-title-text">
+            Solutions & Services
+        </p>
+    </div>
+    <div class="admin-dashboard-content margin-4">
+        <div class="admin-dashboard-main ">
+            <p class="ttile">CATEGORY TYPE SETTINGS</p>
+            <div class="admin-content-main ">
+            
+                <table style="width: 100%">
+                    <thead>
+                        <tr>
+                            <th style="width: 10%">No.</th>
+                            <th style="width: 16%">Name</th>
+                            <th style="width: 16%">Note</th>
+                            <th style="width: 16%">Number of items</th>
+                            <th style="width: 16%">Create by</th>
+                            <th style="width: 16%">Create date</th>
+                            <th style="width: 10%"></th>
+                        </tr>
+                    </thead>
+                    <tbody id="tech-category"></tbody>
+                </table>
+                <div class="btn-action">
+                    <div class="cta-button technology-listing--content-button">
+                        <button class="add-btn">Add new</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+<!-- ADD NEW TECHNOLOGY CATEGORRY -->
+<template id="add-new-technology">
+    <div class="popup ">
+        <div class="popup-form">
+
+            <div class="popup-content">
+                <div class="popup-content-sidebar">
+                    <b>Category type settings</b>
+                    <p class="text">Configure and manage SEO details to optimize your technology pages for search
+                        engines. Add a slug, upload Open Graph images, and define title tags and meta descriptions for
+                        improved visibility and engagement.</p>
+                </div>
+                <div class="popup-content-form">
+                    <form id="techForm" onsubmit="return false;">
+                        <div class="popup-content-form-field">
+                            <label class="require" for="name">Name</label>
+                            <input type="text" name="name" id="name" placeholder="Enter technology name" required>
+                        </div>
+                        <div class="popup-content-form-field">
+                            <label class="require" for="link">Note</label>
+                            <input type="text" name="note" id="note" placeholder="Enter category name">
+                        </div>
+                   
+                        <div class="popup-content-form-field">
+                            <button type="button" class="btn-save" onclick="submitForm()">Save</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

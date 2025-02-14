@@ -1,0 +1,101 @@
+@import "../../_common.scss";
+
+.visionVerse{
+  &-banner{
+    &-main{
+      img{
+        width: 100%;
+        font-size: 0;
+      }
+    }
+  }
+
+  &-briefDescription{
+    &-main{
+      width: 100%;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      padding: 20px;
+      background: $main-bg-dark;
+      color: $main-color-text-light;
+      border-radius: 10px;
+    }
+  }
+
+  &-features{
+    &-main{
+      &-slogan{
+        color: $main-color-text-dark;
+        width: fit-content;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      &-content{
+        &-header{
+          text-align: center;
+          &-img{
+            img{
+              width: 100%;
+              max-width: 200px;
+              font-size: 0;
+            }
+
+            border-radius: 50em;
+          }
+          &-text{
+            font: {
+              weight: 600;
+              size: 1.5rem;
+            };
+            color: $main-color-dark;
+          }
+        }
+      }
+    }
+  }
+
+  &-work{}
+
+  &-benefit{
+    background: $main-bg-light;
+    &-main{
+      &-header{
+        color: $main-color-text-dark;
+        text-align: justify;
+        &-common{
+          font: {
+            weight: 600;
+            size: 1.5rem;
+          }
+        }
+        &-info{
+          font-size: 1.125rem;
+        }
+      }
+    }
+  }
+
+  &-testimonials{
+    &-main{
+      &-feedback{
+        color: $main-color-text-dark;
+        width: fit-content;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      &-name{
+        margin-bottom: 10px;
+        color: $main-color-text-dark;
+        font: {
+          weight: 600;
+          size: 1.125rem;
+        }
+      }
+      &-content{
+        text-align: justify;
+        margin-bottom: 20px;
+      }
+    }
+  }
+}

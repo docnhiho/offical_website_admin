@@ -1,0 +1,25 @@
+@import "../../_common.scss";
+
+.admin-user-page{
+    .admin-user-content{
+        #admin-user-list{
+            .list-content{
+                .list-item{
+                    .list-item-icon{
+                        display: inline-block;
+                        vertical-align: middle;
+                        @include responsiveMin(992px){
+                            display: none;
+                        }
+                    }
+                    .list-item-text{
+                        display: none;
+                        @include responsiveMin(992px){
+                            display: inline-block;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

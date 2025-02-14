@@ -1,0 +1,33 @@
+.admin-settingParam-page .admin-settingParam-content .admin-settingParam-list .admin-settingParam-item {
+  border: 1px #4682B4 solid;
+  border-radius: 15px;
+  overflow: hidden;
+}
+.admin-settingParam-page .admin-settingParam-content .admin-settingParam-list .admin-settingParam-item .admin-item-header {
+  background-color: #8db3d3;
+}
+.admin-settingParam-page .admin-settingParam-content .admin-settingParam-list .admin-settingParam-item .admin-item-header .admin-item-group-name {
+  font-size: 120%;
+}
+.admin-settingParam-page .admin-settingParam-content .admin-settingParam-list .admin-settingParam-item .admin-item-header .admin-settingParam-action .icon-show-list {
+  transition: all 0.2s;
+}
+.admin-settingParam-page .admin-settingParam-content .admin-settingParam-list .admin-settingParam-item .admin-item-content {
+  background: #f5f5f5;
+}
+.admin-settingParam-page .admin-settingParam-content .admin-settingParam-list .admin-settingParam-item .admin-item-content .admin-item-param-name .icon-show-list-child {
+  transition: all 0.2s;
+}
+.admin-settingParam-page .admin-settingParam-content .admin-settingParam-list .admin-settingParam-item .admin-item-content .admin-item-info #admin-item-info-value {
+  width: 100%;
+  min-height: 150px;
+}
+@media only screen and (min-width: 768px) {
+  .admin-settingParam-page .admin-settingParam-content .admin-settingParam-list .admin-settingParam-item .admin-item-content .admin-item-info .admin-item-group {
+    max-width: 400px;
+  }
+}
+
+.admin-settingParam-popup-name {
+  width: 50%;
+}

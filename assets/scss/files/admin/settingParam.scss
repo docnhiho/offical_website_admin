@@ -1,0 +1,48 @@
+@import "../../_common.scss";
+
+.admin-settingParam-page{
+    .admin-settingParam-content{
+        .admin-settingParam-list{
+            .admin-settingParam-item{
+                border: 1px $main-color-light solid;
+                border-radius: 15px;
+                overflow: hidden;
+                .admin-item-header{
+                    background-color: $main-bg-light;
+                    .admin-item-group-name{
+                        font-size: 120%;
+                    }
+                    .admin-settingParam-action{
+                        .icon-show-list{
+                            transition: all 0.2s;
+                        }
+                    }
+                }
+                .admin-item-content{
+                    background: #f5f5f5;
+                    .admin-item-param-name{
+                        .icon-show-list-child{
+                            transition: all 0.2s;
+                        }
+                    }
+                    .admin-item-info{
+                        #admin-item-info-value{
+                            width: 100%;
+                            min-height: 150px;
+                        }
+                        .admin-item-group{
+                            @include responsiveMin(768px){
+                                max-width: 400px;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+//for dialog
+.admin-settingParam-popup-name{
+    width: 50%;
+}

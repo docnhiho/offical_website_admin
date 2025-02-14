@@ -1,0 +1,11 @@
+@import "../../_common.scss";
+.company{
+  line-height: 2em;
+  &-content{
+    &-introduce{
+      background: $main-bg-light;
+      padding: 45px 15px;
+      border-radius: 10px;
+    }
+  }
+}
