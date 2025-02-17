@@ -6,7 +6,7 @@
     </div>
     <div class="admin-dashboard-content margin-4">
         <div class="admin-dashboard-main ">
-            <p class="ttile">LISTING</p>
+            <p class="ttile" id ="title1234">LISTING</p>
             <div class="admin-content-main ">
                 <!-- <table style="width: 100%">
                     <tr>
@@ -76,7 +76,7 @@
                 </table>
                 <div class="btn-action">
                     <div class="cta-button technology-listing--content-button">
-                        <button class="add-btn">Add new</button>
+                        <button  class="add-btn">Add new</button>
                     </div>
                 </div>
             </div>
@@ -88,7 +88,7 @@
 
 <!-- ADD NEW TECHNOLOGY PAGE -->
 <template id="add-new-technology">
-    <div class="popup ">
+    <div class="popup" id="addTechnologyForm">
         <div class="popup-form">
 
             <div class="popup-content">
@@ -105,13 +105,11 @@
                             <input type="text" name="technologyName" id="technologyName" placeholder="Enter technology name" required>
                         </div>
                         <div class="popup-content-form-field">
-                            <label class="require" for="category">Category</label>
-                            <select name="category" id="category" required>
-                                <option value=1>Material Analysis</option>
-                                <option value=2>Defect Detection for Semi-conductor process</option>
+                            <label class="require" for="category1234">Category</label>
+                            <select name="category-name" id="category-name" class="category-name" >
+                                <!-- <option value=2>Defect Detection for Semi-conductor process</option>
                                 <option value=3>ELP</option>
-                                <option value=7>Pose Estimation</option>
-
+                                <option value=7>Pose Estimation</option> -->
                             </select>
                         </div>
                         <div class="popup-content-form-field">
@@ -122,9 +120,6 @@
                             <label class="require" for="thumbnail">Thumbnail</label>
                             <input type="file" name="thumbnail" id="thumbnail" placeholder="Enter creator's name" required>
                         </div>
-                        
-                        
-                    
                         <div class="popup-content-form-field">
                             <button type="button" class="btn-save" onclick="submitForm()">Save</button>
                         </div>
@@ -133,4 +128,8 @@
             </div>
         </div>
     </div>
+</template>
+
+<template id="optionCategory-template">
+    <option value="[[optionCategoryId]]">[[optionCategoryName]]</option>
 </template>

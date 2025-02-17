@@ -1,7 +1,7 @@
 (function ($) {
     var dashboard = function () {
         var self = this;
-        var temp = new templateUtil();
+        this.temp = new templateUtil();
 
         this.selector = {
             statisticTotalAccess: $('.admin-dashboard-sumary-number.total-access'),
@@ -130,6 +130,32 @@
         /////////////////////////////////////////////
         // Events
 
+       //EDIT DROPDOWN MENU
+       $('.admin-dropdown-setting-content-button').on("click", function(){
+        //  let rendered = temp.render("edit-dropdown-content", "");
+        //     addDialog("EDIT DROPDOW MENU", rendered);
+        self.loadCategory();
+        })
+
+        this.loadCategory = function () {
+            this.ajaxUtil.reset()
+                .setUrl(`${url}/technologycategory`)
+                .setMethod('get')
+                .setContentType('application/json')
+                .setError(function () {
+                    addDialog('An error has occurred!', 'Please try again later.');
+                })
+                .setSuccess(function (result) {
+                    let rendered = self.temp.render("edit-dropdown-content", "");
+                    addDialog("EDIT DROPDOWN MENU", rendered);
+                    console.log(result)
+                    $.each(result, function (idx, item) {
+                        $("#techForm #category-name").append('<option value="'+ item.id +'">'+item.name+'</option>');
+                    })
+                })
+                .ajaxCall();
+        };
+
         //EDIT SEO
         $('.admin-seo-setting-content-button').on("click", function(){
             let rendered = temp.render("edit-seo-content", "");
@@ -150,9 +176,16 @@
 
         //ADD INTRODUCTION
         $('.admin-introduction-add-content-button').on("click", function () {
-            let rendered = temp.render("add-new-introduction", "");
+            let rendered = self.temp.render("add-new-introduction", "");
         addDialog("ADD INTRODUCTION", rendered);
         })
+
+        //EDIT INTRODUCTION
+        $('.admin-introduction-edit-content-button').on("click", function () {
+            let rendered = self.temp.render("edit-introduction", "");
+        addDialog("EDIT INTRODUCTION", rendered);
+        })
+        
 
         //ADD KEY FEATURE
         $('.admin-keyfeature-add-content-button').on("click", function () {
@@ -237,12 +270,58 @@ document.addEventListener("DOMContentLoaded", function () {
                 nameElement.textContent = technology.technologyName || "N/A";
                 thumbnailElement.textContent = technologyName + "-thumbnail.png";
                 menuElement.textContent = technology.menu || "N/A";
+
+                localStorage.setItem("dropdownmenuId", technology.id);
+
             } else {
                 console.error("Không tìm thấy serviceListing ");
             }
         })
         .catch(error => console.error("Lỗi khi gọi API serviceListing:", error));
 });
+const dropdownmenuId = localStorage.getItem("dropdownmenuId");
+console.log("ID dropdown menu:", dropdownmenuId);
+//EDIT DROPDOWN MENU
+async function submitFormEditDropdown() {
+    const name = document.getElementById('nameDropdownEdit').value.trim() || '';  
+    const description = document.getElementById('descriptionDropdownEdit').value.trim();
+    const category = document.getElementById('category-name').value || null;
+    const fileInput = document.getElementById('imageDropdown');
+
+    const formData = new FormData();
+    formData.append("name", name);
+    formData.append("description", description);
+    formData.append("menu", description);
+    formData.append("TechCategory_ID", category);
+
+
+    if (fileInput.files.length > 0) {
+        formData.append("thumbnail", fileInput.files[0]); 
+    }
+    try {
+        const response = await fetch(`${url}/techlisting/${dropdownmenuId}`, {
+            method: 'PUT',
+            body: formData 
+        });
+
+        if (response.ok) {
+            alert('Service information saved successfully!');
+            location.reload();
+        } else {
+            let errorData;
+            try {
+                errorData = await response.json(); 
+                console.error('Error data:', errorData);
+                alert(`Failed to save. Server error: ${response.status} - ${errorData.message || response.statusText}`);
+            } catch (err) {
+                alert(`Failed to save. Server returned: ${response.status} - ${response.statusText}`);
+            }
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        alert('There was an error with the request.');
+    }
+}
 
 //////////////// INTRODUCTION ///////////////////////
 //Get infomartion
@@ -256,11 +335,53 @@ document.addEventListener("DOMContentLoaded", function () {
                     document.querySelector(".headline .introduction").textContent = found.headline || "N/A";
                     document.querySelector(".sub .introduction").textContent = found.subheadline || "N/A";
                     document.querySelector(".content-info-description .introduction").textContent = found.description || "N/A";
+                    localStorage.setItem("introductionId", found.id);
                 }
             }
         })
         .catch(error => console.error("Error fetching service info:", error));
 });
+
+const introductionId = localStorage.getItem("introductionId");
+console.log("ID introduction:", introductionId);
+//EDIT INTRODUCTION
+async function submitFormEditIntro() {
+    const headline = document.getElementById('headlineIntroEdti').value.trim() || '';  
+    const description = document.getElementById('descriptionIntroEdit').value.trim();
+    const subheadline = document.getElementById('subheadlineIntroEdit').value.trim();
+
+    const formData = new FormData();
+    formData.append("headline", headline);
+    formData.append("subheadline", subheadline); 
+    formData.append("description", description);
+    // if (icon_display.files.length > 0) {
+    //     formData.append("icon_display", icon_display.files[0]); 
+    // }
+    try {
+        const response = await fetch(`${url}/techinfo/${introductionId}`, {
+            method: 'PUT',
+            body: formData 
+        });
+
+        if (response.ok) {
+            alert('Service information saved successfully!');
+            location.reload();
+        } else {
+            let errorData;
+            try {
+                errorData = await response.json(); 
+                console.error('Error data:', errorData);
+                alert(`Failed to save. Server error: ${response.status} - ${errorData.message || response.statusText}`);
+            } catch (err) {
+                alert(`Failed to save. Server returned: ${response.status} - ${response.statusText}`);
+            }
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        alert('There was an error with the request.');
+    }
+}
+
 //get data
 document.addEventListener("DOMContentLoaded", function () {
     fetch(`${url}/techintroduction`)
@@ -445,29 +566,29 @@ async function submitFormBanner() {
 }
 
 //////////////////////DOCUMENT BANNER//////////////////////////
-document.addEventListener("DOMContentLoaded", function () {
-    fetch(`${url}/documentbanner`)
-        .then(response => response.json()) // Chuyển dữ liệu API thành JSON
-        .then(data => {
-            const tableBody = document.getElementById("document-list");
-            tableBody.innerHTML = "";
-            const filteredData = data.filter(item => item.session && item.session.id === 17 && item.serviceListing.id === technologyNameId);
+// document.addEventListener("DOMContentLoaded", function () {
+//     fetch(`${url}/documentbanner`)
+//         .then(response => response.json()) // Chuyển dữ liệu API thành JSON
+//         .then(data => {
+//             const tableBody = document.getElementById("document-list");
+//             tableBody.innerHTML = "";
+//             const filteredData = data.filter(item => item.session && item.session.id === 17 && item.serviceListing.id === technologyNameId);
 
-            filteredData.forEach((documentBanner, index) => {
-                const row = document.createElement("tr");
-                row.innerHTML = `
-                    <td>${index + 1}.</td>
-                    <td>${documentBanner.language}</td>
-                    <td>${documentBanner.attachement}</td>
-                    <td>
-                        <p class="delete-btn fa fa-trash" onclick="deleteDocument(${document.id})"></p>
-                    </td>
-                `;
-                tableBody.appendChild(row);
-            });
-        })
-        .catch(error => console.error("Error fetching data:", error));
-});
+//             filteredData.forEach((documentBanner, index) => {
+//                 const row = document.createElement("tr");
+//                 row.innerHTML = `
+//                     <td>${index + 1}.</td>
+//                     <td>${documentBanner.language}</td>
+//                     <td>${documentBanner.attachement}</td>
+//                     <td>
+//                         <p class="delete-btn fa fa-trash" onclick="deleteDocument(${document.id})"></p>
+//                     </td>
+//                 `;
+//                 tableBody.appendChild(row);
+//             });
+//         })
+//         .catch(error => console.error("Error fetching data:", error));
+// });
 
 
 //////////////////////KEY FEATURE//////////////////////////
@@ -481,11 +602,17 @@ document.addEventListener("DOMContentLoaded", function () {
                 if (found) {
                     document.querySelector(".headline .keyfeature").textContent = found.headline || "N/A";
                     document.querySelector(".sub .keyfeature").textContent = found.subheadline || "N/A";
+                    localStorage.setItem("keyId", found.id);
+
                 }
             }
         })
         .catch(error => console.error("Error fetching service info:", error));
 });
+
+const keyId = localStorage.getItem("keyId");
+console.log("ID key feature:", keyId);
+
 //Get data
 document.addEventListener("DOMContentLoaded", function () {
     fetch(`${url}/techkeycapability`)
@@ -585,11 +712,16 @@ document.addEventListener("DOMContentLoaded", function () {
                 if (found) {
                     document.querySelector(".headline .brand").textContent = found.headline || "N/A";
                     document.querySelector(".sub .brand").textContent = found.subheadline || "N/A";
+                    localStorage.setItem("brandId", found.id);
+
                 }
             }
         })
         .catch(error => console.error("Error fetching service info:", error));
 });
+
+const brandId = localStorage.getItem("brandId");
+console.log("ID brand:", brandId);
 
 //////////////////////CTA BANNER//////////////////////////
 //Get infomartion
@@ -603,12 +735,16 @@ document.addEventListener("DOMContentLoaded", function () {
                     document.querySelector(".headline .ctabanner").textContent = found.headline || "N/A";
                     document.querySelector(".sub .ctabanner").textContent = found.subheadline || "N/A";
                     document.querySelector(".content-info-description .ctabanner").textContent = found.description || "N/A";
+                    localStorage.setItem("keyCTABanner", found.id);
 
                 }
             }
         })
         .catch(error => console.error("Error fetching service info:", error));
 });
+
+const keyCTABanner = localStorage.getItem("keyCTABanner");
+console.log("ID CTA Banner:", keyCTABanner);
 
 /////////////////////////////////
 var acc = document.getElementsByClassName("accordion");

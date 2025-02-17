@@ -1,7 +1,7 @@
 <div class="admin-content-page">
     <div class="admin-content-title">
         <p class="admin-content-title-text">
-            Technology 
+            Technology
             <span><img src="../../../../assets/img/system/Chevron right.png" alt=""></span>
             <span id="tech-title-name-tech-category" class="title-headline"></span>
             <span><img src="../../../../assets/img/system/Chevron right.png" alt=""></span>
@@ -43,10 +43,10 @@
 
 
                         <div class="btn-action">
-                            <div class="edit-button ">
+                            <div class="edit-button admin-dropdown-setting-content-button ">
                                 <button class="edit-btn">Edit</button>
                             </div>
-                           
+
                         </div>
                     </div>
                 </div>
@@ -122,8 +122,8 @@
                             </tbody>
                         </table>
                         <div class="btn-action">
-                            <div class="edit-button ">
-                                <button class="edit-btn">Edit</button>
+                            <div class="edit-button admin-introduction-edit-content-button ">
+                                <button class="edit-btn"> Edit</button>
                             </div>
                             <div class="cta-button admin-introduction-add-content-button">
                                 <button class="add-btn ">Add new field</button>
@@ -264,7 +264,7 @@
                             <tbody>
 
                             </tbody>
-                            
+
                         </table>
                         <div class="btn-action">
                             <div class="edit-button ">
@@ -414,7 +414,7 @@
                                     <p class="content-text ctabanner">You may interested</p>
                                 </div>
                             </div>
-                           
+
                         </div>
                         <div class="btn-action">
                             <div class="edit-button ">
@@ -764,6 +764,96 @@
     </div>
 </template>
 
+
+<!-- POPUP EDIT INTRODUCTION -->
+<template id="edit-introduction">
+    <div class="popup ">
+        <div class="popup-form">
+
+            <div class="popup-content">
+                <div class="popup-content-sidebar">
+                    <b>INTRODUCTION Edit</b>
+                    <p class="text">Manage and customize your hero banners by uploading images, setting headlines, and
+                        adding subheadlines. Ensure each banner aligns with your brand’s message and vision.</p>
+                </div>
+                <div class="popup-content-form">
+                    <form id="techForm" onsubmit="return false;">
+
+                        <div class="popup-content-form-field ">
+                            <label class="require" for="">Headline</label>
+                            <input type="text" name="headlineIntroEdti" id="headlineIntroEdti"
+                                placeholder="Enter main title">
+                        </div>
+                        <div class="popup-content-form-field ">
+                            <label class="require" for="">Subheadline</label>
+                            <input type="text" name="subheadlineIntroEdit" id="subheadlineIntroEdit"
+                                placeholder="Enter subtitle or tagline">
+                        </div>
+                        <div class="popup-content-form-field ">
+                            <label class="require" for="">Description</label>
+                            <input type="text" name="descriptionIntroEdit" id="descriptionIntroEdit"
+                                placeholder="Enter subtitle or tagline">
+                        </div>
+
+
+                        <div class="popup-content-form-field ">
+                            <button type="button" class="btn-save" onclick="submitFormEditIntro()">Save</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>
+
+<!-- POPUP EDIT DROPDOWNMENU -->
+<template id="edit-dropdown-content">
+    <div class="popup ">
+        <div class="popup-form">
+
+            <div class="popup-content">
+                <div class="popup-content-sidebar">
+                    <b>Dropdown menu Edit</b>
+                    <p class="text">Manage and customize your hero banners by uploading images, setting headlines, and
+                        adding subheadlines. Ensure each banner aligns with your brand’s message and vision.</p>
+                </div>
+                <div class="popup-content-form">
+                    <form id="techForm" onsubmit="return false;">
+                        <div class="popup-content-form-field ">
+                            <label class="require" for="">Category</label>
+                            <select name="category-name" id="category-name" class="category-name">
+                                
+                            </select>
+                        </div>
+                        <div class="popup-content-form-field ">
+                            <label class="require" for="">Thumbnail Image</label>
+                            <label class="upload-box1">
+                                <input type="file" id="imageDropdown" name="file" accept="image/*">
+                            </label>
+                            <span id="fileName" class="file-name"></span>
+
+                        </div>
+                        <div class="popup-content-form-field ">
+                            <label class="require" for="">Name</label>
+                            <input type="text" name="nameDropdownEdit" id="nameDropdownEdit"
+                                placeholder="Enter main title">
+                        </div>
+                        <div class="popup-content-form-field ">
+                            <label class="require" for="">Description</label>
+                            <input type="text" name="descriptionDropdownEdit" id="descriptionDropdownEdit"
+                                placeholder="Enter subtitle or tagline">
+                        </div>
+
+
+                        <div class="popup-content-form-field ">
+                            <button type="button" class="btn-save" onclick="submitFormEditDropdown()">Save</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>
 
 
 

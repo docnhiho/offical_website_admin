@@ -197,7 +197,7 @@ function viewTech(id) {
     alert("View technology with ID: " + id);
 }
 
-// Hàm xử lý khi nhấn vào "Delete"
+// "Delete"
 function deleteTech(id) {
     if (confirm("Are you sure you want to delete this technology?")) {
         fetch(`${url}/technologycategory/${id}`, { method: "DELETE" })
@@ -221,10 +221,8 @@ window.onload = function() {
 
 // //Add new
 async function submitForm() {
-    // Lấy dữ liệu từ form
     const name = document.getElementById('name').value;
     const note = document.getElementById('note').value ;
-    // const createBy = "Chi Pham"
     const createDate = new Date().toISOString().split('T')[0];  
 
     const data = {
@@ -235,7 +233,6 @@ async function submitForm() {
     };
 
     try {
-        // Gửi yêu cầu POST đến API
         const response = await fetch(`${url}/technologycategory`, {
             method: 'POST',
             headers: {
