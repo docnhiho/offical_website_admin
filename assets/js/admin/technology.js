@@ -205,6 +205,12 @@
             addDialog("ADD BRAND", rendered);
         })
 
+        //ADD BRAND
+        $('.admin-brand-add-content-button').on("click", function () {
+            let rendered = self.temp.render("add-brand", "");
+            addDialog("ADD BRAND", rendered);
+        })
+
         //EDIT CTA BANNER
         $('.admin-ctabanner-edit-content-button').on("click", function () {
             let rendered = self.temp.render("edit-ctabanner", "");

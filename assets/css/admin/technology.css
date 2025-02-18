@@ -13,6 +13,35 @@
   letter-spacing: 0.5px;
   color: #212121;
 }
+.popup .popup-content-list {
+  display: flex;
+}
+.popup .popup-content-list .form-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.popup .popup-content-list .form-container .option-list {
+  border-radius: 8px;
+  border: 1px solid #E0E0E0;
+  padding: 12px 12px 12px 24px;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-template-rows: 1fr;
+  grid-column-gap: 12px;
+  grid-row-gap: 0px;
+  width: 49%;
+  margin-bottom: 12px;
+}
+.popup .popup-content-list .form-container .option-list .option-image {
+  grid-area: 1/1/2/2;
+}
+.popup .popup-content-list .form-container .option-list .option-item {
+  grid-area: 1/2/2/7;
+}
+.popup .popup-content-list .form-container .option-list .option-checkbox {
+  grid-area: 1/7/2/8;
+}
 .popup .popup-form .popup-title {
   display: flex;
   justify-content: space-between;
