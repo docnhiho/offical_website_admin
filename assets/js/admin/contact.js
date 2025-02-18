@@ -289,7 +289,7 @@ async function submitFormContact() {
         office: office,
         phoneNumber: phoneNumber,
         address: address,
-        link: link
+        mapLink: link
     };
 
     try {
