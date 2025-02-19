@@ -17,6 +17,8 @@ exports.list = {
      //"files/admin/contact.scss":         "../css/admin/contact.css",
      //"files/admin/serviceCategory.scss":         "../css/admin/serviceCategory.css",
      "files/admin/technologyCategory.scss":         "../css/admin/technologyCategory.css",
+     "files/admin/clients.scss":         "../css/admin/clients.css",
+     "files/admin/brandType.scss":         "../css/admin/brandType.css",
 
     // "files/admin/settingParam.scss":      "../css/admin/settingParam.css",
     // "files/admin/user.scss":              "../css/admin/user.css",

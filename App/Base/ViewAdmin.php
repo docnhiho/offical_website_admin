@@ -11,16 +11,19 @@ use App\Helper\TimeUtil as TimeUtil;
  * Customize the admin view for this website.
  *
  */
-abstract class ViewAdmin extends View {
+abstract class ViewAdmin extends View
+{
 
-    public function __construct() {
+    public function __construct()
+    {
         parent::__construct();
     }
 
     /**
      * {@inheritDoc}
      */
-    public function render() {
+    public function render()
+    {
         $this->setDefaultData();
         $this->init();
 
@@ -80,10 +83,11 @@ abstract class ViewAdmin extends View {
 
     abstract protected function breadcumps(): array;
 
-    private function getAdminNav(): string {
+    private function getAdminNav(): string
+    {
         $ar_action       = [
             'Overview tag' => [
-                'label' =>"<span class = 'margin-left submenu-item-subtitle'>Overview</span>",
+                'label' => "<span class = 'margin-left submenu-item-subtitle'>Overview</span>",
                 'quyen' => 2,
                 'link'  => '#'
             ],
@@ -98,7 +102,7 @@ abstract class ViewAdmin extends View {
             //     'link'  => 'admin/homepage'
             // ],
             'About livi tag' => [
-                'label' =>"<span class = 'margin-left submenu-item-subtitle'>About Livi</span>",
+                'label' => "<span class = 'margin-left submenu-item-subtitle'>About Livi</span>",
                 'quyen' => 2,
                 'link'  => '#'
             ],
@@ -117,10 +121,10 @@ abstract class ViewAdmin extends View {
                 'quyen' => 2,
                 'link'  => 'admin/contact'
             ],
-            
+
 
             'CMS tag' => [
-                'label' =>"<span class = 'margin-left submenu-item-subtitle'>CMS</span>",
+                'label' => "<span class = 'margin-left submenu-item-subtitle'>CMS</span>",
                 'quyen' => 2,
                 'link'  => '#'
             ],
@@ -132,7 +136,7 @@ abstract class ViewAdmin extends View {
                     'technologyListing'   => [
                         'label' => "<span class='submenu-item-child-title title-active'><i class='fa-solid fa-caret-right icon-active'></i> Listing</span>",
                         'link'  => 'admin/technologyListing'
-                    ] ,
+                    ],
                     'Category'   => [
                         'label' => "<span class='submenu-item-child-title title-active'><i class='fa-solid fa-caret-right icon-active'></i> Category</span>",
                         'link'  => 'admin/technologycategory'
@@ -147,16 +151,45 @@ abstract class ViewAdmin extends View {
                     'serviceListing'   => [
                         'label' => "<span class='submenu-item-child-title title-active'><i class='fa-solid fa-caret-right icon-active'></i> Listing</span>",
                         'link'  => 'admin/serviceListing'
-                    ] ,
+                    ],
                     'category'   => [
                         'label' => "<span class='submenu-item-child-title title-active'><i class='fa-solid fa-caret-right icon-active'></i> Category</span>",
                         'link'  => 'admin/serviceCategory'
                     ]
+                ],
+           
+            ],
+            'mediaList' => [
+                'label' => "<i class='fa fa-line-chart'></i><span class='margin-left submenu-item-title title-active'>Media list</span>",
+                'quyen' => 2,
+                'link'  => 'admin/mediaList',
+                'subMenu' => [
+                    'mediaType'   => [
+                        'label' => "<span class='submenu-item-child-title title-active'><i class='fa-solid fa-caret-right icon-active'></i>Media type</span>",
+                        'link'  => 'admin/mediaType'
                     ],
-                    // 'Category'   => [
-                    //     'label' => "<span class='submenu-item-child-title title-active'><i class='fa-solid fa-caret-right icon-active'></i> CTA banner</span>",
-                    //     'link'  => 'admin/technology'
+                    // 'category'   => [
+                    //     'label' => "<span class='submenu-item-child-title title-active'><i class='fa-solid fa-caret-right icon-active'></i> Category</span>",
+                    //     'link'  => 'admin/serviceCategory'
                     // ]
+                ],
+           
+            ],
+            'Setting tag' => [
+                'label' => "<span class = 'margin-left submenu-item-subtitle'>Settings</span>",
+                'quyen' => 2,
+                'link'  => '#'
+            ],
+            'clients' => [
+                'label' => "<i class='fa fa-line-chart'></i><span class='margin-left submenu-item-title title-active'>Clients</span>",
+                'quyen' => 2,
+                'link'  => 'admin/clients',
+                'subMenu' => [
+                    'technologyListing'   => [
+                        'label' => "<span class='submenu-item-child-title title-active'><i class='fa-solid fa-caret-right icon-active'></i>Brand type</span>",
+                        'link'  => 'admin/brandType'
+                    ],
+                ]
             ],
             'log out' => [
                 'label' => "<i class='fal fa-map-marker-alt'></i><span class='margin-left submenu-item-title title-active'> Logout</span>",
@@ -164,7 +197,7 @@ abstract class ViewAdmin extends View {
                 'link'  => 'user/logout'
             ],
 
-            
+
             // 'Media list' => [
             //     'label' => "<i class='fa fa-line-chart'></i><span class='margin-left submenu-item-title title-active'> Media list</span>",
             //     'quyen' => 2,
@@ -213,7 +246,7 @@ abstract class ViewAdmin extends View {
             // ],
 
 
-/////////////////////
+            /////////////////////
 
 
             // 'setting'   => [
@@ -225,7 +258,7 @@ abstract class ViewAdmin extends View {
             //             'label' => "<span class='submenu-item-child-title title-active'><i class='fa-solid fa-caret-right icon-active'></i> Setting param</span>",
             //             'link'  => 'admin/settingParam'
             //         ]
-                    
+
             //     ]
             // ],
             // 'user'      => [
@@ -253,7 +286,7 @@ abstract class ViewAdmin extends View {
         $subMenuTemplate = $this->templateHelper->loadTemplate("admin/submenu_item.html");
         $breadcumps      = $this->breadcumps();
         foreach ($ar_action as $key => $value) {
-            if ($this->userInfo['role'] >= $value['quyen']) {//có quyền thao tác với chức năng hiện tại
+            if ($this->userInfo['role'] >= $value['quyen']) { //có quyền thao tác với chức năng hiện tại
                 $temp_current = "";
                 if (isset($breadcumps[0]) && $breadcumps[0] == $key) {
                     $temp_current = " active ";
@@ -276,7 +309,8 @@ abstract class ViewAdmin extends View {
         return $str_menu;
     }
 
-    private function setDefaultData() {
+    private function setDefaultData()
+    {
         // For metadata
         $this->metaData->author = 'Light Vision';
         $this->metaData->title  = 'Admin';
@@ -293,5 +327,4 @@ abstract class ViewAdmin extends View {
         $this->metaData->addJS(MetaData::ASSET_FOLDER . "js/mustache.js");
         $this->metaData->addJS(MetaData::ASSET_FOLDER . 'js/admin/common.js');
     }
-
 }

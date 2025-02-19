@@ -81,7 +81,32 @@ class AdminController extends \App\Base\Controller {
         $view = new \App\View\Admin\Contact();
         $this->view($view);
     }
+    public function clients() {
+        $this->checkRole(UserModel::VALUE_ROLE__ASSISTANT);
+        
+        $view = new \App\View\Admin\Clients();
+        $this->view($view);
+    }
+    public function brandType() {
+        $this->checkRole(UserModel::VALUE_ROLE__ASSISTANT);
+        
+        $view = new \App\View\Admin\BrandType();
+        $this->view($view);
+    }
 
+    public function mediaList() {
+        $this->checkRole(UserModel::VALUE_ROLE__ASSISTANT);
+        
+        $view = new \App\View\Admin\MediaList();
+        $this->view($view);
+    }
+
+    public function mediaType() {
+        $this->checkRole(UserModel::VALUE_ROLE__ASSISTANT);
+        
+        $view = new \App\View\Admin\MediaType();
+        $this->view($view);
+    }
     public function setting() {
         $this->checkRole(UserModel::VALUE_ROLE__ASSISTANT);
         
