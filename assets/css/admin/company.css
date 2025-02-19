@@ -9,7 +9,6 @@
 
 .popup {
   border-radius: 16px;
-  font-family: var(--Body-Font-family, Inter);
   font-size: var(--Body-Size, 16px);
   font-style: normal;
   font-weight: var(--Weight-Bold, 700);
@@ -115,7 +114,6 @@
 
 .admin-dashboard-content {
   color: #212121;
-  font-family: var(--Body-Font-family, Inter);
   font-size: 16px;
   font-style: normal;
   font-weight: 400;
@@ -306,7 +304,6 @@
   border-bottom: 1px solid #E0E0E0;
 }
 .admin-dashboard-content .admin-dashboard-main .admin-seo-setting .admin-seo-setting-content .admin-seo-setting-content-titletag .tag {
-  font-family: var(--Caption-Font-family, Inter);
   font-size: 14px;
   color: #9E9E9E;
 }

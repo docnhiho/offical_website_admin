@@ -5,7 +5,6 @@
 
 .popup {
   border-radius: 16px;
-  font-family: var(--Body-Font-family, Inter);
   font-size: var(--Body-Size, 16px);
   font-style: normal;
   font-weight: var(--Weight-Bold, 700);
@@ -13,13 +12,19 @@
   letter-spacing: 0.5px;
   color: #212121;
 }
-.popup .popup-content-list {
-  display: flex;
-}
 .popup .popup-content-list .form-container {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
+}
+.popup .popup-content-list .form-container .option-list:has(input:checked) {
+  background-color: #e0f2fe;
+  border-color: #005787;
+}
+.popup .popup-content-list .form-container .option-checkbox input {
+  transform: scale(1.2);
+  cursor: pointer;
+  scale: 0.8;
 }
 .popup .popup-content-list .form-container .option-list {
   border-radius: 8px;
@@ -32,6 +37,9 @@
   grid-row-gap: 0px;
   width: 49%;
   margin-bottom: 12px;
+  font-size: 16px;
+  font-style: 400;
+  line-height: 24px;
 }
 .popup .popup-content-list .form-container .option-list .option-image {
   grid-area: 1/1/2/2;
@@ -41,6 +49,16 @@
 }
 .popup .popup-content-list .form-container .option-list .option-checkbox {
   grid-area: 1/7/2/8;
+}
+.popup .popup-content-list .form-container .option-list .clients-type {
+  color: #9E9E9E;
+}
+.popup .popup-content-list .btn-save-more {
+  float: right;
+  width: 20%;
+  height: 36px;
+  color: #fff;
+  background-color: #0376A9;
 }
 .popup .popup-form .popup-title {
   display: flex;
@@ -144,7 +162,6 @@
 
 .admin-dashboard-content {
   color: #212121;
-  font-family: var(--Body-Font-family, Inter);
   font-size: 16px;
   font-style: normal;
   font-weight: 400;
@@ -343,7 +360,6 @@
   border-bottom: 1px solid #E0E0E0;
 }
 .admin-dashboard-content .admin-dashboard-main .admin-seo-setting .admin-seo-setting-content .admin-seo-setting-content-titletag .tag {
-  font-family: var(--Caption-Font-family, Inter);
   font-size: 14px;
   color: #9E9E9E;
 }

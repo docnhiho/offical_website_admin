@@ -5,7 +5,6 @@
 
 .popup {
   border-radius: 16px;
-  font-family: var(--Body-Font-family, Inter);
   font-size: var(--Body-Size, 16px);
   font-style: normal;
   font-weight: var(--Weight-Bold, 700);
@@ -94,7 +93,6 @@
 }
 
 * {
-  font-family: var(--Body-Font-family, Inter);
   font-size: var(--Body-Size, 16px);
 }
 

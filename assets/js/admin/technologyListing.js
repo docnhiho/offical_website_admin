@@ -230,6 +230,7 @@ document.addEventListener("DOMContentLoaded", function () {
         .then(data => {
             const tableBody = document.getElementById("tech-list");
             tableBody.innerHTML = "";
+            console.log(data);
 
             data.forEach((tech, index) => {
                 const row = document.createElement("tr");
@@ -237,17 +238,17 @@ document.addEventListener("DOMContentLoaded", function () {
                     <td>${index + 1}.</td>
                     <td>
                          <a href="admin/service" 
-                            data-techname ="${tech.technologyName}" 
-                            data-techid=${tech.id} 
-                            data-techcategory="${tech.technologyCategory.name}"
+                            data-techname ="${tech?.technologyName}" 
+                            data-techid=${tech?.id} 
+                            data-techcategory="${tech?.technologyCategory?.name || 'N/A'}"
                             onclick="saveTechnologyName(event)">
-                                ${tech.technologyName}
+                                ${tech?.technologyName}
                          </a>
                     </td>
-                    <td>${tech.technologyCategory.name}</td>
-                    <td>${tech.metaDescription}</td>
-                    <td>${tech.createdBy}</td>
-                    <td>${tech.createdDate}</td>
+                    <td>${tech?.technologyCategory?.name}</td>
+                    <td>${tech?.metaDescription}</td>
+                    <td>${tech?.createdBy}</td>
+                    <td>${tech?.createdDate}</td>
                     <td class="module-action">
                         <img class="table-img" src="../../../../assets/img/system/MoreVertical.png" alt="">
                         <div class="module-content">
@@ -382,7 +383,7 @@ async function submitForm() {
     }
 
     try {
-        // 🟢 Gọi API đầu tiên (techlisting)
+        // (techlisting)
         const response = await fetch(`${url}/techlisting`, {
             method: 'POST',
             body: formData
@@ -391,7 +392,7 @@ async function submitForm() {
         if (response.ok) {
             const responseData = await response.json();
             console.log(responseData);
-            const newId = responseData.id;  // Lấy ID tự động tăng từ phản hồi
+            const newId = responseData.id;
 
             if (!newId) {
                 throw new Error("Không tìm thấy ID trong phản hồi.");
@@ -422,16 +423,16 @@ async function submitForm() {
     }
 }
 
-// ✅ Hàm gọi API thứ hai (techinfo) với FormData
+//  Hàm gọi API thứ hai (techinfo) với FormData
 async function callTechInfoAPI(id, name) {
     const formData = new FormData();
-    formData.append("Technology_ID", id);  // ID từ API đầu tiên
+    formData.append("Technology_ID", id);
 
-    // 🟢 Tạo file rỗng (Blob)
+
     const emptyFile = new Blob([], { type: "application/octet-stream" });
-    formData.append("image", emptyFile, "empty.jpg"); // Gửi file rỗng với tên 'empty.jpg'
+    formData.append("image", emptyFile, "empty.jpg");
 
-    formData.append("name", name);  // Truyền tên động
+    formData.append("name", name);
 
     try {
         const response = await fetch(`${url}/techinfo`, {

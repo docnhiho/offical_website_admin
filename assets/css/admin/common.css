@@ -1,5 +1,5 @@
 body {
-  font-family: var(--Body-Font-family, Inter);
+  font-family: "Chivo", sans-serif !important;
   font-size: var(--Body-Size, 16px);
   font-style: normal;
   font-weight: var(--Body-Font-Weight, 400);

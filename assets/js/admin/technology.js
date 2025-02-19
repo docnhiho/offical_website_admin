@@ -203,13 +203,83 @@
         $('.admin-brand-edit-content-button').on("click", function () {
             let rendered = self.temp.render("edit-brand", "");
             addDialog("ADD BRAND", rendered);
+            // self.loadClientBrands();
         })
 
         //ADD BRAND
         $('.admin-brand-add-content-button').on("click", function () {
-            let rendered = self.temp.render("add-brand", "");
-            addDialog("ADD BRAND", rendered);
+            // let rendered = self.temp.render("add-brand", "");
+            // addDialog("ADD BRAND", rendered);
+            self.loadClientBrands();
+
         })
+        this.loadClientBrands = function () {
+            this.ajaxUtil.reset()
+                .setUrl(`${url}/clientbrandlist`)
+                .setMethod('get')
+                .setContentType('application/json')
+                .setError(function () {
+                    addDialog('An error has occurred!', 'Please try again later.');
+                })
+                .setSuccess(function (result) {
+                    // console.log(result)
+                    let rendered = self.temp.render("add-brand", "");
+                    addDialog("ADD BRAND", rendered);
+                    let container = $(".form-container");
+                    // container.empty(); // Xóa nội dung cũ trước khi đổ dữ liệu mới
+
+                    $.each(result, function (idx, item) {
+                        let brandHtml = `
+                            <div class="option-list">
+                                <div class="option-image">
+                                    <img src="../../../../assets/img/system/liviLogo.png" alt="">
+                                </div>
+                                <div class="option-item">
+                                    <p class="client-name">${item?.name}</p>
+                                    <span class="clients-type">${item.clientBrandType?.name}</span>
+                                </div>
+                                <div class="option-checkbox">
+                                    <input type="checkbox" data-id="${item?.id}">
+                                </div>
+                            </div>
+                                       
+
+                        `;
+                        container.append(brandHtml);
+
+                        $(".option-checkbox input").on("change", function () {
+                            let clientBrandId = $(this).data("id");
+
+                            if ($(this).is(":checked")) {
+                                if (!$(this).data("submitted")) {
+                                    $(this).data("submitted", true);
+                                    sendTechBrand(clientBrandId, $(this));
+                                }
+                            }
+                        });
+                    });
+                })
+                .ajaxCall();
+        };
+        function sendTechBrand(clientBrandId) {
+            let data = {
+                "techListing": { "id": technologyNameId },
+                "clientBrandList": { "id": clientBrandId }
+            };
+
+            $.ajax({
+                url: `${url}/techbrand`,
+                method: "POST",
+                contentType: "application/json",
+                data: JSON.stringify(data),
+                success: function (response) {
+                    console.log("TechBrand added:", response);
+                },
+                error: function () {
+                    addDialog('Error', 'Failed to add TechBrand.');
+                }
+            });
+        }
 
         //EDIT CTA BANNER
         $('.admin-ctabanner-edit-content-button').on("click", function () {
@@ -222,6 +292,79 @@
             let rendered = self.temp.render("edit-relatednew", "");
             addDialog("EDIT RELATE NEW", rendered);
         })
+
+        //ADD RELATED NEW
+        $('.admin-relatednew-add-content-button').on("click", function () {
+            // let rendered = self.temp.render("add-relatednew", "");
+            // addDialog("EDIT RELATE NEW", rendered);
+            self.loadMedialist();
+        })
+        this.loadMedialist = function () {
+            this.ajaxUtil.reset()
+                .setUrl(`${url}/medialist`)
+                .setMethod('get')
+                .setContentType('application/json')
+                .setError(function () {
+                    addDialog('An error has occurred!', 'Please try again later.');
+                })
+                .setSuccess(function (result) {
+                    console.log(result)
+                    let rendered = self.temp.render("add-relatednew", "");
+                    addDialog("ADD MEDIA", rendered);
+                    let container = $(".form-container");
+                    container.empty();
+
+                    $.each(result, function (idx, item) {
+                        let brandHtml = `
+                            <div class="option-list">
+                                <div class="option-image">
+                                    <img src="../../../../assets/img/system/liviLogo.png" alt="">
+                                </div>
+                                <div class="option-item">
+                                    <p class="client-name">${item?.title}</p>
+                                    <span class="clients-type">${item.mediaType?.name}</span>
+                                </div>
+                                <div class="checkbox-media">
+                                    <input type="checkbox" data-id="${item?.id}">
+                                </div>
+                            </div>
+                        `;
+                        container.append(brandHtml);
+
+                        $(".checkbox-media input").on("change", function () {
+                            let mediaId = $(this).data("id");
+
+                            if ($(this).is(":checked")) {
+                                if (!$(this).data("submitted")) {
+                                    $(this).data("submitted", true);
+                                    sendMedia(mediaId, $(this));
+                                }
+                            }
+                        });
+                    });
+                })
+                .ajaxCall();
+        };
+        function sendMedia(mediaId) {
+            let data = {
+                "techListing": { "id": technologyNameId },
+                "mediaList": { "id": mediaId }
+            };
+
+            $.ajax({
+                url: `${url}/techrelatenew`,
+                method: "POST",
+                contentType: "application/json",
+                data: JSON.stringify(data),
+                success: function (response) {
+                    console.log("Media added:", response);
+                },
+                error: function () {
+                    addDialog('Error', 'Failed to add related new.');
+                }
+            });
+        }
+
 
     };
     $(document).ready(function () {
@@ -419,7 +562,7 @@ document.addEventListener("DOMContentLoaded", function () {
         .then(data => {
             const tableBody = document.getElementById("tech-list");
             tableBody.innerHTML = "";
-            const filteredData = data.filter(item => item.techListing.id === technologyNameId);
+            const filteredData = data.filter(item => item.techListing?.id === technologyNameId);
 
             filteredData.forEach((tech, index) => {
                 const row = document.createElement("tr");
@@ -507,7 +650,7 @@ document.addEventListener("DOMContentLoaded", function () {
         .then(data => {
             const tableBody = document.getElementById("hero-banner-listt");
             tableBody.innerHTML = "";
-            const filteredData = data.filter(item => item.session && item.session.id === 37 && item.techListing.id === technologyNameId);
+            const filteredData = data.filter(item => item.session && item.session?.id === 37 && item.techListing?.id === technologyNameId);
 
             filteredData.forEach((tech, index) => {
                 const row = document.createElement("tr");
@@ -628,7 +771,7 @@ document.addEventListener("DOMContentLoaded", function () {
         .then(response => response.json())
         .then(data => {
             if (Array.isArray(data)) {
-                const found = data.find(item => item.techListing.id === technologyNameId && item.name === "Key");
+                const found = data.find(item => item.techListing?.id === technologyNameId && item.name === "Key");
                 if (found) {
                     document.querySelector(".headline .keyfeature").textContent = found.headline || "N/A";
                     document.querySelector(".sub .keyfeature").textContent = found.subheadline || "N/A";
@@ -685,7 +828,7 @@ document.addEventListener("DOMContentLoaded", function () {
         .then(data => {
             const tableBody = document.getElementById("key-feature-list");
             tableBody.innerHTML = "";
-            const filteredData = data.filter(item => item.session && item.session.id === 11 && item.techListing.id === technologyNameId);
+            const filteredData = data.filter(item => item.session && item.session?.id === 11 && item.techListing?.id === technologyNameId);
 
             filteredData.forEach((tech, index) => {
                 const row = document.createElement("tr");
@@ -767,13 +910,55 @@ async function submitFormKeyFeature() {
 }
 
 //////////////////////BRAND//////////////////////////
+//Get data table
+document.addEventListener("DOMContentLoaded", function () {
+    fetch(`${url}/techbrand`)
+        .then(response => response.json())
+        .then(data => {
+            // console.log(data)
+            const tableBody = document.getElementById("brand-list");
+            tableBody.innerHTML = "";
+            const filteredData = data.filter(item => item.techListing.id === technologyNameId);
+
+            filteredData.forEach((tech, index) => {
+                const row = document.createElement("tr");
+                row.innerHTML = `
+                    <td>${index + 1}.</td>
+                    <td>${tech.clientBrandList.name}-logo.png</td>
+                    <td>${tech.clientBrandList.name}</td>
+                    <td>-</td>
+                    <td>
+                        <p class="delete-btn fa fa-trash" onclick="deleteBrand(${tech.id})"></p>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        })
+        .catch(error => console.error("Error fetching data:", error));
+});
+//delete
+function deleteBrand(id) {
+    if (confirm("Are you sure you want to delete this brand?")) {
+        fetch(`${url}/techbrand/${id}`, { method: "DELETE" })
+            .then(response => {
+                if (response.ok) {
+                    alert("Deleted successfully!");
+                    location.reload();
+                } else {
+                    alert("Failed to delete.");
+                }
+            })
+            .catch(error => console.error("Error deleting data:", error));
+    }
+}
+
 //Get infomartion
 document.addEventListener("DOMContentLoaded", function () {
     fetch(`${url}/techinfo`)
         .then(response => response.json())
         .then(data => {
             if (Array.isArray(data)) {
-                const found = data.find(item => item.techListing.id === technologyNameId && item.name === "Brand");
+                const found = data.find(item => item.techListing?.id === technologyNameId && item.name === "Brand");
                 if (found) {
                     document.querySelector(".headline .brand").textContent = found.headline || "N/A";
                     document.querySelector(".sub .brand").textContent = found.subheadline || "N/A";
@@ -784,10 +969,9 @@ document.addEventListener("DOMContentLoaded", function () {
         })
         .catch(error => console.error("Error fetching service info:", error));
 });
-
 const brandId = localStorage.getItem("brandId");
 console.log("ID brand:", brandId);
-//EDIT KEY FEATURE
+//EDIT BRAND
 async function submitFormEditBrand() {
     const headline = document.getElementById('headlineBrandEdit').value.trim() || '';
     const subheadline = document.getElementById('subheadlineBrandEdit').value.trim();
@@ -831,7 +1015,7 @@ document.addEventListener("DOMContentLoaded", function () {
         .then(response => response.json())
         .then(data => {
             if (Array.isArray(data)) {
-                const found = data.find(item => item.techListing.id === technologyNameId && item.name === "CTA Banner");
+                const found = data.find(item => item.techListing?.id === technologyNameId && item.name === "CTA Banner");
                 if (found) {
                     document.querySelector(".headline .ctabanner").textContent = found.headline || "N/A";
                     document.querySelector(".sub .ctabanner").textContent = found.subheadline || "N/A";
@@ -858,9 +1042,9 @@ async function submitFormEditCta() {
     formData.append("subheadline", subheadline);
     formData.append("description", description);
 
-    
+
     if (image.files.length > 0) {
-        formData.append("image", image.files[0]); 
+        formData.append("image", image.files[0]);
     }
     try {
         const response = await fetch(`${url}/techinfo/${keyCTABanner}`, {
@@ -888,13 +1072,58 @@ async function submitFormEditCta() {
 }
 
 //////////////////////RELATED NEW//////////////////////////
+//Get data table
+document.addEventListener("DOMContentLoaded", function () {
+    fetch(`${url}/techrelatenew`)
+        .then(response => response.json())
+        .then(data => {
+            console.log(data)
+            const tableBody = document.getElementById("media-list");
+            tableBody.innerHTML = "";
+            const filteredData = data.filter(item => item.techListing.id === technologyNameId);
+
+            filteredData.forEach((tech, index) => {
+                const row = document.createElement("tr");
+                row.innerHTML = `
+                    <td>${index + 1}.</td>
+                    <td>${tech.mediaList.title}-logo.png</td>
+                    <td>${tech.mediaList.mediaType.name}</td>
+                    <td>${tech.mediaList.link}</td>
+
+                    <td>
+                        <p class="delete-btn fa fa-trash" onclick="deleteMedia(${tech.id})"></p>
+                    </td>
+
+               
+                `;
+                tableBody.appendChild(row);
+            });
+        })
+        .catch(error => console.error("Error fetching data:", error));
+});
+//delete
+function deleteMedia(id) {
+    if (confirm("Are you sure you want to delete this media?")) {
+        fetch(`${url}/techrelatenew/${id}`, { method: "DELETE" })
+            .then(response => {
+                if (response.ok) {
+                    alert("Deleted successfully!");
+                    location.reload();
+                } else {
+                    alert("Failed to delete.");
+                }
+            })
+            .catch(error => console.error("Error deleting data:", error));
+    }
+}
+
 //Get infomartion
 document.addEventListener("DOMContentLoaded", function () {
     fetch(`${url}/techinfo`)
         .then(response => response.json())
         .then(data => {
             if (Array.isArray(data)) {
-                const found = data.find(item => item.techListing.id === technologyNameId && item.name === "Related new");
+                const found = data.find(item => item.techListing?.id === technologyNameId && item.name === "Related new");
                 if (found) {
                     document.querySelector(".headline .news").textContent = found.headline || "N/A";
                     document.querySelector(".sub .news").textContent = found.subheadline || "N/A";

@@ -130,10 +130,28 @@
         // <!-- ADD NEW TECHNOLOGY PAGE -->
 
         $('.technology-listing--content-button').on("click", function () {
-            let rendered = temp.render("add-new-technology", "");
-            addDialog("EDIT INFORMATION", rendered);
+            // let rendered = temp.render("add-new-technology", "");
+            // addDialog("ADD INFORMATION", rendered);
+            self.loadCategory()
         })
-
+        this.loadCategory = function () {
+            this.ajaxUtil.reset()
+                .setUrl(`${url}/servicecategory`)
+                .setMethod('get')
+                .setContentType('application/json')
+                .setError(function () {
+                    addDialog('An error has occurred!', 'Please try again later.');
+                })
+                .setSuccess(function (result) {
+                    let rendered = temp.render("add-new-technology", "");
+                    addDialog("ADD INFORMATION", rendered);
+                    console.log(result)
+                    $.each(result, function (idx, item) {
+                        $("#techForm #category").append('<option value="' + item.id + '">' + item.name + '</option>');
+                    })
+                })
+                .ajaxCall();
+        };
 
 
         //ADD BANNER
@@ -153,51 +171,32 @@ var url = "http://localhost:8080";
 var section_id = 23;
 
 //Get data
-document.addEventListener("DOMContentLoaded", function () {
-    fetch(`${url}/servicelisting`)
-    .then(response => response.json()) // Chuyển dữ liệu API thành JSON
-    .then(data => {
-        const selectElement = document.getElementById("category");
-        selectElement.innerHTML = ""; // Xóa dữ liệu cũ
-
-        const filteredData = data.filter(item => item.id === serviceNameId);
-
-        filteredData.forEach(keyFeature => {
-            const option = document.createElement("option");
-            option.value = keyFeature.id; // Giá trị của option là ID
-            option.textContent = keyFeature.name; // Hiển thị tên dịch vụ
-            selectElement.appendChild(option);
-        });
-    })
-    .catch(error => console.error("Error fetching data:", error));
-});
 
 
-//
-document.addEventListener("DOMContentLoaded", function () {
-    fetch(`${url}/servicelisting`)
-        .then(response => response.json()) // Chuyển dữ liệu API thành JSON
-        .then(data => {
-            const service = data.filter(item => item.id === serviceNameId);
+// document.addEventListener("DOMContentLoaded", function () {
+//     fetch(`${url}/servicelisting`)
+//         .then(response => response.json()) // Chuyển dữ liệu API thành JSON
+//         .then(data => {
+//             const service = data.filter(item => item?.id === serviceNameId);
 
-            if (service) {
-                // Lấy phần tử category, name, thumbnail, menu
-                const categoryElement = document.querySelector(".headline .content-text");
-                const nameElement = document.querySelector(".sub .content-text");
-                const thumbnailElement = document.querySelectorAll(".content-info-description .content-text")[0];
-                const menuElement = document.querySelectorAll(".content-info-description .content-text")[1];
+//             if (service) {
+//                 // Lấy phần tử category, name, thumbnail, menu
+//                 const categoryElement = document.querySelector(".headline .content-text");
+//                 const nameElement = document.querySelector(".sub .content-text");
+//                 const thumbnailElement = document.querySelectorAll(".content-info-description .content-text")[0];
+//                 const menuElement = document.querySelectorAll(".content-info-description .content-text")[1];
 
-                // Cập nhật nội dung
-                categoryElement.textContent = service.serviceCategory?.name || "N/A";
-                nameElement.textContent = service.name || "N/A";
-                thumbnailElement.textContent = serviceName + "-thumbnail.png";
-                menuElement.textContent = service.menu || "N/A";
-            } else {
-                console.error("Không tìm thấy serviceListing có id = 1");
-            }
-        })
-        .catch(error => console.error("Lỗi khi gọi API serviceListing:", error));
-});
+//                 // Cập nhật nội dung
+//                 categoryElement.textContent = service.serviceCategory?.name || "N/A";
+//                 nameElement.textContent = service.name || "N/A";
+//                 thumbnailElement.textContent = serviceName + "-thumbnail.png";
+//                 menuElement.textContent = service.menu || "N/A";
+//             } else {
+//                 console.error("Không tìm thấy serviceListing có id = 1");
+//             }
+//         })
+//         .catch(error => console.error("Lỗi khi gọi API serviceListing:", error));
+// });
 
 
 //get data
@@ -299,14 +298,56 @@ async function submitForm() {
     if (fileInput.files.length > 0) {
         formData.append("thumbnail", fileInput.files[0]);
     }
+
+    // try {
+    //     const response = await fetch(`${url}/servicelisting`, {
+    //         method: 'POST',
+    //         body: formData
+    //     });
+
+    //     if (response.ok) {
+    //         alert('Service listing saved successfully!');
+    //         location.reload();
+    //     } else {
+    //         let errorData;
+    //         try {
+    //             errorData = await response.json();
+    //             console.error('Error data:', errorData);
+    //             alert(`Failed to save. Server error: ${response.status} - ${errorData.message || response.statusText}`);
+    //         } catch (err) {
+    //             alert(`Failed to save. Server returned: ${response.status} - ${response.statusText}`);
+    //         }
+    //     }
+    // } catch (error) {
+    //     console.error('Error:', error);
+    //     alert('There was an error with the request.');
+    // }
+
     try {
+        // servicelisting
         const response = await fetch(`${url}/servicelisting`, {
             method: 'POST',
             body: formData
         });
 
         if (response.ok) {
-            alert('Service listing saved successfully!');
+            const responseData = await response.json();
+            console.log(responseData);
+            const newId = responseData.id;
+
+            if (!newId) {
+                throw new Error("Không tìm thấy ID trong phản hồi.");
+            }
+
+            alert(`Service listing saved successfully!`);
+
+            await callServiceInfo(newId, "Introduction");
+            await callServiceInfo(newId, "CTA Banner");
+            await callServiceInfo(newId, "Key features");
+            await callServiceInfo(newId, "Brand");
+            await callServiceInfo(newId, "New");
+            await callServiceInfo(newId, "Document Banner");
+
             location.reload();
         } else {
             let errorData;
@@ -322,39 +363,32 @@ async function submitForm() {
         console.error('Error:', error);
         alert('There was an error with the request.');
     }
+}
 
-    // const data = {
-    //     name: name,
-    //     // category: category,
-    //     description: description,
-    //     createBy: createBy,
-    //     createDate: createDate,
-    //     serviceCategory: {
-    //         id: parseInt(category, 10) 
-    //     }
-    // };
-    // try {
-    //     // Gửi yêu cầu POST đến API
-    //     const response = await fetch('http://localhost:8080/servicelisting/23', {
-    //         method: 'POST',
-    //         headers: {
-    //             'Content-Type': 'application/json',
-    //         },
-    //         body: JSON.stringify(data),
-    //     });
+async function callServiceInfo(id, name) {
+    const formData = new FormData();
+    formData.append("ServiceListing_ID", id);
 
-    //     if (response.ok) {
-    //         alert('Service information saved successfully!');
-    //         location.reload();
-    //     } else {
-    //         const errorData = await response.json();
-    //         console.error('Error data:', errorData);
-    //         alert(`Failed to save the information. Server returned: ${response.status} - ${response.statusText}`);
-    //     }
-    // } catch (error) {
-    //     console.error('Error:', error);
-    //     alert('There was an error with the request.');
-    // }
+
+    const emptyFile = new Blob([], { type: "application/octet-stream" });
+    formData.append("image", emptyFile, "empty.jpg");
+
+    formData.append("name", name);
+
+    try {
+        const response = await fetch(`${url}/serviceinfo`, {
+            method: 'POST',
+            body: formData
+        });
+
+        if (response.ok) {
+            console.log(`API serviceinfo call successful for ServiceListing_ID: ${id}, Name: ${name}`);
+        } else {
+            console.error(`API serviceinfo failed for Name: ${name}. Status: ${response.status}`);
+        }
+    } catch (error) {
+        console.error(`Error calling techinfo API for Name: ${name}:`, error);
+    }
 }
 
 

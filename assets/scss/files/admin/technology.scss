@@ -8,7 +8,7 @@
 .popup {
     // width: 886px;
     border-radius: 16px;
-    font-family: var(--Body-Font-family, Inter);
+    // font-family: var(--Body-Font-family, Inter);
     font-size: var(--Body-Size, 16px);
     font-style: normal;
     font-weight: var(--Weight-Bold, 700);
@@ -16,16 +16,22 @@
     letter-spacing: 0.5px;
     color: #212121;
 
-    .popup-add-title {}
-
-    .popup-content-list {
-        display: flex;
   
-
+    .popup-content-list {
         .form-container {
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
+
+            .option-list:has(input:checked) {
+                background-color: #e0f2fe;
+                border-color: #005787;
+            }
+            .option-checkbox input {
+                transform: scale(1.2);
+                cursor: pointer;
+                scale: 0.8;
+            }
             .option-list {
                 border-radius: 8px;
                 border: 1px solid #E0E0E0;
@@ -37,16 +43,35 @@
                 grid-row-gap: 0px;
                 width: 49%;
                 margin-bottom: 12px;
-                .option-image{
+                font-size: 16px;
+                font-style: 400;
+                line-height: 24px;
+
+                .option-image {
                     grid-area: 1 / 1 / 2 / 2;
                 }
-                .option-item{
+
+                .option-item {
                     grid-area: 1 / 2 / 2 / 7;
                 }
-                .option-checkbox{
+
+                .option-checkbox {
                     grid-area: 1 / 7 / 2 / 8;
                 }
+
+                .client-name {}
+
+                .clients-type {
+                    color: #9E9E9E;
+                }
             }
+        }
+        .btn-save-more{
+            float: right;
+            width: 20%;
+            height: 36px;
+            color: #fff;
+            background-color: $main-color-light;
         }
     }
 
@@ -177,7 +202,7 @@
 .admin-dashboard-content {
     // background: #fff;
     color: #212121;
-    font-family: var(--Body-Font-family, Inter);
+    // font-family: var(--Body-Font-family, Inter);
     font-size: 16px;
     font-style: normal;
     font-weight: 400;
@@ -533,7 +558,7 @@
 
                 .admin-seo-setting-content-titletag {
                     .tag {
-                        font-family: var(--Caption-Font-family, Inter);
+                        // font-family: var(--Caption-Font-family, Inter);
                         font-size: 14px;
                         color: #9E9E9E;
 

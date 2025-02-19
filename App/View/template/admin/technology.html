@@ -256,12 +256,12 @@
                                 <tr>
                                     <th style="width: 10%">No.</th>
                                     <th style="width: 35%">Image</th>
-                                    <th style="width: 23%">Client name</th>
+                                    <th style="width: 23%">Brand name</th>
                                     <th style="width: 23%">Link</th>
                                     <th style="width: 9%"> </th>
                                 </tr>
                             </thead>
-                            <tbody>
+                            <tbody id = "brand-list">
 
                             </tbody>
 
@@ -276,85 +276,6 @@
                         </div>
                     </div>
                 </div>
-
-                <!-- ABOUT LIVI -->
-                <!-- <div class="admin-content-main-content technology">
-                    <div class="accordion">
-                        <p>ABOUT LIVI</p>
-                        <img class="arrow-img" src="../../../../assets/img/system/Chevron down.svg" alt="">
-
-                    </div>
-                    <div class="panel">
-                        <div class="content-info">
-                            <div class="content-info-title">
-                                <div class="headline">
-                                    <p class="title-text">Headline</p>
-                                    <p class="content-text">Transforming Business with AI Solutions</p>
-                                </div>
-                                <div class="sub">
-                                    <p class="title-text">Subheadline</p>
-                                    <p class="content-text">About LightVision</p>
-                                </div>
-                            </div>
-                            <div class="content-info-img">
-                                <p class="title-text">Cover image</p>
-                                <p class="content-text">background-banner-form-submission.png</p>
-                            </div>
-                            <div class="content-info-description">
-                                <p class="title-text">Description</p>
-                                <p class="content-text">LightVision harnesses advanced AI technology to create
-                                    intelligent solutions for parking management, smart infrastructure, and data
-                                    analysis, driving efficiency and innovation in urban environments.</p>
-                            </div>
-
-                        </div>
-
-                        <p class="title-text mt-24">Characteristic list</p>
-                        <table style="width: 100%">
-                            <tr>
-                                <th style="width: 10%">No.</th>
-                                <th style="width: 35%">Image</th>
-                                <th style="width: 23%">Client name</th>
-                                <th style="width: 23%">Link</th>
-                                <th style="width: 9%"> </th>
-                            </tr>
-                            <tr>
-                                <td>1.</td>
-                                <td>Image</td>
-                                <td>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Soluta facilis earum nisi
-                                    culpa explicabo beatae dolore a harum quis, commodi sunt, enim, aperiam ullam eos
-                                    vitae vero quia consectetur praesentium.</td>
-                                <td>Lorem ipsum dolor sit amet consectetur adipisicing elit. Perferendis architecto
-                                    perspiciatis eligendi reprehenderit maiores, obcaecati autem tempora modi minima
-                                    natus sequi ab nam repellendus magnam, laboriosam nesciunt praesentium corrupti rem.
-                                </td>
-                                <td><img class="table-img" src="../../../../assets/img/system/MoreVertical.png" alt="">
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>2.</td>
-                                <td>Image</td>
-                                <td>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Soluta facilis earum nisi
-                                    culpa explicabo beatae dolore a harum quis, commodi sunt, enim, aperiam ullam eos
-                                    vitae vero quia consectetur praesentium.</td>
-                                <td>Lorem ipsum dolor sit amet consectetur adipisicing elit. Perferendis architecto
-                                    perspiciatis eligendi reprehenderit maiores, obcaecati autem tempora modi minima
-                                    natus sequi ab nam repellendus magnam, laboriosam nesciunt praesentium corrupti rem.
-                                </td>
-                                <td><img class="table-img" src="../../../../assets/img/system/MoreVertical.png" alt="">
-                                </td>
-                            </tr>
-                        </table>
-                        <div class="btn-action">
-                            <div class="edit-button ">
-                                <button class="edit-btn">Edit</button>
-                            </div>
-                            <div class="cta-button ">
-                                <button class="add-btn">Add more characteristic</button>
-                            </div>
-                        </div>
-                    </div>
-                </div> -->
 
                 <!-- CTA BANNER -->
                 <div class="admin-content-main-content technology">
@@ -416,13 +337,28 @@
                             </div>
 
                         </div>
+                        <p class="title-text mt-24">Media's list</p>
+                        <table style="width: 100%">
+                            <thead>
+                                <tr>
+                                    <th style="width: 10%">No.</th>
+                                    <th style="width: 35%">Title</th>
+                                    <th style="width: 23%">Type</th>
+                                    <th style="width: 23%">Link</th>
+                                    <th style="width: 9%"> </th>
+                                </tr>
+                            </thead>
+                            <tbody id = "media-list">
+
+                            </tbody>
+                        </table>
                         <div class="btn-action">
                             <div class="edit-button admin-relatednew-edit-content-button">
                                 <button class="edit-btn">Edit</button>
                             </div>
-                            <!-- <div class="cta-button ">
-                                <button class="add-btn">Add more client</button>
-                            </div> -->
+                            <div class="cta-button admin-relatednew-add-content-button">
+                                <button class="add-btn">Add more media</button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1016,43 +952,28 @@
             <p>Brand list</p>
         </div>
         <div class="popup-content-list">
-            <form class="form-container">
-                <div class="option-list">
-                    <div class="option-image">
-                        <img src="../../../../assets/img/system/liviLogo.png" alt="">
-                    </div>
-                    <div class="option-item">
-                        <p class="">Smart ONE</p>
-                        <span class="clients">Clients</span>
-                    </div>
-                    <div class="option-checkbox">
-                        <input type="checkbox" checked>
-                    </div>
+            <form id="form-add-brand">
+                <div class="form-container">
+
                 </div>
-                <div class="option-list">
-                    <div class="option-image">
-                        <img src="../../../../assets/img/system/liviLogo.png" alt="">
-                    </div>
-                    <div class="option-item">
-                        <p class="">Smart ONE</p>
-                        <span class="clients">Clients</span>
-                    </div>
-                    <div class="option-checkbox">
-                        <input type="checkbox" >
-                    </div>
+                <button class="btn-save-more">Save</button>
+            </form>
+        </div>
+    </div>
+</template>
+
+<!-- POPUP ADD RELATED NEW -->
+<template id="add-relatednew">
+    <div class="popup ">
+        <div class="popup-add-title">
+            <p>Media list</p>
+        </div>
+        <div class="popup-content-list">
+            <form id="form-add-media">
+                <div class="form-container">
+
                 </div>
-                <div class="option-list">
-                    <div class="option-image">
-                        <img src="../../../../assets/img/system/liviLogo.png" alt="">
-                    </div>
-                    <div class="option-item">
-                        <p class="">Smart ONE</p>
-                        <span class="clients">Clients</span>
-                    </div>
-                    <div class="option-checkbox">
-                        <input type="checkbox" >
-                    </div>
-                </div>
+                <button class="btn-save-more">Save</button>
             </form>
         </div>
     </div>

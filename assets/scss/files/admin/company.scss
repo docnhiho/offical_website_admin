@@ -10,7 +10,7 @@
 .popup {
     // width: 886px;
     border-radius: 16px;
-    font-family: var(--Body-Font-family, Inter);
+    // font-family: 'Chivo', sans-serif ;
     font-size: var(--Body-Size, 16px);
     font-style: normal;
     font-weight: var(--Weight-Bold, 700);
@@ -138,7 +138,7 @@
 .admin-dashboard-content {
     // background: #fff;
     color: #212121;
-    font-family: var(--Body-Font-family, Inter);
+    // font-family: var(--Body-Font-family, Inter);
     font-size: 16px;
     font-style: normal;
     font-weight: 400;
@@ -482,7 +482,7 @@
 
                 .admin-seo-setting-content-titletag {
                     .tag {
-                        font-family: var(--Caption-Font-family, Inter);
+                        // font-family: var(--Caption-Font-family, Inter);
                         font-size: 14px;
                         color: #9E9E9E;
 

@@ -41,11 +41,8 @@
                             </div>
                         </div>
                         <div class="btn-action">
-                            <div class="edit-button ">
+                            <div class="edit-button admin-menu-add-content-button">
                                 <button class="edit-btn">Edit</button>
-                            </div>
-                            <div class="cta-button admin-history-add-content-button ">
-                                <button class="add-btn">Add new document</button>
                             </div>
                         </div>
                     </div>
@@ -73,7 +70,7 @@
 
                             </tbody>
                         </table>
-                        <div class="cta-button admin-banner-add-content-button">
+                        <div class="cta-button ">
                             <button class="add-btn">Add new banner</button>
                         </div>
 
@@ -120,7 +117,7 @@
                             </tbody>
                         </table>
                         <div class="btn-action">
-                            <div class="edit-button ">
+                            <div class="edit-button admin-introduction-edit-content-button">
                                 <button class="edit-btn">Edit</button>
                             </div>
                             <div class="cta-button admin-introduction-add-content-button">
@@ -176,7 +173,7 @@
 
                         </table>
                         <div class="btn-action">
-                            <div class="edit-button ">
+                            <div class="edit-button admin-documentbanner-edit-content-button">
                                 <button class="edit-btn">Edit</button>
                             </div>
                             <div class="cta-button admin-documentbanner-add-content-button ">
@@ -224,7 +221,7 @@
                             </tbody>
                         </table>
                         <div class="btn-action">
-                            <div class="edit-button ">
+                            <div class="edit-button admin-feauture-edit-content-button">
                                 <button class="edit-btn">Edit</button>
                             </div>
                             <div class="cta-button admin-feauture-add-content-button">
@@ -234,7 +231,7 @@
                     </div>
                 </div>
 
-                <!-- CTA BRAND -->
+                <!-- BRAND -->
                 <div class="admin-content-main-content technology">
                     <div class="accordion">
                         <p>BRAND</p>
@@ -255,13 +252,28 @@
                             </div>
                         </div>
 
+                        <p class="title-text mt-24">Client list</p>
+                        <table style="width: 100%">
+                            <thead>
+                                <tr>
+                                    <th style="width: 10%">No.</th>
+                                    <th style="width: 35%">Thumbnail</th>
+                                    <th style="width: 23%">Name</th>
+                                    <th style="width: 23%">Link</th>
+                                    <th style="width: 9%"> </th>
 
+                                </tr>
+                            </thead>
+                            <tbody id="brand-list">
+
+                            </tbody>
+                        </table>
                         <div class="btn-action">
-                            <div class="edit-button ">
+                            <div class="edit-button admin-brand-edit-content-button">
                                 <button class="edit-btn">Edit</button>
                             </div>
-                            <div class="cta-button ">
-                                <button class="add-btn">Add more characteristic</button>
+                            <div class="cta-button admin-brand-add-content-button">
+                                <button class="add-btn">Add more brand</button>
                             </div>
                         </div>
                     </div>
@@ -299,11 +311,8 @@
                         </div>
 
                         <div class="btn-action">
-                            <div class="edit-button ">
+                            <div class="edit-button admin-ctabanner-edit-content-button">
                                 <button class="edit-btn">Edit</button>
-                            </div>
-                            <div class="cta-button ">
-                                <button class="add-btn">Add more characteristic</button>
                             </div>
                         </div>
                     </div>
@@ -329,14 +338,28 @@
                                 </div>
                             </div>
                         </div>
-                        
+                        <p class="title-text mt-24">Media's list</p>
+                        <table style="width: 100%">
+                            <thead>
+                                <tr>
+                                    <th style="width: 10%">No.</th>
+                                    <th style="width: 35%">Title</th>
+                                    <th style="width: 23%">Type</th>
+                                    <th style="width: 23%">Link</th>
+                                    <th style="width: 9%"> </th>
+                                </tr>
+                            </thead>
+                            <tbody id="media-list">
+
+                            </tbody>
+                        </table>
 
                         <div class="btn-action">
-                            <div class="edit-button ">
+                            <div class="edit-button admin-relatednew-edit-content-button">
                                 <button class="edit-btn">Edit</button>
                             </div>
-                            <div class="cta-button ">
-                                <button class="add-btn">Add more characteristic</button>
+                            <div class="cta-button admin-relatenew-add-content-button">
+                                <button class="add-btn">Add new media</button>
                             </div>
                         </div>
                     </div>
@@ -593,60 +616,327 @@
                             <label class="require" for="">Button text</label>
                             <input type="text" name="btnText" id="btnText" placeholder="Enter button text">
                         </div>
-                        <div class="popup-content-form-field "></div>
-                        <label class="require" for="">Button link</label>
-                        <input type="text" name="btnLink" id="btnLink" placeholder="Enter URL">
+                        <div class="popup-content-form-field ">
+                            <label class="require" for="">Button link</label>
+                            <input type="text" name="btnLink" id="btnLink" placeholder="Enter URL">
+                        </div>
+                        <div class="popup-content-form-field ">
+                            <button type="button" class="btn-save" onclick="submitFormKeyFeature()">Save</button>
+
+                        </div>
+                    </form>
                 </div>
-
-
-                <button type="button" class="btn-save" onclick="submitFormKeyFeature()">Save</button>
-
-
-                </form>
             </div>
         </div>
     </div>
-    </div>
 </template>
 
-<!-- POPUP ADD LIVI LIFE -->
-<template id="add-new-life">
+
+<!-- POPUP EDIT DROPDOWN MENU -->
+<template id="edit-menu">
     <div class="popup ">
         <div class="popup-form">
 
             <div class="popup-content">
                 <div class="popup-content-sidebar">
-                    <b>LIVI LIFE Settings</b>
+                    <b>Dropdown menu Settings</b>
+                    <p class="text">Manage and customize your hero banners by uploading images, setting headlines, and
+                        adding subheadlines. Ensure each banner aligns with your brand’s message and vision.</p>
+                </div>
+                <div class="popup-content-form">
+                    <form id="serviceForm" onsubmit="return false;">
+                        <div class="popup-content-form-field ">
+                            <label class="require" for="">Category</label>
+                            <!-- <input type="text" name="categoryMenu" id="categoryMenu" placeholder="Select category"> -->
+                            <select name="categoryMenu" id="categoryMenu" class="category-name"></select>
+
+                            </select>
+                        </div>
+                        <div class="popup-content-form-field ">
+                            <label class="require" for=""> Thumbnail</label>
+                            <input type="file" name="thumbnailMenu" id="thumbnailMenu">
+                        </div>
+                        <div class="popup-content-form-field ">
+                            <label class="require" for="">Name</label>
+                            <input type="text" name="nameMenu" id="nameMenu" placeholder="Enter item's name">
+                        </div>
+                        <div class="popup-content-form-field ">
+                            <label class="require" for="">Short Description</label>
+                            <input type="text" name="descriptionMenu" id="descriptionMenu"
+                                placeholder="This description will appear in the dropdown menu. Keep it brief.">
+                        </div>
+
+                        <div class="popup-content-form-field ">
+                            <button type="button" class="btn-save" onclick="submitFormEditDropdown()">Save</button>
+
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>
+
+<!-- POPUP EDIT INTRODUCTION -->
+<template id="edit-introduction">
+    <div class="popup ">
+        <div class="popup-form">
+
+            <div class="popup-content">
+                <div class="popup-content-sidebar">
+                    <b>Introduction Settings</b>
                     <p class="text">Manage and customize your hero banners by uploading images, setting headlines, and
                         adding subheadlines. Ensure each banner aligns with your brand’s message and vision.</p>
                 </div>
                 <div class="popup-content-form">
                     <form id="historyForm" onsubmit="return false;">
                         <div class="popup-content-form-field ">
-                            <label class="require" for=""> Image</label>
-
-                            <input type="file" name="imageLife" id="imageLife">
+                            <label class="require" for="">Headline</label>
+                            <input type="text" name="headlineIntroduction" id="headlineIntroduction"
+                                placeholder="Enter main title">
                         </div>
                         <div class="popup-content-form-field ">
-                            <label class="require" for="">Headline</label>
-                            <input type="text" name="headlineLife" id="headlineLife" placeholder="Enter main title">
+                            <label class="require" for="">Subheadline</label>
+                            <input type="text" name="subheadlineIntroduction" id="subheadlineIntroduction"
+                                placeholder="Enter subheadline">
                         </div>
                         <div class="popup-content-form-field ">
                             <label class="require" for="">Description</label>
-                            <input type="text" name="descriptionLiviLife" id="descriptionLiviLife"
+                            <input type="text" name="descriptionIntroduction" id="descriptionIntroduction"
                                 placeholder="Enter description">
                         </div>
                         <div class="popup-content-form-field ">
-                            <label class="require" for="">Link</label>
-                            <input type="text" name="linkLiviLife" id="linkLiviLife" placeholder="Enter an url link">
-                        </div>
-                        <div class="popup-content-form-field ">
-                            <button type="button" class="btn-save" onclick="submitFormLiviLife()">Save</button>
+                            <button type="button" class="btn-save" onclick="submitFormIntroEdit()">Save</button>
 
                         </div>
                     </form>
                 </div>
             </div>
+        </div>
+    </div>
+</template>
+
+<!-- POPUP DOCUMENT BANNER -->
+<template id="edit-documentbanner">
+    <div class="popup ">
+        <div class="popup-form">
+
+            <div class="popup-content">
+                <div class="popup-content-sidebar">
+                    <b>Document banner Settings</b>
+                    <p class="text">Manage and customize your hero banners by uploading images, setting headlines, and
+                        adding subheadlines. Ensure each banner aligns with your brand’s message and vision.</p>
+                </div>
+                <div class="popup-content-form">
+                    <form id="historyForm" onsubmit="return false;">
+                        <div class="popup-content-form-field ">
+                            <label class="require" for=""> Banner background</label>
+                            <input type="file" name="imageDocument" id="imageDocument">
+                        </div>
+                        <div class="popup-content-form-field ">
+                            <label class="require" for="">Headline</label>
+                            <input type="text" name="headlineDocument" id="headlineDocument"
+                                placeholder="Enter main title">
+                        </div>
+                        <div class="popup-content-form-field ">
+                            <label class="require" for="">Subheadline</label>
+                            <input type="text" name="subheadlineDocument" id="subheadlineDocument"
+                                placeholder="Enter subheadline">
+                        </div>
+                        <div class="popup-content-form-field ">
+                            <label class="require" for="">Description</label>
+                            <input type="text" name="descriptionDocument" id="descriptionDocument"
+                                placeholder="Enter description">
+                        </div>
+                        <div class="popup-content-form-field ">
+                            <button type="button" class="btn-save" onclick="submitFormDocumentBanner()">Save</button>
+
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>
+
+<!-- POPUP KEY FEATURE -->
+<template id="edit-feauture">
+    <div class="popup ">
+        <div class="popup-form">
+
+            <div class="popup-content">
+                <div class="popup-content-sidebar">
+                    <b>Key feature Settings</b>
+                    <p class="text">Manage and customize your hero banners by uploading images, setting headlines, and
+                        adding subheadlines. Ensure each banner aligns with your brand’s message and vision.</p>
+                </div>
+                <div class="popup-content-form">
+                    <form id="historyForm" onsubmit="return false;">
+
+                        <div class="popup-content-form-field ">
+                            <label class="require" for="">Headline</label>
+                            <input type="text" name="headlineKeyFeature" id="headlineKeyFeature"
+                                placeholder="Enter main title">
+                        </div>
+                        <div class="popup-content-form-field ">
+                            <label class="require" for="">Subheadline</label>
+                            <input type="text" name="subheadlineKeyFeature" id="subheadlineKeyFeature"
+                                placeholder="Enter subheadline">
+                        </div>
+
+                        <div class="popup-content-form-field ">
+                            <button type="button" class="btn-save" onclick="submitFormKeyFeatureEdit()">Save</button>
+
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>
+
+<!-- POPUP EDIT BRAND -->
+<template id="edit-brand">
+    <div class="popup ">
+        <div class="popup-form">
+
+            <div class="popup-content">
+                <div class="popup-content-sidebar">
+                    <b>Brand Settings</b>
+                    <p class="text">Manage and customize your hero banners by uploading images, setting headlines, and
+                        adding subheadlines. Ensure each banner aligns with your brand’s message and vision.</p>
+                </div>
+                <div class="popup-content-form">
+                    <form id="historyForm" onsubmit="return false;">
+
+                        <div class="popup-content-form-field ">
+                            <label class="require" for="">Headline</label>
+                            <input type="text" name="headlineBrand" id="headlineBrand" placeholder="Enter main title">
+                        </div>
+                        <div class="popup-content-form-field ">
+                            <label class="require" for="">Subheadline</label>
+                            <input type="text" name="subheadlineBrand" id="subheadlineBrand"
+                                placeholder="Enter subheadline">
+                        </div>
+
+                        <div class="popup-content-form-field ">
+                            <button type="button" class="btn-save" onclick="submitFormEditBrand()">Save</button>
+
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>
+
+<!-- POPUP EDIT RELATED NEW -->
+<template id="edit-relatednew">
+    <div class="popup ">
+        <div class="popup-form">
+            <div class="popup-content">
+                <div class="popup-content-sidebar">
+                    <b>Related new Settings</b>
+                    <p class="text">Manage and customize your hero banners by uploading images, setting headlines, and
+                        adding subheadlines. Ensure each banner aligns with your brand’s message and vision.</p>
+                </div>
+                <div class="popup-content-form">
+                    <form id="historyForm" onsubmit="return false;">
+
+                        <div class="popup-content-form-field ">
+                            <label class="require" for="">Headline</label>
+                            <input type="text" name="headlineRelatednew" id="headlineRelateNewEdit"
+                                placeholder="Enter main title">
+                        </div>
+                        <div class="popup-content-form-field ">
+                            <label class="require" for="">Subheadline</label>
+                            <input type="text" name="subheadlineRelatednew" id="subheadlineRelateNewEdit"
+                                placeholder="Enter subheadline">
+                        </div>
+
+                        <div class="popup-content-form-field ">
+                            <button type="button" class="btn-save" onclick="submitFormEditRelatenew()">Save</button>
+
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>
+
+<!-- POPUP EDIT CTA BANNER-->
+<template id="edit-ctabanner">
+    <div class="popup ">
+        <div class="popup-form">
+            <div class="popup-content">
+                <div class="popup-content-sidebar">
+                    <b>CTA banner Settings</b>
+                    <p class="text">Manage and customize your hero banners by uploading images, setting headlines, and
+                        adding subheadlines. Ensure each banner aligns with your brand’s message and vision.</p>
+                </div>
+                <div class="popup-content-form">
+                    <form id="historyForm" onsubmit="return false;">
+                        <div class="popup-content-form-field ">
+                            <label class="require" for=""> Banner background</label>
+                            <input type="file" name="imageCTA" id="imageCTA">
+                        </div>
+                        <div class="popup-content-form-field ">
+                            <label class="require" for="">Headline</label>
+                            <input type="text" name="headlineCTA" id="headlineCTAEdit" placeholder="Enter main title">
+                        </div>
+                        <div class="popup-content-form-field ">
+                            <label class="require" for="">Subheadline</label>
+                            <input type="text" name="subheadlineCTA" id="subheadlineCTAEdit"
+                                placeholder="Enter subheadline">
+                        </div>
+                        <div class="popup-content-form-field ">
+                            <label class="require" for="">Description</label>
+                            <input type="text" name="descriptionCTA" id="descriptionCTAEdit"
+                                placeholder="Enter subheadline">
+                        </div>
+
+                        <div class="popup-content-form-field ">
+                            <button type="button" class="btn-save" onclick="submitFormEditCta()">Save</button>
+
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>
+
+<!-- POPUP ADD BRAND-->
+<template id="add-brand">
+    <div class="popup ">
+        <div class="popup-add-title">
+            <p>Brand list</p>
+        </div>
+        <div class="popup-content-list">
+            <form id="form-add-brand">
+                <div class="form-container">
+
+                </div>
+                <button class="btn-save-more">Save</button>
+            </form>
+        </div>
+    </div>
+</template>
+
+<!-- POPUP ADD RELATED NEW-->
+<template id="add-relate-new">
+    <div class="popup ">
+        <div class="popup-add-title">
+            <p>Media list</p>
+        </div>
+        <div class="popup-content-list">
+            <form id="form-add-media">
+                <div class="form-container">
+
+                </div>
+                <button class="btn-save-more">Save</button>
+            </form>
         </div>
     </div>
 </template>
