@@ -512,8 +512,8 @@ async function submitFormBanner() {
     const subHeadline = document.getElementById('subHeadline').value.trim();
     const fileInput = document.getElementById('fileInput');
     const lang = "en";
-    const buttonText = null;
-    const Link = null;
+    const buttonText = document.getElementById('buttonTextbanner').value.trim();
+    const Link = document.getElementById('buttonLinkbanner').value.trim();
     const ServiceListing_ID = serviceNameId;
     const Technology_ID = " ";
 

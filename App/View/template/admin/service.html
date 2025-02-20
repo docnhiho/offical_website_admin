@@ -464,16 +464,6 @@
                 </div>
                 <div class="popup-content-form">
                     <form id="bannerForm" onsubmit="return false;">
-                        <!-- <div class="popup-content-form-field ">
-                            <label class="require" for="">Banner Image</label>
-                            <label class="upload-box">
-                                <input type="file" id="fileInput" hidden>
-                                <div class="upload-content">
-                                    <span class="plus-sign">+</span>
-                                    <span class="upload-text">Upload</span>
-                                </div>
-                            </label>
-                        </div> -->
                         <div class="popup-content-form-field ">
                             <label class="require" for="">Banner Image</label>
                             <input type="file" name="fileInput" id="fileInput" placeholder="Enter banner image">
@@ -487,18 +477,19 @@
                             <input type="text" name="subHeadlinebanner" id="subHeadline"
                                 placeholder="Enter subtitle or tagline">
                         </div>
-                        <!-- <div class="popup-content-form-field ">
+                        <div class="popup-content-form-field ">
                             <label class="require" for="">Button text</label>
-                            <input type="text" name="buttonBanner" id="buttonBanner"
-                                placeholder="Enter button text">
+                            <input type="text" name="buttonTextbanner" id="buttonTextbanner"
+                                placeholder="Enter button label">
                         </div>
                         <div class="popup-content-form-field ">
                             <label class="require" for="">Button link</label>
-                            <input type="text" name="linkBanner" id="linkBanner"
-                                placeholder="Enter URL">
-                        </div> -->
+                            <input type="text" name="buttonLinkbanner" id="buttonLinkbanner"
+                                placeholder="Enter URL for button">
+                        </div>
+                       
                         <div class="popup-content-form-field ">
-                            <button type="button" class="btn-save-banner" onclick="submitFormBanner()">Save</button>
+                            <button type="button" class="btn-save btn-save-banner" onclick="submitFormBanner()">Save</button>
                         </div>
                     </form>
                 </div>
