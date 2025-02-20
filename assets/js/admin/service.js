@@ -422,7 +422,9 @@ document.addEventListener("DOMContentLoaded", function () {
         .then(response => response.json())
         .then(data => {
             if (Array.isArray(data)) {
-                const found = data.find(item => item.serviceListing?.id === serviceNameId);
+                // const found = data.find(item => item.serviceListing?.id === serviceNameId);
+                const found = data.find(item => item.serviceListing?.id === 0);
+
                 if (found) {
                     document.querySelector(".SEOSettingTitle").textContent = found.titleTag || "N/A";
                     document.querySelector(".SEOSettingSlug").textContent = found.slug || "N/A";
@@ -519,7 +521,7 @@ async function submitFormBanner() {
 
     const formData = new FormData();
     formData.append("headline", headline);
-    formData.append("subheadline", subHeadline);
+    formData.append("subheadlne", subHeadline);
     formData.append("buttonText", buttonText);
     formData.append("Lang", lang);
     formData.append("Link", Link);
@@ -658,7 +660,7 @@ async function submitFormIntroEdit() {
 
     const formData = new FormData();
     formData.append("headline", headline);
-    formData.append("subheadline", subheadline);
+    formData.append("subheadlne", subheadline);
     formData.append("description", description);
     formData.append("ServiceListing_ID", serviceNameId);
 
