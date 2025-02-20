@@ -133,7 +133,7 @@
         })
         this.loadCategory = function () {
             this.ajaxUtil.reset()
-                .setUrl(`${url}/mediatype`)
+                .setUrl(`${url}/clientbrandtype`)
                 .setMethod('get')
                 .setContentType('application/json')
                 .setError(function () {
