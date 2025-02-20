@@ -521,7 +521,7 @@ async function submitFormBanner() {
 
     const formData = new FormData();
     formData.append("headline", headline);
-    formData.append("subheadlne", subHeadline);
+    formData.append("subheadline", subHeadline);
     formData.append("buttonText", buttonText);
     formData.append("Lang", lang);
     formData.append("Link", Link);

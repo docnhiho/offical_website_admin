@@ -164,7 +164,7 @@
 
         //ADD BANNER
         $('.admin-banner-add-content-button').on("click", function () {
-            let rendered = temp.render("add-new-banner", "");
+            let rendered = self.temp.render("add-new-banner", "");
             addDialog("EDIT BANNER", rendered);
         })
 
@@ -1020,6 +1020,8 @@ document.addEventListener("DOMContentLoaded", function () {
                     document.querySelector(".headline .ctabanner").textContent = found.headline || "N/A";
                     document.querySelector(".sub .ctabanner").textContent = found.subheadline || "N/A";
                     document.querySelector(".content-info-description .ctabanner").textContent = found.description || "N/A";
+                    document.querySelector(".content-info-img .ctabannerimage").textContent = found.description + ".png" || "N/A";
+
                     localStorage.setItem("keyCTABanner", found.id);
 
                 }

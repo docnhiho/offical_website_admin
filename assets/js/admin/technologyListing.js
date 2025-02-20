@@ -365,7 +365,7 @@ async function submitForm() {
     const category = document.getElementById('category-name').value || null;
     const metaDescription = document.getElementById('metaDescription').value;
     const createdBy = "Chi Pham";
-    const link = " ";
+    const link = "rndProduct";
     const createdDate = new Date().toISOString().split('T')[0]; // YYYY-MM-DD
     const fileInput = document.getElementById('thumbnail');
 
