@@ -181,12 +181,14 @@
                     let container = $(".form-container");
                     // container.empty();
 
+{/* <img src="../../../../assets/img/system/liviLogo.png" alt=""></img> */}
+
                     $.each(result, function (idx, item) {
+                        let imageSrc = base64ToImgTag(item?.image);
                         let brandHtml = `
                             <div class="option-list">
                                 <div class="option-image">
-                                    <img src="../../../../assets/img/system/liviLogo.png" alt="">
-                                </div>
+                                    <img src="${imageSrc}" alt=""></img>                                 </div>
                                 <div class="option-item">
                                     <p class="client-name">${item?.name}</p>
                                     <span class="clients-type">${item.clientBrandType?.name}</span>

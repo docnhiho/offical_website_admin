@@ -154,11 +154,53 @@
             addDialog("ADD HISTORY", rendered);
         })
 
-        //ADD LIVI LIFE
-        $('.admin-life-add-content-button').on("click", function () {
-            let rendered = temp.render("add-new-life", "");
-            addDialog("ADD HISTORY", rendered);
+        //ADD AWARD
+        $('.admin-award-add-content-button').on("click", function () {
+            let rendered = temp.render("add-award", "");
+            addDialog("ADD AWARDS & RECOGNITION", rendered);
         })
+
+        //ADD CTA BANNER
+        $('.admin-ctabanner-add-content-button').on("click", function () {
+            let rendered = temp.render("add-ctabanner", "");
+            addDialog("ADD CTA BANNER", rendered);
+        })
+
+        //ADD LIVI LIFE
+        $('.admin-livilife-add-content-button').on("click", function () {
+            let rendered = temp.render("add-livilife", "");
+            addDialog("ADD LIVI LIFE", rendered);
+        })
+
+        //EDIT INTRODUCTION
+        $('.admin-introduction-edit-content-button').on("click", function () {
+            let rendered = temp.render("edit-introduction", "");
+            addDialog("EDIT INTRODUCTION", rendered);
+        })
+
+        //EDIT HISTORY
+        $('.admin-history-edit-content-button').on("click", function () {
+            let rendered = temp.render("edit-history", "");
+            addDialog("EDIT HISTORY", rendered);
+        })
+
+        //EDIT AWARD
+        $('.admin-award-edit-content-button').on("click", function () {
+            let rendered = temp.render("edit-award", "");
+            addDialog("EDIT AWARDS & RECOGNITION", rendered);
+        })
+
+         //EDIT CTA BANNER
+         $('.admin-ctabanner-edit-content-button').on("click", function () {
+            let rendered = temp.render("edit-ctabanner", "");
+            addDialog("EDIT CTA BANNER", rendered);
+        })   
+
+         //EDIT livilife
+         $('.admin-livilife-edit-content-button').on("click", function () {
+            let rendered = temp.render("edit-livilife", "");
+            addDialog("EDIT LIVI LIFE", rendered);
+        }) 
 
     };
     $(document).ready(function () {

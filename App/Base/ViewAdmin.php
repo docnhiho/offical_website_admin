@@ -144,7 +144,7 @@ abstract class ViewAdmin extends View
                 ]
             ],
             'service' => [
-                'label' => "<i class='fa fa-line-chart'></i><span class='margin-left submenu-item-title title-active'> Soloution & Service</span>",
+                'label' => "<i class='fa fa-line-chart'></i><span class='margin-left submenu-item-title title-active'> Solution & Service</span>",
                 'quyen' => 2,
                 'link'  => 'admin/service',
                 'subMenu' => [

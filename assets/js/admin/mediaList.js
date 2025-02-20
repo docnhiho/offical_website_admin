@@ -201,14 +201,19 @@ async function submitForm() {
     const linkWeb = document.getElementById('linkWeb').value.trim();
     const note = document.getElementById('note').value.trim();
     const image = document.getElementById('imageLogo');
+    // const date = document.getElementById('date');
+    const dateInput = document.getElementById('date');
+    const formattedDate = dateInput.value.replace(/\//g, '-');
+
 
     const formData = new FormData();
     formData.append("name", name);
-    formData.append("note", note);
-    formData.append("ClientBrandType_ID", brandType);
+    formData.append("description", note);
+    formData.append("MediaType_Id", brandType);
     formData.append("link", linkWeb);
-
-    
+    formData.append("title", name);
+    formData.append("headline", name);
+    formData.append("date", formattedDate);
 
     if (image.files.length > 0) {
         formData.append("image", image.files[0]);

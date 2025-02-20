@@ -32,14 +32,14 @@
     </div>
 
 
-    <!-- ADD NEW BRAND -->
+    <!-- ADD NEW MEDIA -->
     <template id="add-client">
         <div class="popup" id="addTechnologyForm">
             <div class="popup-form">
 
                 <div class="popup-content">
                     <div class="popup-content-sidebar">
-                        <b>Brand settings</b>
+                        <b>Media settings</b>
                         <p class="text">Configure and manage R&D product details to optimize your technology pages for
                             search
                             engines. Add a slug, upload Open Graph images, and define title tags and meta descriptions
@@ -47,32 +47,36 @@
                             improved visibility and engagement.</p>
                     </div>
                     <div class="popup-content-form">
-                        <form id="techForm" onsubmit="return false;">'
+                        <form id="techForm" onsubmit="return false;">
                             <div class="popup-content-form-field">
-                                <label class="require" for="thumbnail">Brand logo</label>
-                                <input type="file" name="imageLogo" id="imageLogo" placeholder="Enter creator's name"
-                                    required>
-                            </div>
-                            <div class="popup-content-form-field">
-                                <label class="require" for="technologyName">Brand name</label>
-                                <input type="text" name="brardName" id="brardName"
-                                    placeholder="Enter brand name" required>
-                            </div>
-                            <div class="popup-content-form-field">
-                                <label class="require" for="brandType">Brand type</label>
+                                <label class="require" for="brandType">Select type</label>
                                 <select name="category" id="brandType" class="brandType">
                                 </select>
                             </div>
                             <div class="popup-content-form-field">
+                                <label class="require" for="thumbnail">Avartar display</label>
+                                <input type="file" name="imageLogo" id="imageLogo" placeholder="Enter creator's name"
+                                    required>
+                            </div>
+                            <div class="popup-content-form-field">
+                                <label class="require" for="technologyName">Headline</label>
+                                <input type="text" name="brardName" id="brardName"
+                                    placeholder="Enter title name" required>
+                            </div>
+                            <div class="popup-content-form-field">
+                                <label class="require" for="technologyName">Description</label>
+                                <input type="text" name="note" id="note"
+                                    placeholder="Enter description" required>
+                            </div>
+                           
+                            <div class="popup-content-form-field">
                                 <label class="require" for="metaDescription">Link website</label>
-                                <input type="text" name="linkWeb" id="linkWeb" placeholder="Enter a the website link"
+                                <input type="text" name="linkWeb" id="linkWeb" placeholder="Enter a the media link"
                                     required></input>
                             </div>
                             <div class="popup-content-form-field">
-                                <label class="require" for="thumbnail">Note</label>
-                                <textarea name="note" id="note" placeholder="Provide additional details or notes about the brand"
-                                    required>
-                                </textarea>
+                                <label class="require" for="thumbnail">Date</label>
+                                <input type="date" id="date" placeholder="Select a date">
                             </div>
                             <div class="popup-content-form-field">
                                 <button type="button" class="btn-save" onclick="submitForm()">Save</button>

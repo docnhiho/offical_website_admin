@@ -1,3 +1,7 @@
+function base64ToImgTag(base64String, mimeType = "image/png") {
+    return `data:${mimeType};base64,${base64String}`;
+}
+
 function loadCSS() {
     var style = $("style.styleload");
     if (style.length > 0) {
