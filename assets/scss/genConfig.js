@@ -13,7 +13,7 @@ exports.list = {
      //"files/admin/serviceListing.scss":         "../css/admin/serviceListing.css",
      "files/admin/technologyListing.scss":         "../css/admin/technologyListing.css",
      "files/admin/technology.scss":         "../css/admin/technology.css",
-     //"files/admin/company.scss":         "../css/admin/company.css",
+     "files/admin/company.scss":         "../css/admin/company.css",
      //"files/admin/contact.scss":         "../css/admin/contact.css",
      //"files/admin/serviceCategory.scss":         "../css/admin/serviceCategory.css",
      "files/admin/technologyCategory.scss":         "../css/admin/technologyCategory.css",

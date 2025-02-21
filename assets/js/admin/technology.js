@@ -226,13 +226,15 @@
                     let rendered = self.temp.render("add-brand", "");
                     addDialog("ADD BRAND", rendered);
                     let container = $(".form-container");
-                    // container.empty(); // Xóa nội dung cũ trước khi đổ dữ liệu mới
+                    // container.empty(); 
 
                     $.each(result, function (idx, item) {
+                        let imageSrc = base64ToImgTag(item?.image);
+
                         let brandHtml = `
                             <div class="option-list">
                                 <div class="option-image">
-                                    <img src="../../../../assets/img/system/liviLogo.png" alt="">
+                                    <img src="${imageSrc}" alt="">
                                 </div>
                                 <div class="option-item">
                                     <p class="client-name">${item?.name}</p>
@@ -290,7 +292,7 @@
         //EDIT RELATED NEW
         $('.admin-relatednew-edit-content-button').on("click", function () {
             let rendered = self.temp.render("edit-relatednew", "");
-            addDialog("EDIT RELATE NEW", rendered);
+            addDialog("EDIT RELATED NEWS", rendered);
         })
 
         //ADD RELATED NEW
@@ -315,10 +317,11 @@
                     container.empty();
 
                     $.each(result, function (idx, item) {
+                        let imageSrc = base64ToImgTag(item.image);
                         let brandHtml = `
                             <div class="option-list">
                                 <div class="option-image">
-                                    <img src="../../../../assets/img/system/liviLogo.png" alt="">
+                                    <img src="${imageSrc}" alt="">
                                 </div>
                                 <div class="option-item">
                                     <p class="client-name">${item?.title}</p>
@@ -829,6 +832,7 @@ document.addEventListener("DOMContentLoaded", function () {
             const tableBody = document.getElementById("key-feature-list");
             tableBody.innerHTML = "";
             const filteredData = data.filter(item => item.session && item.session?.id === 11 && item.techListing?.id === technologyNameId);
+            // const filteredData = data.filter(item => item.session && item.session?.id === 11);
 
             filteredData.forEach((tech, index) => {
                 const row = document.createElement("tr");
@@ -840,7 +844,6 @@ document.addEventListener("DOMContentLoaded", function () {
                     <td>
                         <p class="delete-btn fa fa-trash" onclick="deleteKeyFeature(${tech.id})"></p>
                     </td>
-
                
                 `;
                 tableBody.appendChild(row);
@@ -850,7 +853,7 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 //delete
 function deleteKeyFeature(id) {
-    if (confirm("Are you sure you want to delete this livi media?")) {
+    if (confirm("Are you sure you want to delete this key feature?")) {
         fetch(`${url}/techkeycapability/${id}`, { method: "DELETE" })
             .then(response => {
                 if (response.ok) {

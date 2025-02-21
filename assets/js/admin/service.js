@@ -181,7 +181,6 @@
                     let container = $(".form-container");
                     // container.empty();
 
-{/* <img src="../../../../assets/img/system/liviLogo.png" alt=""></img> */}
 
                     $.each(result, function (idx, item) {
                         let imageSrc = base64ToImgTag(item?.image);
@@ -259,10 +258,11 @@
                     container.empty();
 
                     $.each(result, function (idx, item) {
+                        let imageSrc = base64ToImgTag(item.image);
                         let brandHtml = `
                             <div class="option-list">
                                 <div class="option-image">
-                                    <img src="../../../../assets/img/system/liviLogo.png" alt="">
+                                    <img src="${imageSrc}" alt="">
                                 </div>
                                 <div class="option-item">
                                     <p class="client-name">${item?.title}</p>
@@ -336,7 +336,7 @@
         };
 
         //EDIT INTRODUCTION
-        $('.admin-introduction-edit-content-button').on("click", function () {
+        $('.admin-introduction-edit-content-button').on ("click", function () {
             let rendered = temp.render("edit-introduction", "");
             addDialog("EDIT INTRODUCTION", rendered);
         })
@@ -583,7 +583,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 localStorage.setItem("dropdownmenuId", service.id);
 
             } else {
-                console.error("Không tìm thấy serviceListing có id = 1");
+                console.error("Not found serviceListing id = 1");
             }
         })
         .catch(error => console.error("Lỗi khi gọi API serviceListing:", error));
@@ -722,7 +722,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 // "Delete"
 function deleteIntro(id) {
-    if (confirm("Are you sure you want to delete this technology?")) {
+    if (confirm("Are you sure you want to delete this information?")) {
         fetch(`${url}/serviceintroduction/${id}`, { method: "DELETE" })
             .then(response => {
                 if (response.ok) {
@@ -762,7 +762,7 @@ async function submitFormIntroduction() {
         });
 
         if (response.ok) {
-            alert('Banner information saved successfully!');
+            alert('Information saved successfully!');
             location.reload();
         } else {
             let errorData;
@@ -870,7 +870,7 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 // "Delete"
 function deleteDocument(id) {
-    if (confirm("Are you sure you want to delete this history envent?")) {
+    if (confirm("Are you sure you want to delete this document banner?")) {
         fetch(`${url}/documentbanner/${id}`, { method: "DELETE" })
             .then(response => {
                 if (response.ok) {
@@ -963,7 +963,7 @@ async function submitFormKeyFeatureEdit() {
         });
 
         if (response.ok) {
-            alert('Service information saved successfully!');
+            alert('Key feature information saved successfully!');
             location.reload();
         } else {
             let errorData;
@@ -1008,7 +1008,7 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 // "Delete"
 function deleteKeyFeature(id) {
-    if (confirm("Are you sure you want to delete this livi media?")) {
+    if (confirm("Are you sure you want to delete this key feature?")) {
         fetch(`${url}/servicekeyfeatures/${id}`, { method: "DELETE" })
             .then(response => {
                 if (response.ok) {
@@ -1049,7 +1049,7 @@ async function submitFormKeyFeature() {
         });
 
         if (response.ok) {
-            alert('Banner information saved successfully!');
+            alert('Key feature information saved successfully!');
             location.reload();
         } else {
             let errorData;
@@ -1148,7 +1148,7 @@ async function submitFormEditBrand() {
         });
 
         if (response.ok) {
-            alert('Service information saved successfully!');
+            alert('Brand information saved successfully!');
             location.reload();
         } else {
             let errorData;

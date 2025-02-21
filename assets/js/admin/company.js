@@ -156,15 +156,82 @@
 
         //ADD AWARD
         $('.admin-award-add-content-button').on("click", function () {
-            let rendered = temp.render("add-award", "");
-            addDialog("ADD AWARDS & RECOGNITION", rendered);
+            // let rendered = temp.render("add-award", "");
+            // addDialog("ADD AWARDS & RECOGNITION", rendered);
+            self.loadAward();
         })
+        this.loadAward = function () {
+            this.ajaxUtil.reset()
+                .setUrl(`${url}/aboutawardrecognition`)
+                .setMethod('get')
+                .setContentType('application/json')
+                .setError(function () {
+                    addDialog('An error has occurred!', 'Please try again later.');
+                })
+                .setSuccess(function (result) {
+                    console.log(result)
+                    let rendered = temp.render("add-award", "");
+                    addDialog("ADD AWARDS & RECOGNITION", rendered);
+                    let container = $(".form-container");
+                    container.empty();
+
+                    $.each(result, function (idx, item) {
+                        let imageSrc = base64ToImgTag(item.thumbnail);
+                        let brandHtml = `
+                            <div class="option-list">
+                                <div class="option-image">
+                                    <img src="${imageSrc}" alt="">
+                                </div>
+                                <div class="option-item">
+                                    <p class="client-name">${item?.name}</p>
+                                    <span class="clients-type">${item.description}</span>
+                                </div>
+                                <div class="checkbox-media">
+                                    <input type="checkbox" data-id="${item?.id}">
+                                </div>
+                            </div>
+                        `;
+                        container.append(brandHtml);
+
+                        $(".checkbox-media input").on("change", function () {
+                            let awardId = $(this).data("id");
+
+                            if ($(this).is(":checked")) {
+                                if (!$(this).data("submitted")) {
+                                    $(this).data("submitted", true);
+                                    sendAward(awardId, $(this));
+                                }
+                            }
+                        });
+                    });
+                })
+                .ajaxCall();
+        };
+        function sendAward(awardId) {
+            let data = {
+                "aboutAwardRecognition": { "id": awardId }
+            };
+
+            $.ajax({
+                url: `${url}/aboutawardlist`,
+                method: "POST",
+                contentType: "application/json",
+                data: JSON.stringify(data),
+                success: function (response) {
+                    console.log("Media added:", response);
+                },
+                error: function () {
+                    addDialog('Error', 'Failed to add related new.');
+                }
+            });
+        }
 
         //ADD CTA BANNER
         $('.admin-ctabanner-add-content-button').on("click", function () {
             let rendered = temp.render("add-ctabanner", "");
             addDialog("ADD CTA BANNER", rendered);
         })
+
 
         //ADD LIVI LIFE
         $('.admin-livilife-add-content-button').on("click", function () {
@@ -190,17 +257,17 @@
             addDialog("EDIT AWARDS & RECOGNITION", rendered);
         })
 
-         //EDIT CTA BANNER
-         $('.admin-ctabanner-edit-content-button').on("click", function () {
+        //EDIT CTA BANNER
+        $('.admin-ctabanner-edit-content-button').on("click", function () {
             let rendered = temp.render("edit-ctabanner", "");
             addDialog("EDIT CTA BANNER", rendered);
-        })   
+        })
 
-         //EDIT livilife
-         $('.admin-livilife-edit-content-button').on("click", function () {
+        //EDIT livilife
+        $('.admin-livilife-edit-content-button').on("click", function () {
             let rendered = temp.render("edit-livilife", "");
             addDialog("EDIT LIVI LIFE", rendered);
-        }) 
+        })
 
     };
     $(document).ready(function () {
@@ -374,6 +441,7 @@ async function submitFormBanner() {
 
 
 //////////////////////INTRODUCTION//////////////////////////
+var section_introduction = 33;
 //get data
 document.addEventListener("DOMContentLoaded", function () {
     fetch(`${url}/aboutintroduction`)
@@ -441,7 +509,58 @@ async function submitForm() {
         });
 
         if (response.ok) {
-            alert('Service information saved successfully!');
+            alert('Introduction information saved successfully!');
+            location.reload();
+        } else {
+            let errorData;
+            try {
+                errorData = await response.json();
+                console.error('Error data:', errorData);
+                alert(`Failed to save. Server error: ${response.status} - ${errorData.message || response.statusText}`);
+            } catch (err) {
+                alert(`Failed to save. Server returned: ${response.status} - ${response.statusText}`);
+            }
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        alert('There was an error with the request.');
+    }
+}
+//Get infomartion
+document.addEventListener("DOMContentLoaded", function () {
+    fetch(`${url}/section`)
+        .then(response => response.json())
+        .then(data => {
+            if (Array.isArray(data)) {
+                const found = data.find(item => item.id === section_introduction);
+                if (found) {
+                    document.querySelector(".headline .introduction").textContent = found.headLine || "N/A";
+                    document.querySelector(".sub .introduction").textContent = found.subHeadline || "N/A";
+                    document.querySelector(".content-info-description .introduction").textContent = found.description || "N/A";
+                }
+            }
+        })
+        .catch(error => console.error("Error fetching service info:", error));
+});
+//EDIT INFO INTRODUCTION
+async function submitFormIntroEdit() {
+    const headline = document.getElementById('headlineEditIntro').value.trim() || '';
+    const subheadline = document.getElementById('subheadlineEditIntro').value.trim() || '';
+    const description = document.getElementById('descriptionEditIntro').value.trim();
+
+    const formData = new FormData();
+    formData.append("headline", headline);
+    formData.append("subheadline", subheadline);
+    formData.append("description", description);
+
+    try {
+        const response = await fetch(`${url}/section/${section_introduction}`, {
+            method: 'PUT',
+            body: formData
+        });
+
+        if (response.ok) {
+            alert('Introduction information saved successfully!');
             location.reload();
         } else {
             let errorData;
@@ -460,6 +579,7 @@ async function submitForm() {
 }
 
 //////////////////////HISTORY//////////////////////////
+var section_history = 34;
 document.addEventListener("DOMContentLoaded", function () {
     fetch(`${url}/abouthistory`)
         .then(response => response.json()) // Chuyển dữ liệu API thành JSON
@@ -511,7 +631,7 @@ async function submitFormHistory() {
     };
 
     try {
-        const response = await fetch(`${url}/abouthistory/34`, {
+        const response = await fetch(`${url}/abouthistory/${section_history}`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -537,8 +657,210 @@ async function submitFormHistory() {
         alert('There was an error with the request.');
     }
 }
+//Get infomartion
+document.addEventListener("DOMContentLoaded", function () {
+    fetch(`${url}/section`)
+        .then(response => response.json())
+        .then(data => {
+            if (Array.isArray(data)) {
+                const found = data.find(item => item.id === section_history);
+                if (found) {
+                    document.querySelector(".headline .history").textContent = found.headLine || "N/A";
+                    document.querySelector(".sub .history").textContent = found.subHeadline || "N/A";
+                }
+            }
+        })
+        .catch(error => console.error("Error fetching service info:", error));
+});
+//EDIT INFO HISTORY
+async function submitFormEditHistory() {
+    const headline = document.getElementById('headlineEditHistory').value.trim() || '';
+    const description = document.getElementById('descriptionEditHistory').value.trim();
+
+    const formData = new FormData();
+    formData.append("headline", headline);
+    formData.append("subheadline", description);
+
+    try {
+        const response = await fetch(`${url}/section/${section_history}`, {
+            method: 'PUT',
+            body: formData
+        });
+
+        if (response.ok) {
+            alert('History information saved successfully!');
+            location.reload();
+        } else {
+            let errorData;
+            try {
+                errorData = await response.json();
+                console.error('Error data:', errorData);
+                alert(`Failed to save. Server error: ${response.status} - ${errorData.message || response.statusText}`);
+            } catch (err) {
+                alert(`Failed to save. Server returned: ${response.status} - ${response.statusText}`);
+            }
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        alert('There was an error with the request.');
+    }
+}
+//////////////////////Awards & Recognition//////////////////////////
+var section_award = 14;
+//Get table
+document.addEventListener("DOMContentLoaded", function () {
+    fetch(`${url}/aboutawardlist`)
+        .then(response => response.json())
+        .then(data => {
+            const tableBody = document.getElementById("award-list");
+            tableBody.innerHTML = "";
+            console.log(data)
+            data.forEach((award, index) => {
+                const row = document.createElement("tr");
+                row.innerHTML = `
+                    <td>${index + 1}.</td>
+                    <td>${award.aboutAwardRecognition.name}</td>
+                    <td>${award.aboutAwardRecognition.description}</td>
+                    
+                    <td>
+                        <p class="delete-btn fa fa-trash" onclick="deleteAward(${award.id})"></p>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        })
+        .catch(error => console.error("Error fetching data:", error));
+});
+// "Delete"
+function deleteAward(id) {
+    if (confirm("Are you sure you want to delete this award?")) {
+        fetch(`${url}/aboutawardlist/${id}`, { method: "DELETE" })
+            .then(response => {
+                if (response.ok) {
+                    alert("Deleted successfully!");
+                    location.reload();
+                } else {
+                    alert("Failed to delete.");
+                }
+            })
+            .catch(error => console.error("Error deleting data:", error));
+    }
+}
+//Get infomartion
+document.addEventListener("DOMContentLoaded", function () {
+    fetch(`${url}/section`)
+        .then(response => response.json())
+        .then(data => {
+            if (Array.isArray(data)) {
+                const found = data.find(item => item.id === section_award);
+                if (found) {
+                    document.querySelector(".headline .award").textContent = found.headLine || "N/A";
+                    document.querySelector(".sub .award").textContent = found.subHeadline || "N/A";
+                    document.querySelector(".content-info-description .award").textContent = found.description || "N/A";
+
+                }
+            }
+        })
+        .catch(error => console.error("Error fetching service info:", error));
+});
+//EDIT AWARD
+async function submitFormEditAward() {
+    const headline = document.getElementById('headlineEditAward').value.trim() || '';
+    const description = document.getElementById('descriptionEditAward').value.trim();
+    const subheadline = document.getElementById('subheadlineEditAward').value.trim();
+
+    const formData = new FormData();
+    formData.append("headline", headline);
+    formData.append("subheadline", subheadline);
+    formData.append("description", description);
+
+
+    try {
+        const response = await fetch(`${url}/section/${section_award}`, {
+            method: 'PUT',
+            body: formData
+        });
+
+        if (response.ok) {
+            alert('Award information saved successfully!');
+            location.reload();
+        } else {
+            let errorData;
+            try {
+                errorData = await response.json();
+                console.error('Error data:', errorData);
+                alert(`Failed to save. Server error: ${response.status} - ${errorData.message || response.statusText}`);
+            } catch (err) {
+                alert(`Failed to save. Server returned: ${response.status} - ${response.statusText}`);
+            }
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        alert('There was an error with the request.');
+    }
+}
+//////////////////////CTA BANNER//////////////////////////
+var section_CTABanner = 43;
+//Get infomartion
+document.addEventListener("DOMContentLoaded", function () {
+    fetch(`${url}/section`)
+        .then(response => response.json())
+        .then(data => {
+            if (Array.isArray(data)) {
+                const found = data.find(item => item.id === section_CTABanner);
+                if (found) {
+                    document.querySelector(".headline .ctabanner").textContent = found.headLine || "N/A";
+                    document.querySelector(".sub .ctabanner").textContent = found.subHeadline || "N/A";
+                    document.querySelector(".content-info-description .ctabanner").textContent = found.description || "N/A";
+
+                }
+            }
+        })
+        .catch(error => console.error("Error fetching service info:", error));
+});
+//EDIT CTA BANNER
+async function submitFormCTA() {
+    const headline = document.getElementById('headlineEditCTA').value.trim() || '';
+    const description = document.getElementById('subheadlineEditCTA').value.trim();
+    const subheadline = document.getElementById('descriptionEditCTA').value.trim();
+    const image = document.getElementById('imageCTA');
+
+    const formData = new FormData();
+    formData.append("headline", headline);
+    formData.append("subheadline", subheadline);
+    formData.append("description", description);
+    if (image.files.length > 0) {
+        formData.append("Cover_Banner", image.files[0]);
+    }
+
+    try {
+        const response = await fetch(`${url}/section/${section_CTABanner}`, {
+            method: 'PUT',
+            body: formData
+        });
+
+        if (response.ok) {
+            alert('CTA banner information saved successfully!');
+            location.reload();
+        } else {
+            let errorData;
+            try {
+                errorData = await response.json();
+                console.error('Error data:', errorData);
+                alert(`Failed to save. Server error: ${response.status} - ${errorData.message || response.statusText}`);
+            } catch (err) {
+                alert(`Failed to save. Server returned: ${response.status} - ${response.statusText}`);
+            }
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        alert('There was an error with the request.');
+    }
+}
 
 //////////////////////LIVI LIFE//////////////////////////
+var section_liviLife = 35;
+//get
 document.addEventListener("DOMContentLoaded", function () {
     fetch(`${url}/aboutlivilife`)
         .then(response => response.json()) // Chuyển dữ liệu API thành JSON
@@ -604,7 +926,7 @@ async function submitFormLiviLife() {
         });
 
         if (response.ok) {
-            alert('Banner information saved successfully!');
+            alert('Livi life information saved successfully!');
             location.reload();
         } else {
             let errorData;
@@ -621,7 +943,57 @@ async function submitFormLiviLife() {
         alert('There was an error with the request.');
     }
 }
+//Get infomartion
+document.addEventListener("DOMContentLoaded", function () {
+    fetch(`${url}/section`)
+        .then(response => response.json())
+        .then(data => {
+            if (Array.isArray(data)) {
+                const found = data.find(item => item.id === section_liviLife);
+                if (found) {
+                    document.querySelector(".headline .livi").textContent = found.headLine || "N/A";
+                    document.querySelector(".sub .livi").textContent = found.subHeadline || "N/A";
 
+                }
+            }
+        })
+        .catch(error => console.error("Error fetching service info:", error));
+});
+//EDIT LIVI LIFE
+async function submitFormEditLiviLife() {
+    const headline = document.getElementById('headlineEditLivi').value.trim() || '';
+    const subheadline = document.getElementById('subheadlineEditLivi').value.trim();
+
+
+    const formData = new FormData();
+    formData.append("headline", headline);
+    formData.append("subheadline", subheadline);
+
+
+    try {
+        const response = await fetch(`${url}/section/${section_liviLife}`, {
+            method: 'PUT',
+            body: formData
+        });
+
+        if (response.ok) {
+            alert('Livi life information saved successfully!');
+            location.reload();
+        } else {
+            let errorData;
+            try {
+                errorData = await response.json();
+                console.error('Error data:', errorData);
+                alert(`Failed to save. Server error: ${response.status} - ${errorData.message || response.statusText}`);
+            } catch (err) {
+                alert(`Failed to save. Server returned: ${response.status} - ${response.statusText}`);
+            }
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        alert('There was an error with the request.');
+    }
+}
 
 
 
