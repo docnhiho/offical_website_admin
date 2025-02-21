@@ -821,8 +821,8 @@ document.addEventListener("DOMContentLoaded", function () {
 //EDIT CTA BANNER
 async function submitFormCTA() {
     const headline = document.getElementById('headlineEditCTA').value.trim() || '';
-    const description = document.getElementById('subheadlineEditCTA').value.trim();
-    const subheadline = document.getElementById('descriptionEditCTA').value.trim();
+    const description = document.getElementById('descriptionEditCTA').value.trim();
+    const subheadline = document.getElementById('subheadlineEditCTA').value.trim();
     const image = document.getElementById('imageCTA');
 
     const formData = new FormData();
