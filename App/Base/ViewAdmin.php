@@ -129,7 +129,7 @@ abstract class ViewAdmin extends View
                 'link'  => '#'
             ],
             'technology' => [
-                'label' => "<i class='fa fa-line-chart'></i><span class='margin-left submenu-item-title title-active'> R&D Product</span>",
+                'label' => "<i class='fas fa-network-wired'></i><span class='margin-left submenu-item-title title-active'> R&D Product</span>",
                 'quyen' => 2,
                 'link'  => 'admin/technology',
                 'subMenu' => [
@@ -144,7 +144,7 @@ abstract class ViewAdmin extends View
                 ]
             ],
             'service' => [
-                'label' => "<i class='fa fa-line-chart'></i><span class='margin-left submenu-item-title title-active'> Solution & Service</span>",
+                'label' => "<i class='fal fa-layer-group'></i><span class='margin-left submenu-item-title title-active'> Solution & Service</span>",
                 'quyen' => 2,
                 'link'  => 'admin/service',
                 'subMenu' => [
@@ -160,7 +160,7 @@ abstract class ViewAdmin extends View
            
             ],
             'mediaList' => [
-                'label' => "<i class='fa fa-line-chart'></i><span class='margin-left submenu-item-title title-active'>Media list</span>",
+                'label' => "<i class='far fa-film-alt'></i><span class='margin-left submenu-item-title title-active'>Media list</span>",
                 'quyen' => 2,
                 'link'  => 'admin/mediaList',
                 'subMenu' => [
@@ -168,10 +168,10 @@ abstract class ViewAdmin extends View
                         'label' => "<span class='submenu-item-child-title title-active'><i class='fa-solid fa-caret-right icon-active'></i>Media type</span>",
                         'link'  => 'admin/mediaType'
                     ],
-                    // 'category'   => [
-                    //     'label' => "<span class='submenu-item-child-title title-active'><i class='fa-solid fa-caret-right icon-active'></i> Category</span>",
-                    //     'link'  => 'admin/serviceCategory'
-                    // ]
+                   'mediaCtaBanner'   => [
+                        'label' => "<span class='submenu-item-child-title title-active'><i class='fa-solid fa-caret-right icon-active'></i>CTA banner</span>",
+                        'link'  => 'admin/mediaCtaBanner'
+                    ],
                 ],
            
             ],
@@ -181,7 +181,7 @@ abstract class ViewAdmin extends View
                 'link'  => '#'
             ],
             'clients' => [
-                'label' => "<i class='fa fa-line-chart'></i><span class='margin-left submenu-item-title title-active'>Clients</span>",
+                'label' => "<i class='fal fa-user-friends'></i><span class='margin-left submenu-item-title title-active'>Clients</span>",
                 'quyen' => 2,
                 'link'  => 'admin/clients',
                 'subMenu' => [
@@ -192,7 +192,7 @@ abstract class ViewAdmin extends View
                 ]
             ],
             'log out' => [
-                'label' => "<i class='fal fa-map-marker-alt'></i><span class='margin-left submenu-item-title title-active'> Logout</span>",
+                'label' => "<i class='fa-regular fa-arrow-right-from-bracket'></i><span class='margin-left submenu-item-title title-active'> Logout</span>",
                 'quyen' => 2,
                 'link'  => 'user/logout'
             ],

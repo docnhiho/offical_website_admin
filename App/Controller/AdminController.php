@@ -107,6 +107,14 @@ class AdminController extends \App\Base\Controller {
         $view = new \App\View\Admin\MediaType();
         $this->view($view);
     }
+
+    public function mediaCtaBanner() {
+        $this->checkRole(UserModel::VALUE_ROLE__ASSISTANT);
+        
+        $view = new \App\View\Admin\mediaCtaBanner();
+        $this->view($view);
+    }
+
     public function setting() {
         $this->checkRole(UserModel::VALUE_ROLE__ASSISTANT);
         
