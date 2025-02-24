@@ -141,7 +141,7 @@
                 })
                 .setSuccess(function (result) {
                     let rendered = temp.render("add-client", "");
-                    addDialog("ADD BRAND", rendered);
+                    addDialog("ADD NEWS", rendered);
                     $.each(result, function (idx, item) {
                         $("#techForm #brandType").append('<option value="' + item.id + '">' + item.name + '</option>');
                     })

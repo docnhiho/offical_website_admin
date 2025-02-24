@@ -12,6 +12,63 @@
   letter-spacing: 0.5px;
   color: #212121;
 }
+.popup .popup-content-list .form-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.popup .popup-content-list .form-container .option-list:has(input:checked) {
+  background-color: #e0f2fe;
+  border-color: #005787;
+}
+.popup .popup-content-list .form-container .option-checkbox input {
+  transform: scale(1.2);
+  cursor: pointer;
+  scale: 0.8;
+}
+.popup .popup-content-list .form-container .option-list {
+  border-radius: 8px;
+  border: 1px solid #E0E0E0;
+  padding: 12px 12px 12px 24px;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-template-rows: 1fr;
+  grid-column-gap: 12px;
+  grid-row-gap: 0px;
+  width: 49%;
+  margin-bottom: 12px;
+  font-size: 16px;
+  font-style: 400;
+  line-height: 24px;
+}
+.popup .popup-content-list .form-container .option-list .option-image {
+  grid-area: 1/1/2/2;
+}
+.popup .popup-content-list .form-container .option-list .option-item {
+  grid-area: 1/2/2/7;
+}
+.popup .popup-content-list .form-container .option-list .option-checkbox {
+  grid-area: 1/7/2/8;
+}
+.popup .popup-content-list .form-container .option-list .client-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.popup .popup-content-list .form-container .option-list .clients-type {
+  color: #9E9E9E;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+}
+.popup .popup-content-list .btn-save-more {
+  float: right;
+  width: 20%;
+  height: 36px;
+  color: #fff;
+  background-color: #0376A9;
+}
 .popup .popup-form .popup-title {
   display: flex;
   justify-content: space-between;
@@ -162,6 +219,7 @@
   background-color: #fff;
   padding: 12px;
 }
+.admin-dashboard-content .admin-dashboard-main .admin-content-main .admin-content-main-content .panel td:nth-child(2),
 .admin-dashboard-content .admin-dashboard-main .admin-content-main .admin-content-main-content .panel td:nth-child(3),
 .admin-dashboard-content .admin-dashboard-main .admin-content-main .admin-content-main-content .panel td:nth-child(4) {
   white-space: nowrap;
@@ -231,8 +289,17 @@
   gap: 48px;
 }
 .admin-dashboard-content .admin-dashboard-main .admin-content-main .admin-content-main-content .panel .content-info .content-info-title {
-  display: flex;
-  gap: 48px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: 1fr;
+  grid-column-gap: 48px;
+  grid-row-gap: 0px;
+}
+.admin-dashboard-content .admin-dashboard-main .admin-content-main .admin-content-main-content .panel .content-info .content-info-title .headline {
+  grid-area: 1/1/2/2;
+}
+.admin-dashboard-content .admin-dashboard-main .admin-content-main .admin-content-main-content .panel .content-info .content-info-title .sub {
+  grid-area: 1/2/2/3;
 }
 .admin-dashboard-content .admin-dashboard-main .admin-content-main .admin-content-main-content .panel .content-info .content-info-description {
   margin-bottom: 24px;
