@@ -165,7 +165,7 @@ document.addEventListener("DOMContentLoaded", function () {
                             ${tech.name}
                     </td>
                     <td>${tech.note}</td>
-                    <td> 1</td>
+                    <td> - </td>
                     <td>${tech.createBy}</td>
                     <td>${tech.createDate}</td>
                     <td class="module-action">
