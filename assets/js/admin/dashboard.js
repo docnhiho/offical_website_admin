@@ -735,7 +735,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     <td>${tech.serviceListing.name}</td>
                     <td>${tech.serviceListing.description}</td>
                     <td>
-                        <p class="delete-btn fa fa-trash" onclick="deleteTech(${tech.id})"></p>
+                        <p class="delete-btn fa fa-trash" onclick="deleteService(${tech.id})"></p>
                     </td>
                 `;
                 tableBody.appendChild(row);
@@ -744,7 +744,7 @@ document.addEventListener("DOMContentLoaded", function () {
         .catch(error => console.error("Error fetching data:", error));
 });
 //delete
-function deleteTech(id) {
+function deleteService(id) {
     if (confirm("Are you sure you want to delete this service?")) {
         fetch(`${url}/homelistservice/${id}`, { method: "DELETE" })
             .then(response => {
@@ -829,7 +829,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     <td>${tech.clientBrandList.link}</td>
 
                     <td>
-                        <p class="delete-btn fa fa-trash" onclick="deleteTech(${tech.id})"></p>
+                        <p class="delete-btn fa fa-trash" onclick="deleteClient(${tech.id})"></p>
                     </td>
                 `;
                 tableBody.appendChild(row);
@@ -838,7 +838,7 @@ document.addEventListener("DOMContentLoaded", function () {
         .catch(error => console.error("Error fetching data:", error));
 });
 //delete
-function deleteTech(id) {
+function deleteClient(id) {
     if (confirm("Are you sure you want to delete this client?")) {
         fetch(`${url}/homelistclient/${id}`, { method: "DELETE" })
             .then(response => {
@@ -873,28 +873,114 @@ document.addEventListener("DOMContentLoaded", function () {
         .catch(error => console.error("Error fetching service info:", error));
 });
 //Edit information
-async function submitFormEditCta() {
-    const headline = document.getElementById('headlineEditCta').value.trim() || '';
-    const subheadline = document.getElementById('subheadlineEditCta').value.trim();
-    const description = document.getElementById('descriptionEditCta').value.trim();
-    const image = document.getElementById('imageCta');
+async function submitFormEditAboutLivi() {
+    const headline = document.getElementById('headlineAboutLivi').value.trim() || '';
+    const subheadline = document.getElementById('subheadlineAboutLivi').value.trim();
+    const description = document.getElementById('descriptionAboutLivi').value.trim();
+    const buttonText = document.getElementById('buttonAboutLivi').value.trim() || '';
+    const buttonLink = document.getElementById('linkAboutLivi').value.trim();
+    const image = document.getElementById('imageAboutLivi');
 
     const formData = new FormData();
     formData.append("headline", headline);
     formData.append("subheadline", subheadline);
     formData.append("description", description);
+    formData.append("ButtonText", buttonText);
+    formData.append("link", buttonLink);
 
     if (image.files.length > 0) {
         formData.append("Cover_Banner", image.files[0]);
     }
     try {
-        const response = await fetch(`${url}/section/${section_cta}`, {
+        const response = await fetch(`${url}/section/${section_aboutLivi}`, {
             method: 'PUT',
             body: formData
         });
 
         if (response.ok) {
             alert('Service information saved successfully!');
+            location.reload();
+        } else {
+            let errorData;
+            try {
+                errorData = await response.json();
+                console.error('Error data:', errorData);
+                alert(`Failed to save. Server error: ${response.status} - ${errorData.message || response.statusText}`);
+            } catch (err) {
+                alert(`Failed to save. Server returned: ${response.status} - ${response.statusText}`);
+            }
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        alert('There was an error with the request.');
+    }
+}
+//Get data table
+document.addEventListener("DOMContentLoaded", function () {
+    fetch(`${url}/homeaboutus`)
+        .then(response => response.json())
+        .then(data => {
+            const tableBody = document.getElementById("aboutlivi-list");
+            tableBody.innerHTML = "";
+            data.forEach((tech, index) => {
+                const row = document.createElement("tr");
+                row.innerHTML = `
+                    <td>${index + 1}.</td>
+                    <td>${tech.headline}.png</td>
+                    <td>${tech.headline}</td>
+                    <td>${tech.subHeadline}</td>
+                    <td>
+                        <p class="delete-btn fa fa-trash" onclick="deleteAboutlivi(${tech.id})"></p>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        })
+        .catch(error => console.error("Error fetching data:", error));
+});
+//delete
+function deleteAboutlivi(id) {
+    if (confirm("Are you sure you want to delete this?")) {
+        fetch(`${url}/homeaboutus/${id}`, { method: "DELETE" })
+            .then(response => {
+                if (response.ok) {
+                    alert("Deleted successfully!");
+                    location.reload();
+                } else {
+                    alert("Failed to delete.");
+                }
+            })
+            .catch(error => console.error("Error deleting data:", error));
+    }
+}
+//add new
+async function submitFormAddAbout() {
+    const headline = document.getElementById('headlineAbout').value.trim() || '';
+    const subheadline = document.getElementById('subheadlineAbout').value.trim();
+    const fileInput = document.getElementById('imageAbout');
+
+
+    const formData = new FormData();
+    formData.append("headline", headline);
+    formData.append("subheadline", subheadline);
+    formData.append("ButtonLink", "");
+    formData.append("Link", "");
+    formData.append("Lang", "");
+
+
+
+    if (fileInput.files.length > 0) {
+        formData.append("image", fileInput.files[0]);
+    }
+
+    try {
+        const response = await fetch(`${url}/homeaboutus/${section_aboutLivi}`, {
+            method: 'POST',
+            body: formData
+        });
+
+        if (response.ok) {
+            alert('About livi information saved successfully!');
             location.reload();
         } else {
             let errorData;
@@ -973,6 +1059,9 @@ async function submitFormEditCta() {
     }
 }
 
+
+
+
 //////////////// RELATED NEW ///////////////////////
 var section_new = 8;
 //Get infomartion
@@ -1040,7 +1129,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     <td>${tech.mediaList.mediaType.name}</td>
                     <td>${tech.mediaList.link}</td>
                     <td>
-                        <p class="delete-btn fa fa-trash" onclick="deleteTech(${tech.id})"></p>
+                        <p class="delete-btn fa fa-trash" onclick="deleteRelatedNew(${tech.id})"></p>
                     </td>
                 `;
                 tableBody.appendChild(row);
@@ -1049,7 +1138,7 @@ document.addEventListener("DOMContentLoaded", function () {
         .catch(error => console.error("Error fetching data:", error));
 });
 //delete
-function deleteTech(id) {
+function deleteRelatedNew(id) {
     if (confirm("Are you sure you want to delete this media?")) {
         fetch(`${url}/homerelatednew/${id}`, { method: "DELETE" })
             .then(response => {

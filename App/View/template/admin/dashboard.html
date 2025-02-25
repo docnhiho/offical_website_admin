@@ -228,10 +228,10 @@
                             </tbody>
                         </table>
                         <div class="btn-action">
-                            <div class="edit-button ">
+                            <div class="edit-button admin-about-edit-content-button">
                                 <button class="edit-btn">Edit</button>
                             </div>
-                            <div class="cta-button ">
+                            <div class="cta-button admin-about-add-content-button">
                                 <button class="add-btn">Add more characteristic</button>
                             </div>
                         </div>
@@ -635,6 +635,96 @@
                 </div>
                 <button class="btn-save-more">Save</button>
             </form>
+        </div>
+    </div>
+</template>
+
+<!-- POPUP EDIT ABOUT LIVI -->
+<template id="edit-about">
+    <div class="popup ">
+        <div class="popup-form">
+
+            <div class="popup-content">
+                <div class="popup-content-sidebar">
+                    <b>About livi Settings</b>
+                    <p class="text">Configure and manage SEO details to optimize your technology pages for search
+                        engines. Add a slug, upload Open Graph images, and define title tags and meta descriptions for
+                        improved visibility and engagement.</p>
+                </div>
+                <div class="popup-content-form">
+                    <form>
+                        <div class="popup-content-form-field ">
+                            <label class="require" for="">Cover image</label>
+                            <input type="file" name="image" id="imageAboutLivi">
+                        </div>
+                        <div class="popup-content-form-field ">
+                            <label class="require" for="">Headline</label>
+                            <input type="text" name="headline" id="headlineAboutLivi" placeholder="Enter headline">
+                        </div>
+                        <div class="popup-content-form-field ">
+                            <label class="require" for="">Subheadline</label>
+                            <input type="text" name="subheadline" id="subheadlineAboutLivi"
+                                placeholder="Enter a subheadline">
+                        </div>
+                        <div class="popup-content-form-field ">
+                            <label class="require" for="">Description</label>
+                            <textarea name="description" id="descriptionAboutLivi" placeholder="Enter description"></textarea>
+                        </div>
+                        <div class="popup-content-form-field ">
+                            <label class="require" for="">Button text</label>
+                            <input type="text" name="button" id="buttonAboutLivi" placeholder="Enter button label">
+                        </div>
+                        <div class="popup-content-form-field ">
+                            <label class="require" for="">Button link</label>
+                            <input type="text" name="link" id="linkAboutLivi"
+                                placeholder="Enter URL for button">
+                        </div>
+                  
+                        <div class="popup-content-form-field ">
+                            <input class="btn-save" type="button" value="Save" onclick="submitFormEditAboutLivi()">
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>
+
+<!-- POPUP ADD ABOUT LIVI -->
+<template id="add-about">
+    <div class="popup ">
+        <div class="popup-form">
+
+            <div class="popup-content">
+                <div class="popup-content-sidebar">
+                    <b>About livi Settings</b>
+                    <p class="text">Configure and manage SEO details to optimize your technology pages for search
+                        engines. Add a slug, upload Open Graph images, and define title tags and meta descriptions for
+                        improved visibility and engagement.</p>
+                </div>
+                <div class="popup-content-form">
+                    <form>
+                        <div class="popup-content-form-field ">
+                            <label class="require" for="">Icon display</label>
+                            <input type="file" name="headline" id="imageAbout" placeholder="Enter a headline">
+                        </div>
+                        <div class="popup-content-form-field ">
+                            <label class="require" for="">Headline</label>
+                            <input type="text" name="headline" id="headlineAbout" placeholder="Enter a headline">
+                        </div>
+                        <div class="popup-content-form-field ">
+                            <label class="require" for="">Subheadline</label>
+                            <input type="text" name="subheadline" id="subheadlineAbout"
+                                placeholder="Enter a subheadline">
+                        </div>
+                   
+                  
+                        <div class="popup-content-form-field ">
+                            <input class="btn-save" type="button" value="Save" onclick="submitFormAddAbout()">
+                        </div>
+                    </form>
+                </div>
+            </div>
         </div>
     </div>
 </template>
