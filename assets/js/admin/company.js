@@ -326,8 +326,6 @@ document.addEventListener("DOMContentLoaded", function () {
 //get SEO data in form
 document.addEventListener("DOMContentLoaded", function () {
     const addBtn = document.getElementById("add-btn-seo");
-
-    // Call API when press "Update SEO"
     addBtn.addEventListener("click", function () {
         fetch(`${url}/ceosetting/${seo_id}`)
             .then(response => response.json())
@@ -580,6 +578,7 @@ async function submitFormIntroEdit() {
 
 //////////////////////HISTORY//////////////////////////
 var section_history = 34;
+//Get data table
 document.addEventListener("DOMContentLoaded", function () {
     fetch(`${url}/abouthistory`)
         .then(response => response.json()) // Chuyển dữ liệu API thành JSON

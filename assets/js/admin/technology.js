@@ -516,6 +516,27 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         })
         .catch(error => console.error("Error fetching service info:", error));
+    //get data in form
+    const editBtn = document.getElementById("editBtn-introduction");
+    if (editBtn) {
+        editBtn.addEventListener("click", function () {
+            fetch(`${url}/techinfo`)
+                .then(response => response.json())
+                .then(data => {
+                    if (Array.isArray(data)) {
+                        const found = data.find(item => item.techListing?.id === technologyNameId && item.name === "Introduction");
+                        if (found) {
+                            // get data in form when press button
+                            document.getElementById("headlineIntroEdti").value = found.headline || "";
+                            document.getElementById("subheadlineIntroEdit").value = found.subheadline || "";
+                            document.getElementById("descriptionIntroEdit").value = found.description || "";
+
+                        }
+                    }
+                })
+                .catch(error => console.error("Error fetching introduction info for form:", error));
+        });
+    }
 });
 
 const introductionId = localStorage.getItem("introductionId");
@@ -647,6 +668,7 @@ async function submitForm() {
 
 
 ///////GET API HERO BANNER///////////////
+//get information
 document.addEventListener("DOMContentLoaded", function () {
     fetch(`${url}/banner`)
         .then(response => response.json())
@@ -741,32 +763,6 @@ async function submitFormBanner() {
     }
 }
 
-//////////////////////DOCUMENT BANNER//////////////////////////
-// document.addEventListener("DOMContentLoaded", function () {
-//     fetch(`${url}/documentbanner`)
-//         .then(response => response.json()) // Chuyển dữ liệu API thành JSON
-//         .then(data => {
-//             const tableBody = document.getElementById("document-list");
-//             tableBody.innerHTML = "";
-//             const filteredData = data.filter(item => item.session && item.session.id === 17 && item.serviceListing.id === technologyNameId);
-
-//             filteredData.forEach((documentBanner, index) => {
-//                 const row = document.createElement("tr");
-//                 row.innerHTML = `
-//                     <td>${index + 1}.</td>
-//                     <td>${documentBanner.language}</td>
-//                     <td>${documentBanner.attachement}</td>
-//                     <td>
-//                         <p class="delete-btn fa fa-trash" onclick="deleteDocument(${document.id})"></p>
-//                     </td>
-//                 `;
-//                 tableBody.appendChild(row);
-//             });
-//         })
-//         .catch(error => console.error("Error fetching data:", error));
-// });
-
-
 //////////////////////KEY FEATURE//////////////////////////
 //Get infomartion
 document.addEventListener("DOMContentLoaded", function () {
@@ -784,6 +780,25 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         })
         .catch(error => console.error("Error fetching service info:", error));
+    //get data in form
+    const editBtn = document.getElementById("editBtn-keyFeature");
+    if (editBtn) {
+        editBtn.addEventListener("click", function () {
+            fetch(`${url}/techinfo`)
+                .then(response => response.json())
+                .then(data => {
+                    if (Array.isArray(data)) {
+                        const found = data.find(item => item.techListing?.id === technologyNameId && item.name === "Introduction");
+                        if (found) {
+                            // get data in form when press button
+                            document.getElementById("headlineKeyEdit").value = found.headline || "";
+                            document.getElementById("subheadlineKeyEdit").value = found.subheadline || "";
+                        }
+                    }
+                })
+                .catch(error => console.error("Error fetching introduction info for form:", error));
+        });
+    }
 });
 
 const keyId = localStorage.getItem("keyId");
@@ -918,7 +933,6 @@ document.addEventListener("DOMContentLoaded", function () {
     fetch(`${url}/techbrand`)
         .then(response => response.json())
         .then(data => {
-            // console.log(data)
             const tableBody = document.getElementById("brand-list");
             tableBody.innerHTML = "";
             const filteredData = data.filter(item => item.techListing.id === technologyNameId);
@@ -971,6 +985,26 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         })
         .catch(error => console.error("Error fetching service info:", error));
+
+    //get data in form
+    const editBtn = document.getElementById("editBtn-brand");
+    if (editBtn) {
+        editBtn.addEventListener("click", function () {
+            fetch(`${url}/techinfo`)
+                .then(response => response.json())
+                .then(data => {
+                    if (Array.isArray(data)) {
+                        const found = data.find(item => item.techListing?.id === technologyNameId && item.name === "Brand");
+                        if (found) {
+                            // get data in form when press button
+                            document.getElementById("headlineBrandEdit").value = found.headline || "";
+                            document.getElementById("subheadlineBrandEdit").value = found.subheadline || "";
+                        }
+                    }
+                })
+                .catch(error => console.error("Error fetching introduction info for form:", error));
+        });
+    }
 });
 const brandId = localStorage.getItem("brandId");
 console.log("ID brand:", brandId);
@@ -1031,6 +1065,27 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         })
         .catch(error => console.error("Error fetching service info:", error));
+    //get data in form
+    const editBtn = document.getElementById("editBtn-cta");
+    if (editBtn) {
+        editBtn.addEventListener("click", function () {
+            fetch(`${url}/techinfo`)
+                .then(response => response.json())
+                .then(data => {
+                    if (Array.isArray(data)) {
+                        const found = data.find(item => item.techListing?.id === technologyNameId && item.name === "CTA Banner");
+                        if (found) {
+                            // get data in form when press button
+                            document.getElementById("headlineCtaEdit").value = found.headline || "";
+                            document.getElementById("subheadlineCtaEdit").value = found.subheadline || "";
+                            document.getElementById("descriptionCtaEdit").value = found.description || "";
+
+                        }
+                    }
+                })
+                .catch(error => console.error("Error fetching introduction info for form:", error));
+        });
+    }
 });
 
 const keyCTABanner = localStorage.getItem("keyCTABanner");
@@ -1138,6 +1193,26 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         })
         .catch(error => console.error("Error fetching service info:", error));
+    //get data in form
+    const editBtn = document.getElementById("editBtn-relatednew");
+    if (editBtn) {
+        editBtn.addEventListener("click", function () {
+            fetch(`${url}/techinfo`)
+                .then(response => response.json())
+                .then(data => {
+                    if (Array.isArray(data)) {
+                        const found = data.find(item => item.techListing?.id === technologyNameId && item.name === "Related new");
+                        if (found) {
+                            // get data in form when press button
+                            document.getElementById("headlineRelateNewEdit").value = found.headline || "";
+                            document.getElementById("subheadlineRelateNewEdit").value = found.subheadline || "";
+
+                        }
+                    }
+                })
+                .catch(error => console.error("Error fetching introduction info for form:", error));
+        });
+    }
 });
 const newsId = localStorage.getItem("newsId");
 console.log("ID Relatenew:", newsId);

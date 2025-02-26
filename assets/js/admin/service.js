@@ -817,7 +817,7 @@ async function submitFormDocumentBanner() {
     formData.append("ServiceListing_ID", serviceNameId);
 
     if (image.files.length > 0) {
-        formData.append("thumbnail", image.files[0]);
+        formData.append("image", image.files[0]);
     }
     try {
         const response = await fetch(`${url}/serviceinfo/${documentBannerId}`, {
@@ -860,7 +860,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     <td>${documentBanner.language}</td>
                     <td>${documentBanner.attachement}</td>
                     <td>
-                        <p class="delete-btn fa fa-trash" onclick="deleteDocument(${document.id})"></p>
+                        <p class="delete-btn fa fa-trash" onclick="deleteDocument(${documentBanner.id})"></p>
                     </td>
                 `;
                 tableBody.appendChild(row);

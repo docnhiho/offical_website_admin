@@ -123,7 +123,7 @@
                         </table>
                         <div class="btn-action">
                             <div class="edit-button admin-introduction-edit-content-button ">
-                                <button class="edit-btn"> Edit</button>
+                                <button class="edit-btn" id = "editBtn-introduction"> Edit</button>
                             </div>
                             <div class="cta-button admin-introduction-add-content-button">
                                 <button class="add-btn ">Add new field</button>
@@ -131,53 +131,6 @@
                         </div>
                     </div>
                 </div>
-
-                <!-- DOCUMENT BANNER -->
-                <!-- <div class="admin-content-main-content technology">
-                    <div class="accordion">
-                        <p>DOCUMENT BANNER</p>
-                        <img class="arrow-img" src="../../../../assets/img/system/Chevron down.svg" alt="">
-
-                    </div>
-                    <div class="panel">
-                        <div class="content-info">
-                            <div class="content-info-title">
-                                <div class="headline">
-                                    <p class="title-text">Headline</p>
-                                    <p class="content-text">Evolution of Edge AI</p>
-                                </div>
-                                <div class="sub">
-                                    <p class="title-text">Subheadline</p>
-                                    <p class="content-text">Our Services</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <p class="title-text mt-24">Service list</p>
-                        <table style="width: 100%">
-                            <thead>
-                                <tr>
-                                    <th style="width: 10%">No.</th>
-                                    <th style="width: 40%">Language</th>
-                                    <th style="width: 40%">Attachement</th>
-                                    <th style="width: 10%"> </th>
-                                </tr>
-                            </thead>
-                            <tbody id="document-list">
-
-                            </tbody>
-
-                        </table>
-                        <div class="btn-action">
-                            <div class="edit-button ">
-                                <button class="edit-btn">Edit</button>
-                            </div>
-                            <div class="cta-button admin-documentbanner-add-content-button ">
-                                <button class="add-btn">Add more service</button>
-                            </div>
-                        </div>
-                    </div>
-                </div> -->
 
                 <!-- KEY FEATURE -->
                 <div class="admin-content-main-content technology">
@@ -220,7 +173,7 @@
                         </table>
                         <div class="btn-action">
                             <div class="edit-button admin-keyfeature-edit-content-button">
-                                <button class="edit-btn">Edit</button>
+                                <button class="edit-btn" id ="editBtn-keyFeature">Edit</button>
                             </div>
                             <div class="cta-button admin-keyfeature-add-content-button ">
                                 <button class="add-btn">Add new feature</button>
@@ -268,7 +221,7 @@
                         </table>
                         <div class="btn-action">
                             <div class="edit-button admin-brand-edit-content-button">
-                                <button class="edit-btn">Edit</button>
+                                <button class="edit-btn" id="editBtn-brand"> Edit</button>
                             </div>
                             <div class="cta-button admin-brand-add-content-button">
                                 <button class="add-btn">Add more brand</button>
@@ -307,7 +260,7 @@
                         </div>
                         <div class="btn-action">
                             <div class="edit-button admin-ctabanner-edit-content-button">
-                                <button class="edit-btn">Edit</button>
+                                <button class="edit-btn" id="editBtn-cta">Edit</button>
                             </div>
                             <!-- <div class="cta-button ">
                                 <button class="add-btn">Add more client</button>
@@ -354,7 +307,7 @@
                         </table>
                         <div class="btn-action">
                             <div class="edit-button admin-relatednew-edit-content-button">
-                                <button class="edit-btn">Edit</button>
+                                <button class="edit-btn" id="editBtn-relatednew">Edit</button>
                             </div>
                             <div class="cta-button admin-relatednew-add-content-button">
                                 <button class="add-btn">Add more media</button>
@@ -364,40 +317,6 @@
                 </div>
             </div>
 
-            <!-- <div class="popup ">
-                <div class="popup-form">
-                    <div class="popup-title">
-                        <p>EDIT INFORMATION</p>
-                        <p>x</p>
-                    </div>
-                    <div class="popup-content">
-                        <div class="popup-content-sidebar">
-                            <b>SEO Settings</b>
-                            <p class="text">Configure and manage SEO details to optimize your technology pages for search engines. Add a slug, upload Open Graph images, and define title tags and meta descriptions for improved visibility and engagement.</p>
-                        </div>
-                        <div class="popup-content-form">
-                            <form>
-                                <div class="popup-content-form-field ">
-                                    <label class="require" for="">Slug</label>
-                                    <input type="text" name="slug" id="slug" placeholder="Enter a unique URL">
-                                </div>
-                                <div class="popup-content-form-field ">
-                                    <label class="require" for="">Title tag</label>
-                                    <input type="text" name="slug" id="slug" placeholder="Enter a unique URL">
-                                </div>
-                                <div class="popup-content-form-field ">
-                                    <label class="require" for="">Meta description</label>
-                                    <input type="textarea" name="slug" id="slug" placeholder="Enter a unique URL">
-                                </div>
-                                <div class="popup-content-form-field ">
-                                    <label class="require" for="">Meta description</label>
-                                    <input type="textarea" name="slug" id="slug" placeholder="Enter a unique URL">
-                                </div>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-            </div> -->
 
 
             <!-- CEO SETTING -->
@@ -508,7 +427,7 @@
                             </label>
                         </div> -->
                         <div class="popup-content-form-field ">
-                            <label class="require" for="">Headline</label>
+                            <label class="require" for="">Banner image</label>
                             <input type="file" name="fileInput" id="fileInput" placeholder="Enter main title">
                         </div>
                         <div class="popup-content-form-field ">
@@ -832,7 +751,6 @@
 <template id="edit-brand">
     <div class="popup ">
         <div class="popup-form">
-
             <div class="popup-content">
                 <div class="popup-content-sidebar">
                     <b>Brand Edit</b>

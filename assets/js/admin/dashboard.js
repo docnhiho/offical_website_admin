@@ -587,10 +587,35 @@ document.addEventListener("DOMContentLoaded", function () {
                     document.querySelector(".headline .technology").textContent = found.headLine || "N/A";
                     document.querySelector(".sub .technology").textContent = found.subHeadline || "N/A";
                     document.querySelector(".content-info-description .technology").textContent = found.description || "N/A";
+
+                    // document.getElementById("headlineEditTech").value = found.headLine || "";
+                    // document.getElementById("subheadlineEditTech").value = found.subHeadline || "";
+                    // document.getElementById("descriptionEditTech").value = found.description || "";
                 }
             }
         })
         .catch(error => console.error("Error fetching technology info:", error));
+
+    //get data in form
+    const editBtn = document.getElementById("edit-tech");
+    if (editBtn) {
+        editBtn.addEventListener("click", function () {
+            fetch(`${url}/section`)
+                .then(response => response.json())
+                .then(data => {
+                    if (Array.isArray(data)) {
+                        const found = data.find(item => item.id === section_technology);
+                        if (found) {
+                            // Đổ dữ liệu vào form khi nhấn nút
+                            document.getElementById("headlineEditTech").value = found.headLine || "";
+                            document.getElementById("subheadlineEditTech").value = found.subHeadline || "";
+                            document.getElementById("descriptionEditTech").value = found.description || "";
+                        }
+                    }
+                })
+                .catch(error => console.error("Error fetching technology info for form:", error));
+        });
+    }
 });
 //Edit information
 async function submitFormEditTech() {
@@ -684,6 +709,26 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         })
         .catch(error => console.error("Error fetching service info:", error));
+
+    //get data in form
+    const editBtn = document.getElementById("editBtn-service");
+    if (editBtn) {
+        editBtn.addEventListener("click", function () {
+            fetch(`${url}/section`)
+                .then(response => response.json())
+                .then(data => {
+                    if (Array.isArray(data)) {
+                        const found = data.find(item => item.id === section_service);
+                        if (found) {
+                            // Đổ dữ liệu vào form khi nhấn nút
+                            document.getElementById("headlineEditSerivce").value = found.headLine || "";
+                            document.getElementById("subheadlineEditSerivce").value = found.subHeadline || "";
+                        }
+                    }
+                })
+                .catch(error => console.error("Error fetching technology info for form:", error));
+        });
+    }
 });
 //Edit information
 async function submitFormEditService() {
@@ -776,6 +821,25 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         })
         .catch(error => console.error("Error fetching client info:", error));
+    //get data in form
+    const editBtn = document.getElementById("editBtn-client");
+    if (editBtn) {
+        editBtn.addEventListener("click", function () {
+            fetch(`${url}/section`)
+                .then(response => response.json())
+                .then(data => {
+                    if (Array.isArray(data)) {
+                        const found = data.find(item => item.id === section_client);
+                        if (found) {
+                            // Đổ dữ liệu vào form khi nhấn nút
+                            document.getElementById("headlineEditClient").value = found.headLine || "";
+                            document.getElementById("subheadlineEditClient").value = found.subHeadline || "";
+                        }
+                    }
+                })
+                .catch(error => console.error("Error fetching technology info for form:", error));
+        });
+    }
 });
 //Edit information
 async function submitFormEditClient() {
@@ -871,6 +935,29 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         })
         .catch(error => console.error("Error fetching service info:", error));
+    //get data in form
+    const editBtn = document.getElementById("editBtn-aboutLivi");
+    if (editBtn) {
+        editBtn.addEventListener("click", function () {
+            fetch(`${url}/section`)
+                .then(response => response.json())
+                .then(data => {
+                    if (Array.isArray(data)) {
+                        const found = data.find(item => item.id === section_aboutLivi);
+                        if (found) {
+                            // Đổ dữ liệu vào form khi nhấn nút
+                            document.getElementById("headlineAboutLivi").value = found.headLine || "";
+                            document.getElementById("subheadlineAboutLivi").value = found.subHeadline || "";
+                            document.getElementById("descriptionAboutLivi").value = found.description || "";
+                            document.getElementById("buttonAboutLivi").value = found.buttonText || "";
+                            document.getElementById("linkAboutLivi").value = found.link || "";
+
+                        }
+                    }
+                })
+                .catch(error => console.error("Error fetching about livi info for form:", error));
+        });
+    }
 });
 //Edit information
 async function submitFormEditAboutLivi() {
@@ -1018,6 +1105,28 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         })
         .catch(error => console.error("Error fetching service info:", error));
+    //get data in form
+    const editBtn = document.getElementById("editBtn-cta");
+    if (editBtn) {
+        editBtn.addEventListener("click", function () {
+            fetch(`${url}/section`)
+                .then(response => response.json())
+                .then(data => {
+                    if (Array.isArray(data)) {
+                        const found = data.find(item => item.id === section_cta);
+                        if (found) {
+                            // get data in form when press button
+                            document.getElementById("headlineEditCta").value = found.headLine || "";
+                            document.getElementById("subheadlineEditCta").value = found.subHeadline || "";
+                            document.getElementById("descriptionEditCta").value = found.description || "";
+
+
+                        }
+                    }
+                })
+                .catch(error => console.error("Error fetching cta info for form:", error));
+        });
+    }
 });
 //Edit information
 async function submitFormEditCta() {
@@ -1078,11 +1187,32 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         })
         .catch(error => console.error("Error fetching service info:", error));
+    //get data in form
+    const editBtn = document.getElementById("editBtn-relatedNew");
+    if (editBtn) {
+        editBtn.addEventListener("click", function () {
+            fetch(`${url}/section`)
+                .then(response => response.json())
+                .then(data => {
+                    if (Array.isArray(data)) {
+                        const found = data.find(item => item.id === section_new);
+                        if (found) {
+                            // get data in form when press button
+                            document.getElementById("headlineEditNew").value = found.headLine || "";
+                            document.getElementById("subheadlineEditNew").value = found.subHeadline || "";
+
+
+                        }
+                    }
+                })
+                .catch(error => console.error("Error fetching related new info for form:", error));
+        });
+    }
 });
 //Edit information
 async function submitFormEditNew() {
     const headline = document.getElementById('headlineEditNew').value.trim() || '';
-    const subheadline = document.getElementById('headlineEditNew').value.trim();
+    const subheadline = document.getElementById('subheadlineEditNew').value.trim();
 
     const formData = new FormData();
     formData.append("headline", headline);
