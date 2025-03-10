@@ -108,6 +108,13 @@ class AdminController extends \App\Base\Controller {
         $this->view($view);
     }
 
+    public function suggSection() {
+        $this->checkRole(UserModel::VALUE_ROLE__ASSISTANT);
+        
+        $view = new \App\View\Admin\SuggSection();
+        $this->view($view);
+    }
+
     public function mediaCtaBanner() {
         $this->checkRole(UserModel::VALUE_ROLE__ASSISTANT);
         

@@ -168,6 +168,10 @@ abstract class ViewAdmin extends View
                         'label' => "<span class='submenu-item-child-title title-active'><i class='fa-solid fa-caret-right icon-active'></i>Media type</span>",
                         'link'  => 'admin/mediaType'
                     ],
+                    'suggSection'   => [
+                        'label' => "<span class='submenu-item-child-title title-active'><i class='fa-solid fa-caret-right icon-active'></i>Sugg. section</span>",
+                        'link'  => 'admin/suggSection'
+                    ],
                    'mediaCtaBanner'   => [
                         'label' => "<span class='submenu-item-child-title title-active'><i class='fa-solid fa-caret-right icon-active'></i>CTA banner</span>",
                         'link'  => 'admin/mediaCtaBanner'

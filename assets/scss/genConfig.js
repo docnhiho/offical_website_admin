@@ -22,7 +22,8 @@ exports.list = {
     //  "files/admin/mediaList.scss":         "../css/admin/mediaList.css",
     //  "files/admin/mediaType.scss":         "../css/admin/mediaType.css",
     // "files/admin/awards.scss":         "../css/admin/awards.css",
-    "files/admin/mediaCtaBanner.scss":         "../css/admin/mediaCtaBanner.css",
+    // "files/admin/mediaCtaBanner.scss":         "../css/admin/mediaCtaBanner.css",
+    "files/admin/suggSection.scss":         "../css/admin/suggSection.css",
 
     // "files/admin/settingParam.scss":      "../css/admin/settingParam.css",
     // "files/admin/user.scss":              "../css/admin/user.css",

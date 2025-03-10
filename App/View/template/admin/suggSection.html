@@ -1,0 +1,289 @@
+<div class="admin-content-page">
+    <div class="admin-content-title">
+        <p class="admin-content-title-text">
+            Suggested section
+        </p>
+    </div>
+    <div class="admin-dashboard-content margin-4">
+        <div class="admin-dashboard-main ">
+            <div class="admin-content-main ">
+
+                <!-- SUGGESTED BLOG -->
+                <div class="admin-content-main-content hero-banner">
+                    <div class="accordion">
+                        <p>SUGGESTED BLOG</p>
+                        <img class="arrow-img" src="../../../../assets/img/system/Chevron down.svg" alt="">
+
+                    </div>
+                    <div class="panel">
+                        <table style="width: 100%">
+                            <thead>
+                                <tr>
+                                    <th style="width: 10%">No.</th>
+                                    <th style="width: 15%">Title</th>
+                                    <th style="width: 15%">Category</th>
+                                    <th style="width: 50%">Type</th>
+                                    <th style="width: 10%"> </th>
+                                </tr>
+                            </thead>
+                            <tbody id="suggBlog-list">
+
+                            </tbody>
+                        </table>
+                        <div class="cta-button admin-suggBlog-add-content-button">
+                            <button class="add-btn">Add new banner</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUGGESTED VIDEO -->
+                <div class="admin-content-main-content technology">
+                    <div class="accordion">
+                        <p>SUGGESTED VIDEO</p>
+                        <img class="arrow-img" src="../../../../assets/img/system/Chevron down.svg" alt="">
+
+                    </div>
+                    <div class="panel">
+                        <table style="width: 100%">
+                            <thead>
+                                <tr>
+                                    <th style="width: 10%">No.</th>
+                                    <th style="width: 15%">Title</th>
+                                    <th style="width: 15%">Category</th>
+                                    <th style="width: 50%">Type</th>
+                                    <th style="width: 10%"> </th>
+                                </tr>
+                            </thead>
+                            <tbody id="suggVideo-list">
+
+                            </tbody>
+                        </table>
+                        <div class="btn-action">
+                            <div class="cta-button admin-suggVideo-add-content-button">
+                                <button class="add-btn">Add more media</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HOT SEARCH -->
+                <div class="admin-content-main-content technology">
+                    <div class="accordion">
+                        <p>HOT SEARCH</p>
+                        <img class="arrow-img" src="../../../../assets/img/system/Chevron down.svg" alt="">
+
+                    </div>
+                    <div class="panel">
+
+                        <table style="width: 100%">
+                            <thead>
+                                <tr>
+                                    <th style="width: 10%">No.</th>
+                                    <th style="width: 15%">Title</th>
+                                    <th style="width: 15%">Category</th>
+                                    <th style="width: 50%">Type</th>
+                                    <th style="width: 10%"> </th>
+                                </tr>
+                            </thead>
+                            <tbody id = "hotSearch-list">
+
+                            </tbody>
+                        </table>
+                        <div class="btn-action">
+                            <div class="cta-button admin-hotSearch-add-content-button">
+                                <button class="add-btn">Add more media</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                 <!-- DROPDOWN MENU -->
+                 <div class="admin-content-main-content technology">
+                    <div class="accordion">
+                        <p>DROPDOWN MENU</p>
+                        <img class="arrow-img" src="../../../../assets/img/system/Chevron down.svg" alt="">
+
+                    </div>
+                    <div class="panel">
+
+                        <table style="width: 100%">
+                            <thead>
+                                <tr>
+                                    <th style="width: 10%">No.</th>
+                                    <th style="width: 60%">Title</th>
+                                    <th style="width: 20%">Type</th>
+                                    <th style="width: 10%"> </th>
+                                </tr>
+                            </thead>
+                            <tbody id = "dropDown-list">
+
+                            </tbody>
+                        </table>
+                        <div class="btn-action">
+                            <div class="cta-button admin-dropDown-add-content-button">
+                                <button class="add-btn">Add more media</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                
+            </div>
+
+
+
+            <!-- CEO SETTING -->
+            <div class="admin-seo-setting ">
+                <div class="admin-seo-setting-content">
+                    <p class="admin-seo-setting-content-title">
+                        SEO SETTINGS
+                    </p>
+                    <div class="admin-seo-setting-image">
+                        <img src="../../../../assets/img/page/home/CEOSetingHomepage.png" alt="">
+                    </div>
+                    <div class="admin-seo-setting-content-titletag">
+                        <p class="tag">Title tag</p>
+                        <p class="text">News & Media</p>
+                    </div>
+                    <div class="divider">
+                    </div>
+                    <div class="admin-seo-setting-content-titletag">
+                        <p class="tag">Slug</p>
+                        <p class="text">/news</p>
+                    </div>
+                    <div class="divider"></div>
+
+                    <div class="admin-seo-setting-content-titletag">
+                        <p class="tag">Meta description</p>
+                        <p class="text">LightVision harnesses advanced AI technology to create intelligent solutions for
+                            parking management, smart infrastructure, and data analysis, driving efficiency and
+                            innovation in urban environments.</p>
+                    </div>
+                    <div class="admin-seo-setting-content-button">
+                        <input type="button" value="Update SEO" id="add-btn">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<!-- POPUP EDIT SEO -->
+<template id="edit-seo-content">
+    <div class="popup ">
+        <div class="popup-form">
+
+            <div class="popup-content">
+                <div class="popup-content-sidebar">
+                    <b>SEO Settings</b>
+                    <p class="text">Configure and manage SEO details to optimize your technology pages for search
+                        engines. Add a slug, upload Open Graph images, and define title tags and meta descriptions for
+                        improved visibility and engagement.</p>
+                </div>
+                <div class="popup-content-form">
+                    <form>
+                        <div class="popup-content-form-field ">
+                            <label class="require" for="">Slug</label>
+                            <input type="text" name="slug" id="slug" placeholder="Enter a unique URL">
+                        </div>
+                        <div class="popup-content-form-field ">
+                            <label class="require" for="">Title tag</label>
+                            <input type="text" name="slug" id="slug" placeholder="Enter a unique URL">
+                        </div>
+                        <div class="popup-content-form-field ">
+                            <label class="require" for="">Meta description</label>
+                            <input type="textarea" name="slug" id="slug" placeholder="Enter a unique URL">
+                        </div>
+                        <div class="popup-content-form-field ">
+                            <label class="require" for="">Meta description</label>
+                            <label class="upload-box">
+                                <input type="file" id="fileInput" hidden>
+                                <div class="upload-content">
+                                    <span class="plus-sign">+</span>
+                                    <span class="upload-text">Upload</span>
+                                </div>
+                            </label>
+                        </div>
+
+                        <div class="popup-content-form-field ">
+                            <input class="btn-save" type="button" value="Save">
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>
+
+<!-- POPUP ADD SUGGESTED BLOG -->
+<template id="add-suggBlog">
+    <div class="popup ">
+        <div class="popup-add-title">
+            <p>Media list</p>
+        </div>
+        <div class="popup-content-list">
+            <form id="form-add-media">
+                <div class="form-container">
+
+                </div>
+                <button class="btn-save-more">Save</button>
+            </form>
+        </div>
+    </div>
+</template>
+
+<!-- POPUP ADD DROPDOWN MENU -->
+<template id="add-dropDown">
+    <div class="popup ">
+        <div class="dropdown-setting">
+            <div class="dropdown-content">
+                <p>Dropdown menu setting</p>
+                <p class="dropdown-content-description">Select a media to display in the dropdown menu section, customized to align with your marketing strategies</p>
+            </div>
+            <div class="dropdown-select">
+                <p>Dropdown menu section</p>
+                <select name="section" id="section">
+                    <option value="product">R&D Product</option>
+                    <option value="service">Solution & Service</option>
+                    <option value="news">News</option>
+                  </select>
+            </div>
+        </div>
+        <div class="divider"></div>
+        <div class="popup-add-title">
+            <p>Media list</p>
+            <p class="dropdown-content-description"> Select only one media</p>
+        </div>
+        <div class="popup-content-list">
+            <form id="form-add-media">
+                <div class="form-container">
+
+                </div>
+                <button class="btn-save-more btn-save-dropDown">Save</button>
+            </form>
+        </div>
+    </div>
+</template>
+
+
+<template id="admin-dashboard-template-user-new">
+    <div class="admin-dashboard-user-item align-center">
+        <div class="img-box-1-1 margin-bottom-2 padding-1 border border-color-ccc border-radius-50percent">
+            <img class="" src="[[avatar]]">
+        </div>
+        <p class="admin-dashboard-user-item-name margin-bottom-3">[[name]]</p>
+        <p class="admin-dashboard-user-item-date">[[register-date]]</p>
+    </div>
+</template>
+
+<template id="admin-dashboard-template-user-online">
+    <div class="admin-dashboard-user-item align-center">
+        <div class="img-box-1-1 margin-bottom-2 padding-1 border border-color-ccc border-radius-50percent">
+            <img class="" src="[[avatar]]">
+        </div>
+        <p class="admin-dashboard-user-item-name margin-bottom-3">[[name]]</p>
+        <p class="admin-dashboard-user-item-time">[[online-time]]</p>
+    </div>
+</template>
