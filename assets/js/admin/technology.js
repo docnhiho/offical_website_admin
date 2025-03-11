@@ -1,3 +1,5 @@
+var url = "http://localhost:8080";
+let langSelected = $('#pageSetting').data('lang');
 (function ($) {
     var dashboard = function () {
         var self = this;
@@ -406,11 +408,9 @@ if (technologyName) {
 if (technologyCategory) {
     document.getElementById("tech-title-name-tech-category").textContent = technologyCategory;
 }
-var url = "http://localhost:8080";
 var section_id = 9;
 
 //////////////// GET API ///////////////////////
-
 //////////////// GET API SEO///////////////////////
 //get SEO
 document.addEventListener("DOMContentLoaded", function () {
@@ -430,6 +430,7 @@ document.addEventListener("DOMContentLoaded", function () {
         .catch(error => console.error("Error fetching service info:", error));
 });
 //////////////////////DROPDOWN MENU DISPLAY//////////////////////////
+var dropdownmenu_Id = null; 
 document.addEventListener("DOMContentLoaded", function () {
     fetch(`${url}/techlisting`)
         .then(response => response.json())
@@ -447,18 +448,27 @@ document.addEventListener("DOMContentLoaded", function () {
                 thumbnailElement.textContent = technologyName + "-thumbnail.png";
                 menuElement.textContent = technology.menu || "N/A";
 
+                dropdownmenu_Id = technology.id;
+                document.dispatchEvent(new CustomEvent("dropdownIDUpdated", { detail: dropdownmenu_Id }));
+
                 localStorage.setItem("dropdownmenuId", technology.id);
 
             } else {
-                console.error("Không tìm thấy serviceListing ");
+                console.error("Not found ");
             }
         })
-        .catch(error => console.error("Lỗi khi gọi API serviceListing:", error));
+        .catch(error => console.error("Error API serviceListing:", error));
 });
 const dropdownmenuId = localStorage.getItem("dropdownmenuId");
+//Get Id
+document.addEventListener("dropdownIDUpdated", (event) => {
+    dropdownmenu_Id = event.detail;
+});
 console.log("ID dropdown menu:", dropdownmenuId);
 //EDIT DROPDOWN MENU
 async function submitFormEditDropdown() {
+    console.log(dropdownmenu_Id)
+
     const name = document.getElementById('nameDropdownEdit').value.trim() || '';
     const description = document.getElementById('descriptionDropdownEdit').value.trim();
     const category = document.getElementById('category-name').value || null;
@@ -475,7 +485,7 @@ async function submitFormEditDropdown() {
         formData.append("thumbnail", fileInput.files[0]);
     }
     try {
-        const response = await fetch(`${url}/techlisting/${dropdownmenuId}`, {
+        const response = await fetch(`${url}/techlisting/${dropdownmenu_Id}`, {
             method: 'PUT',
             body: formData
         });
@@ -500,6 +510,7 @@ async function submitFormEditDropdown() {
 }
 
 //////////////// INTRODUCTION ///////////////////////
+var introduction_Id = null;
 //Get infomartion
 document.addEventListener("DOMContentLoaded", function () {
     fetch(`${url}/techinfo`)
@@ -512,6 +523,9 @@ document.addEventListener("DOMContentLoaded", function () {
                     document.querySelector(".sub .introduction").textContent = found.subheadline || "N/A";
                     document.querySelector(".content-info-description .introduction").textContent = found.description || "N/A";
                     localStorage.setItem("introductionId", found.id);
+
+                    introduction_Id = found.id;
+                    document.dispatchEvent(new CustomEvent("introductionIDUpdated", { detail: introduction_Id }));
                 }
             }
         })
@@ -541,6 +555,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
 const introductionId = localStorage.getItem("introductionId");
 console.log("ID introduction:", introductionId);
+
+//Get Id
+document.addEventListener("introductionIDUpdated", (event) => {
+    introduction_Id = event.detail;
+});
+
 //EDIT INTRODUCTION
 async function submitFormEditIntro() {
     const headline = document.getElementById('headlineIntroEdti').value.trim() || '';
@@ -555,7 +575,7 @@ async function submitFormEditIntro() {
     //     formData.append("icon_display", icon_display.files[0]); 
     // }
     try {
-        const response = await fetch(`${url}/techinfo/${introductionId}`, {
+        const response = await fetch(`${url}/techinfo/${introduction_Id}`, {
             method: 'PUT',
             body: formData
         });
@@ -627,7 +647,7 @@ async function submitForm() {
     const headline = document.getElementById('headline').value.trim() || '';
     const description = document.getElementById('description').value.trim();
     const icon_display = document.getElementById('icon_display');
-    const lang = "en";
+    const lang = langSelected;
     const Technology_ID = technologyNameId;
 
     const formData = new FormData();
@@ -719,7 +739,7 @@ async function submitFormBanner() {
     const buttonText = document.getElementById('buttonBanner').value.trim();
     const Link = document.getElementById('linkBanner').value.trim();
     const fileInput = document.getElementById('fileInput');
-    const lang = "en";
+    const lang = langSelected;
     const Technology_ID = technologyNameId;
     const ServiceListing_ID = "";
 
@@ -764,6 +784,7 @@ async function submitFormBanner() {
 }
 
 //////////////////////KEY FEATURE//////////////////////////
+var key_Id = null;
 //Get infomartion
 document.addEventListener("DOMContentLoaded", function () {
     fetch(`${url}/techinfo`)
@@ -775,6 +796,9 @@ document.addEventListener("DOMContentLoaded", function () {
                     document.querySelector(".headline .keyfeature").textContent = found.headline || "N/A";
                     document.querySelector(".sub .keyfeature").textContent = found.subheadline || "N/A";
                     localStorage.setItem("keyId", found.id);
+
+                    key_Id = found.id;
+                    document.dispatchEvent(new CustomEvent("keyIDUpdated", { detail: key_Id }));
 
                 }
             }
@@ -803,6 +827,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
 const keyId = localStorage.getItem("keyId");
 console.log("ID key feature:", keyId);
+//Get Id
+document.addEventListener("keyIDUpdated", (event) => {
+    key_Id = event.detail;
+});
 //EDIT KEY FEATURE
 async function submitFormEditKey() {
     const headline = document.getElementById('headlineKeyEdit').value.trim() || '';
@@ -815,7 +843,7 @@ async function submitFormEditKey() {
     //     formData.append("icon_display", icon_display.files[0]); 
     // }
     try {
-        const response = await fetch(`${url}/techinfo/${keyId}`, {
+        const response = await fetch(`${url}/techinfo/${key_Id}`, {
             method: 'PUT',
             body: formData
         });
@@ -888,7 +916,7 @@ async function submitFormKeyFeature() {
     const description = document.getElementById('descriptionKeyFeature').value.trim();
     const link = document.getElementById('linkkey').value.trim();
     const btnText = document.getElementById('btntextkey').value.trim();
-    const lang = "en";
+    const lang = langSelected;
     const Technology_ID = technologyNameId;
 
     const formData = new FormData();
@@ -928,6 +956,7 @@ async function submitFormKeyFeature() {
 }
 
 //////////////////////BRAND//////////////////////////
+var brand_Id = null;
 //Get data table
 document.addEventListener("DOMContentLoaded", function () {
     fetch(`${url}/techbrand`)
@@ -980,6 +1009,8 @@ document.addEventListener("DOMContentLoaded", function () {
                     document.querySelector(".headline .brand").textContent = found.headline || "N/A";
                     document.querySelector(".sub .brand").textContent = found.subheadline || "N/A";
                     localStorage.setItem("brandId", found.id);
+                    brand_Id = found.id;
+                    document.dispatchEvent(new CustomEvent("brandIDUpdated", { detail: brand_Id }));
 
                 }
             }
@@ -1008,8 +1039,14 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 const brandId = localStorage.getItem("brandId");
 console.log("ID brand:", brandId);
+//Get Id
+document.addEventListener("brandIDUpdated", (event) => {
+    brand_Id = event.detail;
+});
 //EDIT BRAND
 async function submitFormEditBrand() {
+    console.log("ID brand:", brand_Id);
+
     const headline = document.getElementById('headlineBrandEdit').value.trim() || '';
     const subheadline = document.getElementById('subheadlineBrandEdit').value.trim();
 
@@ -1020,7 +1057,7 @@ async function submitFormEditBrand() {
     //     formData.append("icon_display", icon_display.files[0]); 
     // }
     try {
-        const response = await fetch(`${url}/techinfo/${brandId}`, {
+        const response = await fetch(`${url}/techinfo/${brand_Id}`, {
             method: 'PUT',
             body: formData
         });
@@ -1046,6 +1083,7 @@ async function submitFormEditBrand() {
 
 
 //////////////////////CTA BANNER//////////////////////////
+var keyCTABanner_Id = null
 //Get infomartion
 document.addEventListener("DOMContentLoaded", function () {
     fetch(`${url}/techinfo`)
@@ -1060,6 +1098,8 @@ document.addEventListener("DOMContentLoaded", function () {
                     document.querySelector(".content-info-img .ctabannerimage").textContent = found.description + ".png" || "N/A";
 
                     localStorage.setItem("keyCTABanner", found.id);
+                    keyCTABanner_Id = found.id;
+                    document.dispatchEvent(new CustomEvent("CtaBannerIDUpdated", { detail: keyCTABanner_Id }));
 
                 }
             }
@@ -1090,6 +1130,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
 const keyCTABanner = localStorage.getItem("keyCTABanner");
 console.log("ID CTA Banner:", keyCTABanner);
+
+//Get Id
+document.addEventListener("CtaBannerIDUpdated", (event) => {
+    keyCTABanner_Id = event.detail;
+});
 //EDIT CTA BANNER
 async function submitFormEditCta() {
     const headline = document.getElementById('headlineCtaEdit').value.trim() || '';
@@ -1107,7 +1152,7 @@ async function submitFormEditCta() {
         formData.append("image", image.files[0]);
     }
     try {
-        const response = await fetch(`${url}/techinfo/${keyCTABanner}`, {
+        const response = await fetch(`${url}/techinfo/${keyCTABanner_Id}`, {
             method: 'PUT',
             body: formData
         });
@@ -1132,6 +1177,7 @@ async function submitFormEditCta() {
 }
 
 //////////////////////RELATED NEW//////////////////////////
+var news_Id = null;
 //Get data table
 document.addEventListener("DOMContentLoaded", function () {
     fetch(`${url}/techrelatenew`)
@@ -1188,6 +1234,8 @@ document.addEventListener("DOMContentLoaded", function () {
                     document.querySelector(".headline .news").textContent = found.headline || "N/A";
                     document.querySelector(".sub .news").textContent = found.subheadline || "N/A";
                     localStorage.setItem("newsId", found.id);
+                    news_Id = found.id;
+                    document.dispatchEvent(new CustomEvent("newsIDUpdated", { detail: news_Id }));
 
                 }
             }
@@ -1216,6 +1264,12 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 const newsId = localStorage.getItem("newsId");
 console.log("ID Relatenew:", newsId);
+
+//Get Id
+document.addEventListener("newsIDUpdated", (event) => {
+    news_Id = event.detail;
+});
+
 //EDIT RELATE NEW
 async function submitFormEditRelatenew() {
     const headline = document.getElementById('headlineRelateNewEdit').value.trim() || '';
@@ -1226,7 +1280,7 @@ async function submitFormEditRelatenew() {
     formData.append("subheadline", subheadline);
 
     try {
-        const response = await fetch(`${url}/techinfo/${newsId}`, {
+        const response = await fetch(`${url}/techinfo/${news_Id}`, {
             method: 'PUT',
             body: formData
         });

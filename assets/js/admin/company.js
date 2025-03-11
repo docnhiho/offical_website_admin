@@ -438,7 +438,7 @@ async function submitFormBanner() {
 
 
 //////////////////////INTRODUCTION//////////////////////////
-var section_introduction = 33;
+var section_introductionId = null;
 //get data
 document.addEventListener("DOMContentLoaded", function () {
     fetch(`${url}/aboutintroduction/lang/${langSelected}`)
@@ -535,11 +535,39 @@ document.addEventListener("DOMContentLoaded", function () {
                     document.querySelector(".headline .introduction").textContent = found.headLine || "N/A";
                     document.querySelector(".sub .introduction").textContent = found.subHeadline || "N/A";
                     document.querySelector(".content-info-description .introduction").textContent = found.description || "N/A";
+                    
+                    section_introductionId = found.id;
+                    document.dispatchEvent(new CustomEvent("introductionIDUpdated", { detail: section_introductionId }));
                 }
             }
         })
         .catch(error => console.error("Error fetching service info:", error));
+            //get data in form
+    const editBtn = document.getElementById("editBtn-introduction");
+    if (editBtn) {
+        editBtn.addEventListener("click", function () {
+            fetch(`${url}/section/search?pageId=${page_Id}&lang=${langSelected}`)
+            .then(response => response.json())
+                .then(data => {
+                    if (Array.isArray(data)) {
+                        const found = data.find(item => item.name === "Introduction");
+                        if (found) {
+                            document.getElementById("headlineEditIntro").value = found.headLine || "";
+                            document.getElementById("subheadlineEditIntro").value = found.subHeadline || "";
+                            document.getElementById("descriptionEditIntro").value = found.description || "";
+                        }
+                    }
+                })
+                .catch(error => console.error("Error fetching related new info for form:", error));
+        });
+    }
 });
+
+//Get Id
+document.addEventListener("introductionIDUpdated", (event) => {
+    section_introductionId = event.detail;
+});
+
 //EDIT INFO INTRODUCTION
 async function submitFormIntroEdit() {
     const headline = document.getElementById('headlineEditIntro').value.trim() || '';
@@ -552,7 +580,7 @@ async function submitFormIntroEdit() {
     formData.append("description", description);
 
     try {
-        const response = await fetch(`${url}/section/${section_introduction}`, {
+        const response = await fetch(`${url}/section/${section_introductionId}`, {
             method: 'PUT',
             body: formData
         });
@@ -577,7 +605,7 @@ async function submitFormIntroEdit() {
 }
 
 //////////////////////HISTORY//////////////////////////
-var section_history = 34;
+var section_historyId = null;
 //Get data table
 document.addEventListener("DOMContentLoaded", function () {
     fetch(`${url}/abouthistory/lang/${langSelected}`)
@@ -667,11 +695,39 @@ document.addEventListener("DOMContentLoaded", function () {
                 if (found) {
                     document.querySelector(".headline .history").textContent = found.headLine || "N/A";
                     document.querySelector(".sub .history").textContent = found.subHeadline || "N/A";
+                    
+                    section_historyId = found.id;
+                    document.dispatchEvent(new CustomEvent("historyIDUpdated", { detail: section_historyId }));
                 }
             }
         })
         .catch(error => console.error("Error fetching service info:", error));
+    //get data in form
+    const editBtn = document.getElementById("editBtn-history");
+    if (editBtn) {
+        editBtn.addEventListener("click", function () {
+            fetch(`${url}/section/search?pageId=${page_Id}&lang=${langSelected}`)
+            .then(response => response.json())
+                .then(data => {
+                    if (Array.isArray(data)) {
+                        const found = data.find(item => item.name === "History");
+                        if (found) {
+                            // get data in form when press button
+                            document.getElementById("headlineEditHistory").value = found.headLine || "";
+                            document.getElementById("descriptionEditHistory").value = found.subHeadline || "";
+                        }
+                    }
+                })
+                .catch(error => console.error("Error fetching related new info for form:", error));
+        });
+    }
 });
+
+//Get Id
+document.addEventListener("historyIDUpdated", (event) => {
+    section_historyId = event.detail;
+});
+
 //EDIT INFO HISTORY
 async function submitFormEditHistory() {
     const headline = document.getElementById('headlineEditHistory').value.trim() || '';
@@ -682,7 +738,7 @@ async function submitFormEditHistory() {
     formData.append("subheadline", description);
 
     try {
-        const response = await fetch(`${url}/section/${section_history}`, {
+        const response = await fetch(`${url}/section/${section_historyId}`, {
             method: 'PUT',
             body: formData
         });
@@ -706,7 +762,7 @@ async function submitFormEditHistory() {
     }
 }
 //////////////////////Awards & Recognition//////////////////////////
-var section_award = 14;
+var section_awardId = null;
 //Get table
 document.addEventListener("DOMContentLoaded", function () {
     fetch(`${url}/aboutawardlist`)
@@ -757,12 +813,40 @@ document.addEventListener("DOMContentLoaded", function () {
                     document.querySelector(".headline .award").textContent = found.headLine || "N/A";
                     document.querySelector(".sub .award").textContent = found.subHeadline || "N/A";
                     document.querySelector(".content-info-description .award").textContent = found.description || "N/A";
-
+                    
+                    section_awardId = found.id;
+                    document.dispatchEvent(new CustomEvent("awardIDUpdated", { detail: section_awardId }));
                 }
             }
         })
         .catch(error => console.error("Error fetching service info:", error));
+    //get data in form
+    const editBtn = document.getElementById("editBtn-award");
+    if (editBtn) {
+        editBtn.addEventListener("click", function () {
+            fetch(`${url}/section/search?pageId=${page_Id}&lang=${langSelected}`)
+            .then(response => response.json())
+                .then(data => {
+                    if (Array.isArray(data)) {
+                        const found = data.find(item => item.name === "Awards & Recognition");
+                        if (found) {
+                            // get data in form when press button
+                            document.getElementById("headlineEditAward").value = found.headLine || "";
+                            document.getElementById("subheadlineEditAward").value = found.subHeadline || "";
+                            document.getElementById("descriptionEditAward").value = found.description || "";
+                        }
+                    }
+                })
+                .catch(error => console.error("Error fetching related new info for form:", error));
+        });
+    }
 });
+
+//Get Id
+document.addEventListener("awardIDUpdated", (event) => {
+    section_awardId = event.detail;
+});
+
 //EDIT AWARD
 async function submitFormEditAward() {
     const headline = document.getElementById('headlineEditAward').value.trim() || '';
@@ -776,7 +860,7 @@ async function submitFormEditAward() {
 
 
     try {
-        const response = await fetch(`${url}/section/${section_award}`, {
+        const response = await fetch(`${url}/section/${section_awardId}`, {
             method: 'PUT',
             body: formData
         });
@@ -800,7 +884,7 @@ async function submitFormEditAward() {
     }
 }
 //////////////////////CTA BANNER//////////////////////////
-var section_CTABanner = 43;
+var section_CTABannerId = null;
 //Get infomartion
 document.addEventListener("DOMContentLoaded", function () {
     fetch(`${url}/section/search?pageId=${page_Id}&lang=${langSelected}`)
@@ -812,12 +896,40 @@ document.addEventListener("DOMContentLoaded", function () {
                     document.querySelector(".headline .ctabanner").textContent = found.headLine || "N/A";
                     document.querySelector(".sub .ctabanner").textContent = found.subHeadline || "N/A";
                     document.querySelector(".content-info-description .ctabanner").textContent = found.description || "N/A";
-
+                    
+                    section_CTABannerId = found.id;
+                    document.dispatchEvent(new CustomEvent("CtaBannerIDUpdated", { detail: section_CTABannerId }));
                 }
             }
         })
         .catch(error => console.error("Error fetching service info:", error));
+    //get data in form
+    const editBtn = document.getElementById("editBtn-ctaBanner");
+    if (editBtn) {
+        editBtn.addEventListener("click", function () {
+            fetch(`${url}/section/search?pageId=${page_Id}&lang=${langSelected}`)
+            .then(response => response.json())
+                .then(data => {
+                    if (Array.isArray(data)) {
+                        const found = data.find(item => item.name === "CTA Banner");
+                        if (found) {
+                            // get data in form when press button
+                            document.getElementById("headlineEditCTA").value = found.headLine || "";
+                            document.getElementById("subheadlineEditCTA").value = found.subHeadline || "";
+                            document.getElementById("descriptionEditCTA").value = found.description || "";
+                        }
+                    }
+                })
+                .catch(error => console.error("Error fetching related new info for form:", error));
+        });
+    }
 });
+
+//Get Id
+document.addEventListener("CtaBannerIDUpdated", (event) => {
+    section_CTABannerId = event.detail;
+});
+
 //EDIT CTA BANNER
 async function submitFormCTA() {
     const headline = document.getElementById('headlineEditCTA').value.trim() || '';
@@ -834,7 +946,7 @@ async function submitFormCTA() {
     }
 
     try {
-        const response = await fetch(`${url}/section/${section_CTABanner}`, {
+        const response = await fetch(`${url}/section/${section_CTABannerId}`, {
             method: 'PUT',
             body: formData
         });
@@ -859,10 +971,10 @@ async function submitFormCTA() {
 }
 
 //////////////////////LIVI LIFE//////////////////////////
-var section_liviLife = 35;
+var section_liviLifeId = null;
 //get
 document.addEventListener("DOMContentLoaded", function () {
-    fetch(`${url}/aboutlivilife/lang/${langSelected}`)
+    fetch(`${url}/aboutlivilife`)
         .then(response => response.json()) // Chuyển dữ liệu API thành JSON
         .then(data => {
             const tableBody = document.getElementById("life-list");
@@ -952,12 +1064,39 @@ document.addEventListener("DOMContentLoaded", function () {
                 if (found) {
                     document.querySelector(".headline .livi").textContent = found.headLine || "N/A";
                     document.querySelector(".sub .livi").textContent = found.subHeadline || "N/A";
-
+                    
+                    section_liviLifeId = found.id;
+                    document.dispatchEvent(new CustomEvent("liviLifeIDUpdated", { detail: section_liviLifeId }));
                 }
             }
         })
         .catch(error => console.error("Error fetching service info:", error));
+    //get data in form
+    const editBtn = document.getElementById("editBtn-liviLife");
+    if (editBtn) {
+        editBtn.addEventListener("click", function () {
+            fetch(`${url}/section/search?pageId=${page_Id}&lang=${langSelected}`)
+            .then(response => response.json())
+                .then(data => {
+                    if (Array.isArray(data)) {
+                        const found = data.find(item => item.name === "Livi Life");
+                        if (found) {
+                            // get data in form when press button
+                            document.getElementById("headlineEditLivi").value = found.headLine || "";
+                            document.getElementById("subheadlineEditLivi").value = found.subHeadline || "";
+                        }
+                    }
+                })
+                .catch(error => console.error("Error fetching related new info for form:", error));
+        });
+    }
 });
+
+//Get Id
+document.addEventListener("liviLifeIDUpdated", (event) => {
+    section_liviLifeId = event.detail;
+});
+
 //EDIT LIVI LIFE
 async function submitFormEditLiviLife() {
     const headline = document.getElementById('headlineEditLivi').value.trim() || '';
@@ -970,7 +1109,7 @@ async function submitFormEditLiviLife() {
 
 
     try {
-        const response = await fetch(`${url}/section/${section_liviLife}`, {
+        const response = await fetch(`${url}/section/${section_liviLifeId}`, {
             method: 'PUT',
             body: formData
         });

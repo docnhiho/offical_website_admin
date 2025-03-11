@@ -141,7 +141,7 @@ var langSelected = $('#pageSetting').data('lang');
 })($);
 var section_Cta = 44;
 //Get infomartion
-let CtaID = null; 
+var CtaID = null; 
 document.addEventListener("DOMContentLoaded", function () {
     
     fetch(`${url}/section/search?pageId=5&lang=${langSelected}`)
@@ -156,17 +156,16 @@ document.addEventListener("DOMContentLoaded", function () {
                    
                     CtaID = found.id;
                     document.dispatchEvent(new CustomEvent("CtaIDUpdated", { detail: CtaID }));
-
                 }
             }
         })
         .catch(error => console.error("Error fetching service info:", error));
 });
 
+//Get Id
 document.addEventListener("CtaIDUpdated", (event) => {
     CtaID = event.detail;
 });
-
 //EDIT CTA BANNER
 async function submitForm() {
     console.log(CtaID)

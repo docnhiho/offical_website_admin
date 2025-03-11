@@ -155,7 +155,7 @@ let langSelected = $('#pageSetting').data('lang');
         })
         this.loadTechnology = function () {
             this.ajaxUtil.reset()
-                .setUrl(`${url}/techlisting`)
+                .setUrl(`${url}/techlisting/lang/${langSelected}`)
                 .setMethod('get')
                 .setContentType('application/json')
                 .setError(function () {
@@ -232,7 +232,7 @@ let langSelected = $('#pageSetting').data('lang');
         })
         this.loadService = function () {
             this.ajaxUtil.reset()
-                .setUrl(`${url}/servicelisting`)
+                .setUrl(`${url}/servicelisting/lang/${langSelected}`)
                 .setMethod('get')
                 .setContentType('application/json')
                 .setError(function () {
@@ -404,7 +404,7 @@ let langSelected = $('#pageSetting').data('lang');
         })
         this.loadMeida = function () {
             this.ajaxUtil.reset()
-                .setUrl(`${url}/medialist`)
+                .setUrl(`${url}/medialist/lang/${langSelected}`)
                 .setMethod('get')
                 .setContentType('application/json')
                 .setError(function () {
@@ -577,6 +577,7 @@ async function submitFormBanner() {
 
 //////////////// TECHNOLOGY ///////////////////////
 var section_technology = 1;
+var section_technologyId = null;
 //Get infomartion
 document.addEventListener("DOMContentLoaded", function () {
     fetch(`${url}/section/search?pageId=${page_Id}&lang=${langSelected}`)
@@ -588,6 +589,9 @@ document.addEventListener("DOMContentLoaded", function () {
                     document.querySelector(".headline .technology").textContent = found.headLine || "N/A";
                     document.querySelector(".sub .technology").textContent = found.subHeadline || "N/A";
                     document.querySelector(".content-info-description .technology").textContent = found.description || "N/A";
+                    
+                    section_technologyId = found.id;
+                    document.dispatchEvent(new CustomEvent("technologyIDUpdated", { detail: section_technologyId }));
                 }
             }
         })
@@ -597,13 +601,12 @@ document.addEventListener("DOMContentLoaded", function () {
     const editBtn = document.getElementById("edit-tech");
     if (editBtn) {
         editBtn.addEventListener("click", function () {
-            fetch(`${url}/section`)
-                .then(response => response.json())
+            fetch(`${url}/section/search?pageId=${page_Id}&lang=${langSelected}`)
+            .then(response => response.json())
                 .then(data => {
                     if (Array.isArray(data)) {
-                        const found = data.find(item => item.id === section_technology);
+                        const found = data.find(item => item.name == "Technology");
                         if (found) {
-                            // Đổ dữ liệu vào form khi nhấn nút
                             document.getElementById("headlineEditTech").value = found.headLine || "";
                             document.getElementById("subheadlineEditTech").value = found.subHeadline || "";
                             document.getElementById("descriptionEditTech").value = found.description || "";
@@ -614,6 +617,11 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 });
+//Get id
+document.addEventListener("technologyIDUpdated", (event) => {
+    section_technologyId = event.detail;
+});
+
 //Edit information
 async function submitFormEditTech() {
     const headline = document.getElementById('headlineEditTech').value.trim() || '';
@@ -628,7 +636,7 @@ async function submitFormEditTech() {
     //     formData.append("icon_display", icon_display.files[0]); 
     // }
     try {
-        const response = await fetch(`${url}/section/${section_technology}`, {
+        const response = await fetch(`${url}/section/${section_technologyId}`, {
             method: 'PUT',
             body: formData
         });
@@ -692,6 +700,7 @@ function deleteTech(id) {
 
 //////////////// SERVICE ///////////////////////
 var section_service = 4;
+var section_serviceId = null;
 //Get infomartion
 document.addEventListener("DOMContentLoaded", function () {
     fetch(`${url}/section/search?pageId=${page_Id}&lang=${langSelected}`)
@@ -702,6 +711,8 @@ document.addEventListener("DOMContentLoaded", function () {
                 if (found) {
                     document.querySelector(".headline .service").textContent = found.headLine || "N/A";
                     document.querySelector(".sub .service").textContent = found.subHeadline || "N/A";
+                    section_serviceId = found.id;
+                    document.dispatchEvent(new CustomEvent("ServiceIDUpdated", { detail: section_serviceId }));
                 }
             }
         })
@@ -711,11 +722,11 @@ document.addEventListener("DOMContentLoaded", function () {
     const editBtn = document.getElementById("editBtn-service");
     if (editBtn) {
         editBtn.addEventListener("click", function () {
-            fetch(`${url}/section`)
-                .then(response => response.json())
+            fetch(`${url}/section/search?pageId=${page_Id}&lang=${langSelected}`)
+            .then(response => response.json())
                 .then(data => {
                     if (Array.isArray(data)) {
-                        const found = data.find(item => item.id === section_service);
+                        const found = data.find(item => item.name === "Service");
                         if (found) {
                             // Đổ dữ liệu vào form khi nhấn nút
                             document.getElementById("headlineEditSerivce").value = found.headLine || "";
@@ -727,6 +738,12 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 });
+
+//Get Id
+document.addEventListener("ServiceIDUpdated", (event) => {
+    section_serviceId = event.detail;
+});
+
 //Edit information
 async function submitFormEditService() {
     const headline = document.getElementById('headlineEditSerivce').value.trim() || '';
@@ -739,7 +756,7 @@ async function submitFormEditService() {
     //     formData.append("icon_display", icon_display.files[0]); 
     // }
     try {
-        const response = await fetch(`${url}/section/${section_service}`, {
+        const response = await fetch(`${url}/section/${section_serviceId}`, {
             method: 'PUT',
             body: formData
         });
@@ -803,6 +820,7 @@ function deleteService(id) {
 
 //////////////// CLIENT ///////////////////////
 var section_client = 5;
+var section_clientId = null;
 //Get infomartion
 document.addEventListener("DOMContentLoaded", function () {
     fetch(`${url}/section/search?pageId=${page_Id}&lang=${langSelected}`)
@@ -813,7 +831,9 @@ document.addEventListener("DOMContentLoaded", function () {
                 if (found) {
                     document.querySelector(".headline .client").textContent = found.headLine || "N/A";
                     document.querySelector(".sub .client").textContent = found.subHeadline || "N/A";
-                    // document.querySelector(".content-info-description .technology").textContent = found.description || "N/A";
+                    
+                    section_clientId = found.id;
+                    document.dispatchEvent(new CustomEvent("ClientIDUpdated", { detail: section_clientId }));
                 }
             }
         })
@@ -822,11 +842,11 @@ document.addEventListener("DOMContentLoaded", function () {
     const editBtn = document.getElementById("editBtn-client");
     if (editBtn) {
         editBtn.addEventListener("click", function () {
-            fetch(`${url}/section`)
-                .then(response => response.json())
+            fetch(`${url}/section/search?pageId=${page_Id}&lang=${langSelected}`)
+            .then(response => response.json())
                 .then(data => {
                     if (Array.isArray(data)) {
-                        const found = data.find(item => item.id === section_client);
+                        const found = data.find(item => item.name === "Clients");
                         if (found) {
                             // Đổ dữ liệu vào form khi nhấn nút
                             document.getElementById("headlineEditClient").value = found.headLine || "";
@@ -838,6 +858,12 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 });
+
+//Get Id
+document.addEventListener("ClientIDUpdated", (event) => {
+    section_clientId = event.detail;
+});
+
 //Edit information
 async function submitFormEditClient() {
     const headline = document.getElementById('headlineEditClient').value.trim() || '';
@@ -850,7 +876,7 @@ async function submitFormEditClient() {
     //     formData.append("icon_display", icon_display.files[0]); 
     // }
     try {
-        const response = await fetch(`${url}/section/${section_client}`, {
+        const response = await fetch(`${url}/section/${section_clientId}`, {
             method: 'PUT',
             body: formData
         });
@@ -917,6 +943,7 @@ function deleteClient(id) {
 
 //////////////// ABOUT LIVI ///////////////////////
 var section_aboutLivi = 6;
+var section_aboutLiviId = null;
 //Get infomartion
 document.addEventListener("DOMContentLoaded", function () {
     fetch(`${url}/section/search?pageId=${page_Id}&lang=${langSelected}`)
@@ -929,6 +956,8 @@ document.addEventListener("DOMContentLoaded", function () {
                     document.querySelector(".sub .aboutLivi").textContent = found.subHeadline || "N/A";
                     document.querySelector(".content-info-description .aboutLivi").textContent = found.description || "N/A";
 
+                    section_aboutLiviId = found.id;
+                    document.dispatchEvent(new CustomEvent("abouLiviIDUpdated", { detail: section_aboutLiviId }));
                 }
             }
         })
@@ -937,13 +966,12 @@ document.addEventListener("DOMContentLoaded", function () {
     const editBtn = document.getElementById("editBtn-aboutLivi");
     if (editBtn) {
         editBtn.addEventListener("click", function () {
-            fetch(`${url}/section`)
-                .then(response => response.json())
+            fetch(`${url}/section/search?pageId=${page_Id}&lang=${langSelected}`)
+            .then(response => response.json())
                 .then(data => {
                     if (Array.isArray(data)) {
-                        const found = data.find(item => item.id === section_aboutLivi);
+                        const found = data.find(item => item.name === "About Livi");
                         if (found) {
-                            // Đổ dữ liệu vào form khi nhấn nút
                             document.getElementById("headlineAboutLivi").value = found.headLine || "";
                             document.getElementById("subheadlineAboutLivi").value = found.subHeadline || "";
                             document.getElementById("descriptionAboutLivi").value = found.description || "";
@@ -957,6 +985,12 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 });
+
+//Get Id
+document.addEventListener("abouLiviIDUpdated", (event) => {
+    section_aboutLiviId = event.detail;
+});
+
 //Edit information
 async function submitFormEditAboutLivi() {
     const headline = document.getElementById('headlineAboutLivi').value.trim() || '';
@@ -977,7 +1011,7 @@ async function submitFormEditAboutLivi() {
         formData.append("Cover_Banner", image.files[0]);
     }
     try {
-        const response = await fetch(`${url}/section/${section_aboutLivi}`, {
+        const response = await fetch(`${url}/section/${section_aboutLiviId}`, {
             method: 'PUT',
             body: formData
         });
@@ -1050,7 +1084,7 @@ async function submitFormAddAbout() {
     formData.append("subheadline", subheadline);
     formData.append("ButtonLink", "");
     formData.append("Link", "");
-    formData.append("Lang", "");
+    formData.append("Lang", langSelected);
 
 
 
@@ -1086,7 +1120,7 @@ async function submitFormAddAbout() {
 
 
 //////////////// CTA BANNER ///////////////////////
-var section_cta = 7;
+var section_ctaId = null;
 //Get infomartion
 document.addEventListener("DOMContentLoaded", function () {
     fetch(`${url}/section/search?pageId=${page_Id}&lang=${langSelected}`)
@@ -1098,7 +1132,9 @@ document.addEventListener("DOMContentLoaded", function () {
                     document.querySelector(".headline .cta").textContent = found.headLine || "N/A";
                     document.querySelector(".sub .cta").textContent = found.subHeadline || "N/A";
                     document.querySelector(".content-info-description .cta").textContent = found.description || "N/A";
-
+                    
+                    section_ctaId = found.id;
+                    document.dispatchEvent(new CustomEvent("CtaBannerIDUpdated", { detail: section_ctaId }));
                 }
             }
         })
@@ -1107,11 +1143,11 @@ document.addEventListener("DOMContentLoaded", function () {
     const editBtn = document.getElementById("editBtn-cta");
     if (editBtn) {
         editBtn.addEventListener("click", function () {
-            fetch(`${url}/section`)
-                .then(response => response.json())
+            fetch(`${url}/section/search?pageId=${page_Id}&lang=${langSelected}`)
+            .then(response => response.json())
                 .then(data => {
                     if (Array.isArray(data)) {
-                        const found = data.find(item => item.id === section_cta);
+                        const found = data.find(item => item.name === "CTA Banner");
                         if (found) {
                             // get data in form when press button
                             document.getElementById("headlineEditCta").value = found.headLine || "";
@@ -1126,6 +1162,12 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 });
+
+//Get Id
+document.addEventListener("CtaBannerIDUpdated", (event) => {
+    section_ctaId = event.detail;
+});
+
 //Edit information
 async function submitFormEditCta() {
     const headline = document.getElementById('headlineEditCta').value.trim() || '';
@@ -1142,7 +1184,7 @@ async function submitFormEditCta() {
         formData.append("Cover_Banner", image.files[0]);
     }
     try {
-        const response = await fetch(`${url}/section/${section_cta}`, {
+        const response = await fetch(`${url}/section/${section_ctaId}`, {
             method: 'PUT',
             body: formData
         });
@@ -1170,7 +1212,7 @@ async function submitFormEditCta() {
 
 
 //////////////// RELATED NEW ///////////////////////
-var section_new = 8;
+var section_newId = null;
 //Get infomartion
 document.addEventListener("DOMContentLoaded", function () {
     fetch(`${url}/section/search?pageId=${page_Id}&lang=${langSelected}`)
@@ -1181,6 +1223,9 @@ document.addEventListener("DOMContentLoaded", function () {
                 if (found) {
                     document.querySelector(".headline .relatednew").textContent = found.headLine || "N/A";
                     document.querySelector(".sub .relatednew").textContent = found.subHeadline || "N/A";
+                    section_newId = found.id;
+                    document.dispatchEvent(new CustomEvent("newsIDUpdated", { detail: section_newId }));        
+
                 }
             }
         })
@@ -1189,17 +1234,15 @@ document.addEventListener("DOMContentLoaded", function () {
     const editBtn = document.getElementById("editBtn-relatedNew");
     if (editBtn) {
         editBtn.addEventListener("click", function () {
-            fetch(`${url}/section`)
-                .then(response => response.json())
+            fetch(`${url}/section/search?pageId=${page_Id}&lang=${langSelected}`)
+            .then(response => response.json())
                 .then(data => {
                     if (Array.isArray(data)) {
-                        const found = data.find(item => item.id === section_new);
+                        const found = data.find(item => item.name === "Related News");
                         if (found) {
                             // get data in form when press button
                             document.getElementById("headlineEditNew").value = found.headLine || "";
                             document.getElementById("subheadlineEditNew").value = found.subHeadline || "";
-
-
                         }
                     }
                 })
@@ -1207,6 +1250,12 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 });
+
+//Get Id
+document.addEventListener("newsIDUpdated", (event) => {
+    section_newId = event.detail;
+});
+
 //Edit information
 async function submitFormEditNew() {
     const headline = document.getElementById('headlineEditNew').value.trim() || '';
@@ -1219,7 +1268,7 @@ async function submitFormEditNew() {
     //     formData.append("icon_display", icon_display.files[0]); 
     // }
     try {
-        const response = await fetch(`${url}/section/${section_new}`, {
+        const response = await fetch(`${url}/section/${section_newId}`, {
             method: 'PUT',
             body: formData
         });
