@@ -74,6 +74,8 @@ abstract class ViewAdmin extends View
             'year'                => (new TimeUtil())->setTime(time())->toString('[nam]'),
             'data.css'         => $cssString,
             'data.js_body_end' => $jsBodyEnd,
+            'lang'                  => $this->lang
+
         ]);
     }
 

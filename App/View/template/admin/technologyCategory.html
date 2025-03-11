@@ -8,16 +8,17 @@
         <div class="admin-dashboard-main ">
             <p class="ttile">CATEGORY TYPE SETTINGS</p>
             <div class="admin-content-main ">
-            
+
                 <table style="width: 100%">
                     <thead>
                         <tr>
                             <th style="width: 10%">No.</th>
-                            <th style="width: 16%">Name</th>
-                            <th style="width: 16%">Note</th>
-                            <th style="width: 16%">Number of items</th>
-                            <th style="width: 16%">Create by</th>
-                            <th style="width: 16%">Create date</th>
+                            <th style="width: 13%">Name</th>
+                            <th style="width: 13%">Note</th>
+                            <th style="width: 13%">Number of items</th>
+                            <th style="width: 13%">Create by</th>
+                            <th style="width: 13%">Create date</th>
+                            <th style="width: 13%">Language</th>
                             <th style="width: 10%"></th>
                         </tr>
                     </thead>
@@ -43,7 +44,9 @@
             <div class="popup-content">
                 <div class="popup-content-sidebar">
                     <b>Category type settings</b>
-                    <p class="text">Manage and configure category types by entering a name and an optional note. These details help organize and classify solution / service content effectively, ensuring better structure and clarity.</p>
+                    <p class="text">Manage and configure category types by entering a name and an optional note. These
+                        details help organize and classify solution / service content effectively, ensuring better
+                        structure and clarity.</p>
                 </div>
                 <div class="popup-content-form">
                     <form id="techForm" onsubmit="return false;">
@@ -53,10 +56,17 @@
                         </div>
                         <div class="popup-content-form-field">
                             <label class="require" for="link">Note</label>
-                            <!-- <input type="text" name="note" id="note" placeholder="Enter description "> -->
                             <textarea type="text" name="note" id="note" placeholder="Enter description "></textarea>
                         </div>
-                   
+                        <!-- <div class="popup-content-form-field">
+                            <label class="require" for="link">Note</label>
+                            <select name="lang" id="lang">
+                                <option value="en">English</option>
+                                <option value="vi">Vietnam</option>
+                                <option value="ko">Korea</option>
+                            </select>
+                        </div> -->
+
                         <div class="popup-content-form-field">
                             <button type="button" class="btn-save" onclick="submitForm()">Save</button>
                         </div>

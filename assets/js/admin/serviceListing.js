@@ -1,3 +1,5 @@
+var url = "http://localhost:8080";
+var langSelected = $('#pageSetting').data('lang');
 (function ($) {
     var dashboard = function () {
         var self = this;
@@ -136,7 +138,7 @@
         })
         this.loadCategory = function () {
             this.ajaxUtil.reset()
-                .setUrl(`${url}/servicecategory`)
+                .setUrl(`${url}/servicecategory/lang/${langSelected}`)
                 .setMethod('get')
                 .setContentType('application/json')
                 .setError(function () {
@@ -167,41 +169,12 @@
 })($);
 
 
-var url = "http://localhost:8080";
 var section_id = 23;
-
-//Get data
-
-
-// document.addEventListener("DOMContentLoaded", function () {
-//     fetch(`${url}/servicelisting`)
-//         .then(response => response.json()) // Chuyển dữ liệu API thành JSON
-//         .then(data => {
-//             const service = data.filter(item => item?.id === serviceNameId);
-
-//             if (service) {
-//                 // Lấy phần tử category, name, thumbnail, menu
-//                 const categoryElement = document.querySelector(".headline .content-text");
-//                 const nameElement = document.querySelector(".sub .content-text");
-//                 const thumbnailElement = document.querySelectorAll(".content-info-description .content-text")[0];
-//                 const menuElement = document.querySelectorAll(".content-info-description .content-text")[1];
-
-//                 // Cập nhật nội dung
-//                 categoryElement.textContent = service.serviceCategory?.name || "N/A";
-//                 nameElement.textContent = service.name || "N/A";
-//                 thumbnailElement.textContent = serviceName + "-thumbnail.png";
-//                 menuElement.textContent = service.menu || "N/A";
-//             } else {
-//                 console.error("Không tìm thấy serviceListing có id = 1");
-//             }
-//         })
-//         .catch(error => console.error("Lỗi khi gọi API serviceListing:", error));
-// });
 
 
 //get data
 document.addEventListener("DOMContentLoaded", function () {
-    fetch(`${url}/servicelisting`)
+    fetch(`${url}/servicelisting/lang/${langSelected}`)
         .then(response => response.json()) // Chuyển dữ liệu API thành JSON
         .then(data => {
             const tableBody = document.getElementById("tech-list");
@@ -282,12 +255,11 @@ async function submitForm() {
     const link = "solutionService";
 
     const ServiceCategory_ID = document.getElementById('category').value;
-    const lang = "en";
 
     const formData = new FormData();
     formData.append("name", name);
     formData.append("description", menu);
-    formData.append("lang", lang);
+    formData.append("lang", langSelected);
     formData.append("ServiceCategory_ID", ServiceCategory_ID);
     formData.append("createBy", createBy);
     formData.append("createDate", createDate);

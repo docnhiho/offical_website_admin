@@ -1,3 +1,5 @@
+var url = "http://localhost:8080";
+var langSelected = $('#pageSetting').data('lang');
 (function ($) {
     var dashboard = function () {
         var self = this;
@@ -136,11 +138,10 @@
         new dashboard();
     });
 })($);
-var url = "http://localhost:8080";
 
 //Get data table
 document.addEventListener("DOMContentLoaded", function () {
-    fetch(`${url}/mediatype`)
+    fetch(`${url}/mediatype/lang/${langSelected}`)
         .then(response => response.json())
         .then(data => {
             const tableBody = document.getElementById("client-list");
@@ -189,6 +190,7 @@ async function submitForm() {
         name: name,
         type: brandType,
         note: note,
+        lang: langSelected
 
     };
 

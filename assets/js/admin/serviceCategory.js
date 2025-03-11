@@ -1,3 +1,5 @@
+var url = "http://localhost:8080";
+var langSelected = $('#pageSetting').data('lang');
 (function ($) {
     var dashboard = function () {
         var self = this;
@@ -147,25 +149,20 @@
 })($);
 
 
-var url = "http://localhost:8080";
 var section_id = 23;
 //get data
 document.addEventListener("DOMContentLoaded", function () {
-    fetch(`${url}/servicecategory`)
-        .then(response => response.json()) // Chuyển dữ liệu API thành JSON
+    fetch(`${url}/servicecategory/lang/${langSelected}`)
+        .then(response => response.json()) 
         .then(data => {
             const tableBody = document.getElementById("tech-category");
-            tableBody.innerHTML = ""; // Xóa nội dung cũ
+            tableBody.innerHTML = ""; 
 
             data.forEach((tech, index) => {
                 const row = document.createElement("tr");
                 row.innerHTML = `
                     <td>${index + 1}.</td>
-                    <td>
-                         <a href="admin/service" data-name =${tech.name} data-id=${tech.id} onclick="saveServiceName(event)">
-                            ${tech.name}
-                         </a>
-                    </td>
+                    <td>${tech.name}</td>
                     <td>${tech.note}</td>
                     <td> - </td>
                     <td>${tech.createBy}</td>
@@ -232,8 +229,9 @@ async function submitForm() {
     const data = {
         name: name,
         note: note,
-        createBy: "Chi Pham",
+        createBy: "Dr. James",
         createDate: createDate,
+        lang : langSelected
     };
 
     try {

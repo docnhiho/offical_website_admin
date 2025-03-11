@@ -1,3 +1,7 @@
+.hide {
+  display: none;
+}
+
 body {
   font-family: "Chivo", sans-serif !important;
   font-size: var(--Body-Size, 16px);
@@ -18,6 +22,58 @@ body {
 .admin-header-main .logo {
   height: 40px;
   width: 166px;
+}
+.admin-header-main .header-lang {
+  width: 48%;
+  text-align: center;
+  margin-right: 1%;
+}
+.admin-header-main .header-lang .translate-icon {
+  cursor: pointer;
+  user-select: none;
+}
+.admin-header-main .header-lang .lang-area {
+  position: absolute;
+  width: max-content;
+  text-align: left;
+  left: 0;
+  bottom: 100%;
+  padding: 24px;
+  margin-top: 1px;
+  background: #fff;
+  border-radius: 15px;
+  border: 1px solid #ccc;
+  z-index: 999;
+}
+.admin-header-main .header-lang .lang-area .lang-item {
+  display: block;
+  padding: 16px;
+}
+.admin-header-main .header-lang .lang-area .lang-item img {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 5px;
+  width: 30px;
+  height: 30px;
+}
+.admin-header-main .header-lang .lang-area .lang-item .lang-item-text {
+  display: inline-block;
+  vertical-align: middle;
+}
+.admin-header-main .header-lang .lang-area .lang-item.active {
+  background: #f5f5f5;
+  border-radius: 16px;
+}
+@media only screen and (min-width: 768px) {
+  .admin-header-main .header-lang {
+    margin-right: 0;
+  }
+  .admin-header-main .header-lang .lang-area {
+    right: -200px;
+    left: auto;
+    top: 100%;
+    bottom: auto;
+  }
 }
 .admin-header-main .right-cta {
   display: flex;

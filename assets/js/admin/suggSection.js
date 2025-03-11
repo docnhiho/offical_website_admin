@@ -1,4 +1,5 @@
 var url = "http://localhost:8080";
+var langSelected = $('#pageSetting').data('lang');
 
 (function ($) {
     var dashboard = function () {
@@ -143,7 +144,7 @@ var url = "http://localhost:8080";
         })
         this.loadMeidaList = function () {
             this.ajaxUtil.reset()
-                .setUrl(`${url}/medialist`)
+                .setUrl(`${url}/medialist/lang/${langSelected}`)
                 .setMethod('get')
                 .setContentType('application/json')
                 .setError(function () {
@@ -215,7 +216,7 @@ var url = "http://localhost:8080";
         })
         this.loadMediaVideo = function () {
             this.ajaxUtil.reset()
-                .setUrl(`${url}/medialist`)
+                .setUrl(`${url}/medialist/lang/${langSelected}`)
                 .setMethod('get')
                 .setContentType('application/json')
                 .setError(function () {
@@ -285,7 +286,7 @@ var url = "http://localhost:8080";
         })
         this.loadHotSearch = function () {
             this.ajaxUtil.reset()
-                .setUrl(`${url}/medialist`)
+                .setUrl(`${url}/medialist/lang/${langSelected}`)
                 .setMethod('get')
                 .setContentType('application/json')
                 .setError(function () {
@@ -355,7 +356,7 @@ var url = "http://localhost:8080";
         })
         this.loadDropdown = function () {
             this.ajaxUtil.reset()
-                .setUrl(`${url}/medialist`)
+                .setUrl(`${url}/medialist/lang/${langSelected}`)
                 .setMethod('get')
                 .setContentType('application/json')
                 .setError(function () {
@@ -432,7 +433,7 @@ var url = "http://localhost:8080";
 ///////GET API SUGGESTED BLOG///////////////
 //Get 
 document.addEventListener("DOMContentLoaded", function () {
-    fetch(`${url}/medialist`)
+    fetch(`${url}/medialist/lang/${langSelected}`)
         .then(response => response.json())
         .then(data => {
             const tableBody = document.getElementById("suggBlog-list");
@@ -496,7 +497,7 @@ async function deleteSuggBlog(id) {
 var section_technology = 1;
 //Get infomartion
 document.addEventListener("DOMContentLoaded", function () {
-    fetch(`${url}/medialist`)
+    fetch(`${url}/medialist/lang/${langSelected}`)
         .then(response => response.json())
         .then(data => {
             const tableBody = document.getElementById("suggVideo-list");
@@ -558,7 +559,7 @@ async function deleteSuggVideo(id) {
 //////////////// GET API HOT SEARCH ///////////////////////
 //Get infomartion
 document.addEventListener("DOMContentLoaded", function () {
-    fetch(`${url}/medialist`)
+    fetch(`${url}/medialist/lang/${langSelected}`)
         .then(response => response.json())
         .then(data => {
             const tableBody = document.getElementById("hotSearch-list");
@@ -620,7 +621,7 @@ async function deleteHotSearch(id) {
 //////////////// GET API DROPDOWN ///////////////////////
 //Get infomartion
 document.addEventListener("DOMContentLoaded", function () {
-    fetch(`${url}/medialist`)
+    fetch(`${url}/medialist/lang/${langSelected}`)
         .then(response => response.json())
         .then(data => {
             const tableBody = document.getElementById("dropDown-list");

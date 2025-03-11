@@ -1,3 +1,6 @@
+var url = "http://localhost:8080";
+var langSelected = $('#pageSetting').data('lang');
+
 (function ($) {
     var dashboard = function () {
         var self = this;
@@ -136,11 +139,10 @@
         new dashboard();
     });
 })($);
-var url = "http://localhost:8080";
 
 //Get data table
 document.addEventListener("DOMContentLoaded", function () {
-    fetch(`${url}/aboutawardrecognition`)
+    fetch(`${url}/aboutawardrecognition/lang/${langSelected}`)
         .then(response => response.json())
         .then(data => {
             const tableBody = document.getElementById("client-list");
@@ -192,7 +194,7 @@ async function submitForm() {
     formData.append("name", name);
     formData.append("description", description);
     formData.append("link", link);
-    formData.append("lang", "");
+    formData.append("lang", langSelected);
 
 
 

@@ -1,3 +1,6 @@
+var url = "http://localhost:8080";
+var langSelected = $('#pageSetting').data('lang');
+
 (function ($) {
     var dashboard = function () {
         var self = this;
@@ -136,19 +139,23 @@
         new dashboard();
     });
 })($);
-var url = "http://localhost:8080";
 var section_Cta = 44;
 //Get infomartion
+let CtaID = null; 
 document.addEventListener("DOMContentLoaded", function () {
-    fetch(`${url}/section`)
+    
+    fetch(`${url}/section/search?pageId=5&lang=${langSelected}`)
         .then(response => response.json())
         .then(data => {
             if (Array.isArray(data)) {
-                const found = data.find(item => item.id === 44);
+                const found = data.find(item => item.id != null);
                 if (found) {
                     document.querySelector(".headline .headline").textContent = found.headLine || "N/A";
                     document.querySelector(".sub .subheadline").textContent = found.subHeadline || "N/A";
                     document.querySelector(".content-info-description .descriptionmenu").textContent = found.description || "N/A";
+                   
+                    CtaID = found.id;
+                    document.dispatchEvent(new CustomEvent("CtaIDUpdated", { detail: CtaID }));
 
                 }
             }
@@ -156,9 +163,14 @@ document.addEventListener("DOMContentLoaded", function () {
         .catch(error => console.error("Error fetching service info:", error));
 });
 
+document.addEventListener("CtaIDUpdated", (event) => {
+    CtaID = event.detail;
+});
+
 //EDIT CTA BANNER
 async function submitForm() {
-    const headline = document.getElementById('headlineCta').value.trim() || '';
+    console.log(CtaID)
+    const headline = document.getElementById('headlineCta').value.trim() ;
     const subheadline = document.getElementById('subheadlineCta').value.trim();
     const description = document.getElementById('descriptionCta').value.trim();
     const image = document.getElementById('imageCover');
@@ -173,7 +185,7 @@ async function submitForm() {
         formData.append("image", image.files[0]);
     }
     try {
-        const response = await fetch(`${url}/section/${section_Cta}`, {
+        const response = await fetch(`${url}/section/${CtaID}`, {
             method: 'PUT',
             body: formData
         });

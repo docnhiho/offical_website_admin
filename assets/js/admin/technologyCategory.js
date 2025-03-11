@@ -1,3 +1,6 @@
+var url = "http://localhost:8080";
+var langSelected = $('#pageSetting').data('lang');
+
 (function ($) {
     var dashboard = function () {
         var self = this;
@@ -134,11 +137,7 @@
             addDialog("EDIT INFORMATION", rendered);
         })
 
-        //ADD BANNER
-        $('.admin-banner-add-content-button').on("click", function () {
-            let rendered = temp.render("add-new-banner", "");
-            addDialog("EDIT BANNER", rendered);
-        })
+
 
     };
     $(document).ready(function () {
@@ -147,27 +146,34 @@
 })($);
 
 
-var url = "http://localhost:8080";
 var section_id = 23;
 //get data
 document.addEventListener("DOMContentLoaded", function () {
-    fetch(`${url}/technologycategory`)
-        .then(response => response.json()) // Chuyển dữ liệu API thành JSON
+    fetch(`${url}/technologycategory/lang/${langSelected}`)
+        .then(response => response.json())
         .then(data => {
             const tableBody = document.getElementById("tech-category");
-            tableBody.innerHTML = ""; // Xóa nội dung cũ
+            tableBody.innerHTML = "";
 
             data.forEach((tech, index) => {
+                const langLabel = {
+                    "vi": "Vietnam",
+                    "ko": "Korea",
+                    "en": "English"
+                };
+
+                const langDisplay = tech.lang in langLabel
+                    ? `<span class="suggestSection">${langLabel[tech.lang]}</span>`
+                    : "";
                 const row = document.createElement("tr");
                 row.innerHTML = `
                     <td>${index + 1}.</td>
-                    <td>
-                            ${tech.name}
-                    </td>
+                    <td> ${tech.name}</td>
                     <td>${tech.note}</td>
                     <td> - </td>
                     <td>${tech.createBy}</td>
                     <td>${tech.createDate}</td>
+                    <td>${langDisplay}</td>
                     <td class="module-action">
                         <img class="table-img" src="../../../../assets/img/system/MoreVertical.png" alt="">
                         <div class="module-content">
@@ -204,7 +210,7 @@ function deleteTech(id) {
             .then(response => {
                 if (response.ok) {
                     alert("Deleted successfully!");
-                    location.reload(); // Reload lại trang để cập nhật bảng
+                    location.reload();
                 } else {
                     alert("Failed to delete.");
                 }
@@ -213,23 +219,24 @@ function deleteTech(id) {
     }
 }
 
-window.onload = function() {
+window.onload = function () {
     const createdDate = document.getElementById('createdDate');
-    const today = new Date().toISOString().split('T')[0];  
+    const today = new Date().toISOString().split('T')[0];
     createdDate.value = today;
 };
 
 // //Add new
 async function submitForm() {
     const name = document.getElementById('name').value;
-    const note = document.getElementById('note').value ;
-    const createDate = new Date().toISOString().split('T')[0];  
+    const note = document.getElementById('note').value;
+    const createDate = new Date().toISOString().split('T')[0];
 
     const data = {
         name: name,
         note: note,
-        createBy: "Chi Pham",
+        createBy: "Dr James",
         createDate: createDate,
+        lang: langSelected,
     };
 
     try {

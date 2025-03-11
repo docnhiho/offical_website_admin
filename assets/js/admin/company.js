@@ -1,3 +1,6 @@
+let langSelected = $('#pageSetting').data('lang');
+var url = "http://localhost:8080";
+
 (function ($) {
     var dashboard = function () {
         var self = this;
@@ -162,14 +165,13 @@
         })
         this.loadAward = function () {
             this.ajaxUtil.reset()
-                .setUrl(`${url}/aboutawardrecognition`)
+                .setUrl(`${url}/aboutawardrecognition/lang/${langSelected}`)
                 .setMethod('get')
                 .setContentType('application/json')
                 .setError(function () {
                     addDialog('An error has occurred!', 'Please try again later.');
                 })
                 .setSuccess(function (result) {
-                    console.log(result)
                     let rendered = temp.render("add-award", "");
                     addDialog("ADD AWARDS & RECOGNITION", rendered);
                     let container = $(".form-container");
@@ -294,7 +296,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 });
 
-var url = "http://localhost:8080";
 var section_id = 32;
 var seo_id = 4;
 
@@ -345,11 +346,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 //////////////// GET API ///////////////////////
-
+var page_Id = 6;
 ///////GET API HERO BANNER
-
 document.addEventListener("DOMContentLoaded", function () {
-    fetch(`${url}/banner`)
+    fetch(`${url}/banner/search?pageId=${page_Id}&lang=${langSelected}`)
         .then(response => response.json()) // Chuyển dữ liệu API thành JSON
         .then(data => {
             const tableBody = document.getElementById("hero-banner-list");
@@ -396,7 +396,6 @@ async function submitFormBanner() {
     const headline = document.getElementById('headLinebanner').value.trim() || '';
     const subHeadline = document.getElementById('subHeadline').value.trim();
     const fileInput = document.getElementById('fileInput');
-    const lang = "en";
     const buttonText = null;
     const Link = null;
 
@@ -404,7 +403,7 @@ async function submitFormBanner() {
     formData.append("headline", headline);
     formData.append("subheadline", subHeadline);
     formData.append("buttonText", buttonText);
-    formData.append("Lang", lang);
+    formData.append("Lang", langSelected);
     formData.append("Link", Link);
 
 
@@ -442,7 +441,7 @@ async function submitFormBanner() {
 var section_introduction = 33;
 //get data
 document.addEventListener("DOMContentLoaded", function () {
-    fetch(`${url}/aboutintroduction`)
+    fetch(`${url}/aboutintroduction/lang/${langSelected}`)
         .then(response => response.json()) // Chuyển dữ liệu API thành JSON
         .then(data => {
             const tableBody = document.getElementById("introduction-list");
@@ -494,7 +493,8 @@ async function submitForm() {
     const requestData = {
         headline: headline,
         description: description,
-        subHeadline: subHeadline
+        subHeadline: subHeadline,
+        lang: langSelected
     };
 
     try {
@@ -526,11 +526,11 @@ async function submitForm() {
 }
 //Get infomartion
 document.addEventListener("DOMContentLoaded", function () {
-    fetch(`${url}/section`)
+    fetch(`${url}/section/search?pageId=${page_Id}&lang=${langSelected}`)
         .then(response => response.json())
         .then(data => {
             if (Array.isArray(data)) {
-                const found = data.find(item => item.id === section_introduction);
+                const found = data.find(item => item.name === "Introduction");
                 if (found) {
                     document.querySelector(".headline .introduction").textContent = found.headLine || "N/A";
                     document.querySelector(".sub .introduction").textContent = found.subHeadline || "N/A";
@@ -580,7 +580,7 @@ async function submitFormIntroEdit() {
 var section_history = 34;
 //Get data table
 document.addEventListener("DOMContentLoaded", function () {
-    fetch(`${url}/abouthistory`)
+    fetch(`${url}/abouthistory/lang/${langSelected}`)
         .then(response => response.json()) // Chuyển dữ liệu API thành JSON
         .then(data => {
             const tableBody = document.getElementById("history-list");
@@ -626,7 +626,8 @@ async function submitFormHistory() {
     const data = {
         year: year,
         month: month,
-        description: descriptionHistory
+        description: descriptionHistory,
+        lang: langSelected
     };
 
     try {
@@ -658,11 +659,11 @@ async function submitFormHistory() {
 }
 //Get infomartion
 document.addEventListener("DOMContentLoaded", function () {
-    fetch(`${url}/section`)
+    fetch(`${url}/section/search?pageId=${page_Id}&lang=${langSelected}`)
         .then(response => response.json())
         .then(data => {
             if (Array.isArray(data)) {
-                const found = data.find(item => item.id === section_history);
+                const found = data.find(item => item.name === "History");
                 if (found) {
                     document.querySelector(".headline .history").textContent = found.headLine || "N/A";
                     document.querySelector(".sub .history").textContent = found.subHeadline || "N/A";
@@ -713,8 +714,8 @@ document.addEventListener("DOMContentLoaded", function () {
         .then(data => {
             const tableBody = document.getElementById("award-list");
             tableBody.innerHTML = "";
-            console.log(data)
-            data.forEach((award, index) => {
+            const filteredData = data.filter(tech => tech.aboutAwardRecognition.lang == langSelected);
+            filteredData.forEach((award, index) => {
                 const row = document.createElement("tr");
                 row.innerHTML = `
                     <td>${index + 1}.</td>
@@ -747,11 +748,11 @@ function deleteAward(id) {
 }
 //Get infomartion
 document.addEventListener("DOMContentLoaded", function () {
-    fetch(`${url}/section`)
+    fetch(`${url}/section/search?pageId=${page_Id}&lang=${langSelected}`)
         .then(response => response.json())
         .then(data => {
             if (Array.isArray(data)) {
-                const found = data.find(item => item.id === section_award);
+                const found = data.find(item => item.name === "Awards & Recognition");
                 if (found) {
                     document.querySelector(".headline .award").textContent = found.headLine || "N/A";
                     document.querySelector(".sub .award").textContent = found.subHeadline || "N/A";
@@ -802,11 +803,11 @@ async function submitFormEditAward() {
 var section_CTABanner = 43;
 //Get infomartion
 document.addEventListener("DOMContentLoaded", function () {
-    fetch(`${url}/section`)
+    fetch(`${url}/section/search?pageId=${page_Id}&lang=${langSelected}`)
         .then(response => response.json())
         .then(data => {
             if (Array.isArray(data)) {
-                const found = data.find(item => item.id === section_CTABanner);
+                const found = data.find(item => item.name === "CTA Banner");
                 if (found) {
                     document.querySelector(".headline .ctabanner").textContent = found.headLine || "N/A";
                     document.querySelector(".sub .ctabanner").textContent = found.subHeadline || "N/A";
@@ -861,7 +862,7 @@ async function submitFormCTA() {
 var section_liviLife = 35;
 //get
 document.addEventListener("DOMContentLoaded", function () {
-    fetch(`${url}/aboutlivilife`)
+    fetch(`${url}/aboutlivilife/lang/${langSelected}`)
         .then(response => response.json()) // Chuyển dữ liệu API thành JSON
         .then(data => {
             const tableBody = document.getElementById("life-list");
@@ -904,13 +905,12 @@ async function submitFormLiviLife() {
     const description = document.getElementById('descriptionLiviLife').value.trim();
     const fileInput = document.getElementById('imageLife');
     const link = document.getElementById('linkLiviLife').value.trim();
-    const lang = "en";
 
 
     const formData = new FormData();
     formData.append("headline", headline);
     formData.append("description", description);
-    formData.append("lang", lang);
+    formData.append("lang", langSelected);
     formData.append("link", link);
 
 
@@ -944,11 +944,11 @@ async function submitFormLiviLife() {
 }
 //Get infomartion
 document.addEventListener("DOMContentLoaded", function () {
-    fetch(`${url}/section`)
+    fetch(`${url}/section/search?pageId=${page_Id}&lang=${langSelected}`)
         .then(response => response.json())
         .then(data => {
             if (Array.isArray(data)) {
-                const found = data.find(item => item.id === section_liviLife);
+                const found = data.find(item => item.name === "Livi Life");
                 if (found) {
                     document.querySelector(".headline .livi").textContent = found.headLine || "N/A";
                     document.querySelector(".sub .livi").textContent = found.subHeadline || "N/A";

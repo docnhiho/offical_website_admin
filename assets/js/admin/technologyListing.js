@@ -1,3 +1,5 @@
+var url = "http://localhost:8080";
+var langSelected = $('#pageSetting').data('lang');
 (function ($) {
     var dashboard = function () {
         var self = this;
@@ -150,7 +152,7 @@
 
         this.loadCategory = function () {
             this.ajaxUtil.reset()
-                .setUrl(`${url}/technologycategory`)
+                .setUrl(`${url}/technologycategory/lang/${langSelected}`)
                 .setMethod('get')
                 .setContentType('application/json')
                 .setError(function () {
@@ -159,7 +161,6 @@
                 .setSuccess(function (result) {
                     let rendered = self.temp.render("add-new-technology", "");
                     addDialog("EDIT INFORMATION", rendered);
-                    console.log(result)
                     $.each(result, function (idx, item) {
                         let optionRendered = self.temp.render("optionCategory-template", {
                             optionCategoryId: item.id,
@@ -220,17 +221,14 @@
 })($);
 
 //////////////////////////////////////////////////////////////////////////////////////
-var url = "http://localhost:8080";
 var section_id = 24;
 //get data
 document.addEventListener("DOMContentLoaded", function () {
-
-    fetch(`${url}/techlisting`)
+    fetch(`${url}/techlisting/lang/${langSelected}`)
         .then(response => response.json())
         .then(data => {
             const tableBody = document.getElementById("tech-list");
             tableBody.innerHTML = "";
-            console.log(data);
 
             data.forEach((tech, index) => {
                 const row = document.createElement("tr");
@@ -286,85 +284,11 @@ function deleteTech(id) {
 }
 
 
-
-
-
-// function loadCategory() {
-//      console.log("nut12"+ document.querySelector(".category-name"));
-
-//     let rendered = temp.render("add-new-technology", "");
-//     addDialog("ADD INFORMATION", rendered);
-
-//     fetch(`${url}/technologycategory`)
-//         .then(response => response.json()) 
-//         .then(data => {
-
-//             const categorySelect = document.querySelector(".category-name"); // Lấy phần tử đầu tiên
-//             categorySelect.innerHTML = ""; 
-
-//             data.forEach(category => {
-//                 const option = document.createElement("option");
-//                 option.value = category.id; 
-//                 option.textContent = category.name;
-//                 categorySelect.appendChild(option);
-//             });
-//         })
-//         .catch(error => console.error("Error fetching categories:", error));
-// };
-
-
-// //Add new
-// async function submitForm() {
-//     const technologyName = document.getElementById('technologyName').value;
-//     const category = document.getElementById('category-name').value || null;
-//     const metaDescription = document.getElementById('metaDescription').value;
-//     const createdBy = "Chi Pham";
-//     const link = " ";
-//     const createdDate = new Date().toISOString().split('T')[0]  // Định dạng ngày theo YYYY-MM-DD
-//     const fileInput = document.getElementById('thumbnail');
-
-//     const formData = new FormData();
-//     formData.append("name", technologyName);
-//     formData.append("description", metaDescription);
-//     formData.append("link", link);
-//     formData.append("TechCategory_ID", category);
-//     formData.append("createBy", createdBy);
-//     formData.append("createDate", createdDate);
-//     formData.append("menu", metaDescription);
-
-//     if (fileInput.files.length > 0) {
-//         formData.append("thumbnail", fileInput.files[0]);
-//     }
-//     try {
-//         const response = await fetch(`${url}/techlisting`, {
-//             method: 'POST',
-//             body: formData
-//         });
-
-//         if (response.ok) {
-//             alert('Service listing saved successfully!');
-//             location.reload();
-//         } else {
-//             let errorData;
-//             try {
-//                 errorData = await response.json();
-//                 console.error('Error data:', errorData);
-//                 alert(`Failed to save. Server error: ${response.status} - ${errorData.message || response.statusText}`);
-//             } catch (err) {
-//                 alert(`Failed to save. Server returned: ${response.status} - ${response.statusText}`);
-//             }
-//         }
-//     } catch (error) {
-//         console.error('Error:', error);
-//         alert('There was an error with the request.');
-//     }
-// }
-
 async function submitForm() {
     const technologyName = document.getElementById('technologyName').value;
     const category = document.getElementById('category-name').value || null;
     const metaDescription = document.getElementById('metaDescription').value;
-    const createdBy = "Chi Pham";
+    const createdBy = "System";
     const link = "rndProduct";
     const createdDate = new Date().toISOString().split('T')[0]; // YYYY-MM-DD
     const fileInput = document.getElementById('thumbnail');
@@ -377,6 +301,8 @@ async function submitForm() {
     formData.append("createBy", createdBy);
     formData.append("createDate", createdDate);
     formData.append("menu", metaDescription);
+    formData.append("lang", langSelected);
+
 
     if (fileInput.files.length > 0) {
         formData.append("thumbnail", fileInput.files[0]);
@@ -391,7 +317,6 @@ async function submitForm() {
 
         if (response.ok) {
             const responseData = await response.json();
-            console.log(responseData);
             const newId = responseData.id;
 
             if (!newId) {

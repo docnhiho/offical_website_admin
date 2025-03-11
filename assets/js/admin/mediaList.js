@@ -1,3 +1,5 @@
+var url = "http://localhost:8080";
+var langSelected = $('#pageSetting').data('lang');
 (function ($) {
     var dashboard = function () {
         var self = this;
@@ -133,7 +135,7 @@
         })
         this.loadCategory = function () {
             this.ajaxUtil.reset()
-                .setUrl(`${url}/mediatype`)
+                .setUrl(`${url}/mediatype/lang/${langSelected}`)
                 .setMethod('get')
                 .setContentType('application/json')
                 .setError(function () {
@@ -153,11 +155,10 @@
         new dashboard();
     });
 })($);
-var url = "http://localhost:8080";
 
 //Get data table
 document.addEventListener("DOMContentLoaded", function () {
-    fetch(`${url}/medialist`)
+    fetch(`${url}/medialist/lang/${langSelected}`)
         .then(response => response.json())
         .then(data => {
             const tableBody = document.getElementById("media-list");
@@ -214,6 +215,9 @@ async function submitForm() {
     formData.append("title", name);
     formData.append("headline", name);
     formData.append("date", formattedDate);
+    formData.append("lang", langSelected);
+
+
 
     if (image.files.length > 0) {
         formData.append("image", image.files[0]);

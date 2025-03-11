@@ -1,10 +1,10 @@
 var url = "http://localhost:8080";
+let langSelected = $('#pageSetting').data('lang');
 
 (function ($) {
     var dashboard = function () {
         var self = this;
         var temp = new templateUtil();
-
         this.selector = {
             statisticTotalAccess: $('.admin-dashboard-sumary-number.total-access'),
             statisticTotalUser: $('.admin-dashboard-sumary-number.total-user'),
@@ -480,14 +480,15 @@ var url = "http://localhost:8080";
 ///////GET API HERO BANNER///////////////
 var section_heroBanner = 42
 //Get 
+var page_Id = 1;
 document.addEventListener("DOMContentLoaded", function () {
-    fetch(`${url}/banner`)
+    fetch(`${url}/banner/search?pageId=${page_Id}&lang=${langSelected}`)
         .then(response => response.json())
         .then(data => {
             const tableBody = document.getElementById("hero-banner-list");
             tableBody.innerHTML = "";
-            const filteredData = data.filter(item => item.session && item.session?.id === section_heroBanner);
-
+            // const filteredData = data.filter(item => item.session && item.session?.id === section_heroBanner);
+            const filteredData = data.filter(item => item.session != null);
             filteredData.forEach((tech, index) => {
                 const row = document.createElement("tr");
                 row.innerHTML = `
@@ -530,7 +531,7 @@ async function submitFormBanner() {
     const buttonText = document.getElementById('buttonBanner').value.trim();
     const Link = document.getElementById('linkBanner').value.trim();
     const fileInput = document.getElementById('imageBanner');
-    const lang = "en";
+    const lang = langSelected;
     // const Technology_ID = technologyNameId;
     // const ServiceListing_ID = "";
 
@@ -578,19 +579,15 @@ async function submitFormBanner() {
 var section_technology = 1;
 //Get infomartion
 document.addEventListener("DOMContentLoaded", function () {
-    fetch(`${url}/section`)
+    fetch(`${url}/section/search?pageId=${page_Id}&lang=${langSelected}`)
         .then(response => response.json())
         .then(data => {
             if (Array.isArray(data)) {
-                const found = data.find(item => item.id === section_technology);
+                const found = data.find(item => item.name == "Technology");
                 if (found) {
                     document.querySelector(".headline .technology").textContent = found.headLine || "N/A";
                     document.querySelector(".sub .technology").textContent = found.subHeadline || "N/A";
                     document.querySelector(".content-info-description .technology").textContent = found.description || "N/A";
-
-                    // document.getElementById("headlineEditTech").value = found.headLine || "";
-                    // document.getElementById("subheadlineEditTech").value = found.subHeadline || "";
-                    // document.getElementById("descriptionEditTech").value = found.description || "";
                 }
             }
         })
@@ -656,7 +653,7 @@ async function submitFormEditTech() {
 }
 //Get data table
 document.addEventListener("DOMContentLoaded", function () {
-    fetch(`${url}/hometechnology`)
+    fetch(`${url}/hometechnology/lang/${langSelected}`)
         .then(response => response.json())
         .then(data => {
             const tableBody = document.getElementById("tech-list");
@@ -697,11 +694,11 @@ function deleteTech(id) {
 var section_service = 4;
 //Get infomartion
 document.addEventListener("DOMContentLoaded", function () {
-    fetch(`${url}/section`)
+    fetch(`${url}/section/search?pageId=${page_Id}&lang=${langSelected}`)
         .then(response => response.json())
         .then(data => {
             if (Array.isArray(data)) {
-                const found = data.find(item => item.id === section_service);
+                const found = data.find(item => item.name === "Service");
                 if (found) {
                     document.querySelector(".headline .service").textContent = found.headLine || "N/A";
                     document.querySelector(".sub .service").textContent = found.subHeadline || "N/A";
@@ -767,7 +764,7 @@ async function submitFormEditService() {
 }
 //Get data table
 document.addEventListener("DOMContentLoaded", function () {
-    fetch(`${url}/homelistservice`)
+    fetch(`${url}/homelistservice/lang/${langSelected}`)
         .then(response => response.json())
         .then(data => {
             const tableBody = document.getElementById("list-service");
@@ -808,11 +805,11 @@ function deleteService(id) {
 var section_client = 5;
 //Get infomartion
 document.addEventListener("DOMContentLoaded", function () {
-    fetch(`${url}/section`)
+    fetch(`${url}/section/search?pageId=${page_Id}&lang=${langSelected}`)
         .then(response => response.json())
         .then(data => {
             if (Array.isArray(data)) {
-                const found = data.find(item => item.id === section_client);
+                const found = data.find(item => item.name === "Clients");
                 if (found) {
                     document.querySelector(".headline .client").textContent = found.headLine || "N/A";
                     document.querySelector(".sub .client").textContent = found.subHeadline || "N/A";
@@ -883,8 +880,9 @@ document.addEventListener("DOMContentLoaded", function () {
         .then(data => {
             const tableBody = document.getElementById("client-list");
             tableBody.innerHTML = "";
+            const filteredData = data.filter(tech => tech.clientBrandList.id != null);
 
-            data.forEach((tech, index) => {
+            filteredData.forEach((tech, index) => {
                 const row = document.createElement("tr");
                 row.innerHTML = `
                     <td>${index + 1}.</td>
@@ -921,11 +919,11 @@ function deleteClient(id) {
 var section_aboutLivi = 6;
 //Get infomartion
 document.addEventListener("DOMContentLoaded", function () {
-    fetch(`${url}/section`)
+    fetch(`${url}/section/search?pageId=${page_Id}&lang=${langSelected}`)
         .then(response => response.json())
         .then(data => {
             if (Array.isArray(data)) {
-                const found = data.find(item => item.id === section_aboutLivi);
+                const found = data.find(item => item.name === "About Livi");
                 if (found) {
                     document.querySelector(".headline .aboutLivi").textContent = found.headLine || "N/A";
                     document.querySelector(".sub .aboutLivi").textContent = found.subHeadline || "N/A";
@@ -1004,7 +1002,7 @@ async function submitFormEditAboutLivi() {
 }
 //Get data table
 document.addEventListener("DOMContentLoaded", function () {
-    fetch(`${url}/homeaboutus`)
+    fetch(`${url}/homeaboutus/lang/${langSelected}`)
         .then(response => response.json())
         .then(data => {
             const tableBody = document.getElementById("aboutlivi-list");
@@ -1091,11 +1089,11 @@ async function submitFormAddAbout() {
 var section_cta = 7;
 //Get infomartion
 document.addEventListener("DOMContentLoaded", function () {
-    fetch(`${url}/section`)
+    fetch(`${url}/section/search?pageId=${page_Id}&lang=${langSelected}`)
         .then(response => response.json())
         .then(data => {
             if (Array.isArray(data)) {
-                const found = data.find(item => item.id === section_cta);
+                const found = data.find(item => item.name === "CTA Banner");
                 if (found) {
                     document.querySelector(".headline .cta").textContent = found.headLine || "N/A";
                     document.querySelector(".sub .cta").textContent = found.subHeadline || "N/A";
@@ -1175,11 +1173,11 @@ async function submitFormEditCta() {
 var section_new = 8;
 //Get infomartion
 document.addEventListener("DOMContentLoaded", function () {
-    fetch(`${url}/section`)
+    fetch(`${url}/section/search?pageId=${page_Id}&lang=${langSelected}`)
         .then(response => response.json())
         .then(data => {
             if (Array.isArray(data)) {
-                const found = data.find(item => item.id === section_new);
+                const found = data.find(item => item.name === "Related News");
                 if (found) {
                     document.querySelector(".headline .relatednew").textContent = found.headLine || "N/A";
                     document.querySelector(".sub .relatednew").textContent = found.subHeadline || "N/A";
@@ -1246,7 +1244,7 @@ async function submitFormEditNew() {
 }
 //Get data table
 document.addEventListener("DOMContentLoaded", function () {
-    fetch(`${url}/homerelatednew`)
+    fetch(`${url}/homerelatednew/lang/${langSelected}`)
         .then(response => response.json())
         .then(data => {
             const tableBody = document.getElementById("list-related-new");

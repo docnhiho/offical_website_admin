@@ -1,3 +1,6 @@
+var url = "http://localhost:8080";
+var langSelected = $('#pageSetting').data('lang');
+
 (function ($) {
     var dashboard = function () {
         var self = this;
@@ -168,7 +171,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 });
 
-var url = "http://localhost:8080";
 var section_id = 31;
 var seo_id = 5;
 
@@ -206,7 +208,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const addBtn = document.getElementById("add-btn-seo");
     const saveBtn = document.getElementById("save-seo");
 
-    console.log("nút save" + saveBtn)
     
     // Call API when press "Update SEO"
     addBtn.addEventListener("click", function () {
@@ -225,15 +226,27 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 
-
-
-
 //////////////// GET API ///////////////////////
-
-///////GET API CONTACT
-
+//Get infomartion
+var page_Id = 7
 document.addEventListener("DOMContentLoaded", function () {
-    fetch(`${url}/contact`)
+    fetch(`${url}/section/search?pageId=${page_Id}&lang=${langSelected}`)
+        .then(response => response.json())
+        .then(data => {
+            if (Array.isArray(data)) {
+                const found = data.find(item => item.name === "Contact");
+                if (found) {
+                    document.querySelector(".headline .contact").textContent = found.headLine || "N/A";
+                    document.querySelector(".sub .contact").textContent = found.subHeadline || "N/A";
+                    // document.querySelector(".content-info-description .technology").textContent = found.description || "N/A";
+                }
+            }
+        })
+    });
+
+//Get table
+document.addEventListener("DOMContentLoaded", function () {
+    fetch(`${url}/contact/lang/${langSelected}`)
         .then(response => response.json()) // Chuyển dữ liệu API thành JSON
         .then(data => {
             const tableBody = document.getElementById("contact-list");
@@ -289,7 +302,8 @@ async function submitFormContact() {
         office: office,
         phoneNumber: phoneNumber,
         address: address,
-        mapLink: link
+        mapLink: link,
+        lang: langSelected
     };
 
     try {
