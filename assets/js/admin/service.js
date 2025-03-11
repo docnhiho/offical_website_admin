@@ -1,3 +1,5 @@
+var url = "http://localhost:8080";
+let langSelected = $('#pageSetting').data('lang');
 (function ($) {
     var dashboard = function () {
         var self = this;
@@ -244,7 +246,7 @@
         })
         this.loadMedialist = function () {
             this.ajaxUtil.reset()
-                .setUrl(`${url}/medialist`)
+                .setUrl(`${url}/medialist/lang/${langSelected}`)
                 .setMethod('get')
                 .setContentType('application/json')
                 .setError(function () {
@@ -318,7 +320,7 @@
         })
         this.loadCategory = function () {
             this.ajaxUtil.reset()
-                .setUrl(`${url}/servicecategory`)
+                .setUrl(`${url}/servicecategory/lang/${langSelected}`)
                 .setMethod('get')
                 .setContentType('application/json')
                 .setError(function () {
@@ -379,27 +381,6 @@
 
 
 
-
-
-document.addEventListener("DOMContentLoaded", function () {
-    const fileInput = document.getElementById("icon_display");
-    const fileNameSpan = document.getElementById("fileName");
-    const uploadBox = document.querySelector(".upload-box");
-
-    uploadBox.addEventListener("click", function () {
-        fileInput.click();
-    });
-
-    fileInput.addEventListener("change", function () {
-        if (fileInput.files.length > 0) {
-            fileNameSpan.textContent = fileInput.files[0].name;
-        } else {
-            fileNameSpan.textContent = "";
-        }
-    });
-});
-
-var url = "http://localhost:8080";
 var section_id = 36;
 var seo_id = 4;
 
@@ -490,6 +471,7 @@ document.addEventListener("DOMContentLoaded", function () {
             });
         })
         .catch(error => console.error("Error fetching data:", error));
+
 });
 
 // "Delete"
@@ -513,7 +495,7 @@ async function submitFormBanner() {
     const headline = document.getElementById('headLinebanner').value.trim() || '';
     const subHeadline = document.getElementById('subHeadline').value.trim();
     const fileInput = document.getElementById('fileInput');
-    const lang = "en";
+    const lang = langSelected;
     const buttonText = document.getElementById('buttonTextbanner').value.trim();
     const Link = document.getElementById('buttonLinkbanner').value.trim();
     const ServiceListing_ID = serviceNameId;
@@ -563,6 +545,7 @@ async function submitFormBanner() {
 
 
 //////////////////////DROPDOWN MENU DISPLAY//////////////////////////
+var dropdownmenu_Id = null; 
 document.addEventListener("DOMContentLoaded", function () {
     fetch(`${url}/servicelisting`)
         .then(response => response.json()) // Chuyển dữ liệu API thành JSON
@@ -579,17 +562,45 @@ document.addEventListener("DOMContentLoaded", function () {
                 nameElement.textContent = service.name || "N/A";
                 thumbnailElement.textContent = serviceName + "-thumbnail.png";
                 menuElement.textContent = service.menu || "N/A";
-
                 localStorage.setItem("dropdownmenuId", service.id);
+                dropdownmenu_Id = service.id;
+                document.dispatchEvent(new CustomEvent("dropdownIDUpdated", { detail: dropdownmenu_Id }));
+
 
             } else {
                 console.error("Not found serviceListing id = 1");
             }
         })
         .catch(error => console.error("Lỗi khi gọi API serviceListing:", error));
+
+    //get data in form
+    const editBtn = document.getElementById("editBtn-dropdown");
+    if (editBtn) {
+        editBtn.addEventListener("click", function () {
+            fetch(`${url}/servicelisting`)
+                .then(response => response.json())
+                .then(data => {
+                    if (Array.isArray(data)) {
+                        const found = data.find(item => item.id === serviceNameId);
+                        if (found) {
+                            // get data in form when press button
+                            document.getElementById("nameMenu").value = found.name || "";
+                            document.getElementById("descriptionMenu").value = found.menu || "";
+
+                        }
+                    }
+                })
+                .catch(error => console.error("Error fetching introduction info for form:", error));
+        });
+    }
 });
 const dropdownmenuId = localStorage.getItem("dropdownmenuId");
 console.log("ID dropdown menu SERVICE:", dropdownmenuId);
+
+//Get Id
+document.addEventListener("dropdownIDUpdated", (event) => {
+    dropdownmenu_Id = event.detail;
+});
 //EDIT DROPDOWN MENU
 async function submitFormEditDropdown() {
     const name = document.getElementById('nameMenu').value.trim() || '';
@@ -608,7 +619,7 @@ async function submitFormEditDropdown() {
         formData.append("thumbnail", fileInput.files[0]);
     }
     try {
-        const response = await fetch(`${url}/servicelisting/${dropdownmenuId}`, {
+        const response = await fetch(`${url}/servicelisting/${dropdownmenu_Id}`, {
             method: 'PUT',
             body: formData
         });
@@ -633,6 +644,7 @@ async function submitFormEditDropdown() {
 }
 
 //////////////////////INTRODUCTION//////////////////////////
+var introduction_Id = null;
 //Get infomartion
 document.addEventListener("DOMContentLoaded", function () {
     fetch(`${url}/serviceinfo`)
@@ -645,15 +657,42 @@ document.addEventListener("DOMContentLoaded", function () {
                     document.querySelector(".sub .introduction").textContent = found.subheadline || "N/A";
                     document.querySelector(".content-info-description .introduction").textContent = found.description || "N/A";
 
-                    localStorage.setItem("introductionId", found.id);
+                    localStorage.seCtaID = found.id;
+                    introduction_Id = found.id
+                    document.dispatchEvent(new CustomEvent("introductionIDUpdated", { detail: introduction_Id }));
 
                 }
             }
         })
         .catch(error => console.error("Error fetching service info:", error));
+    //get data in form
+    const editBtn = document.getElementById("editBtn-introduction");
+    if (editBtn) {
+        editBtn.addEventListener("click", function () {
+            fetch(`${url}/serviceinfo`)
+                .then(response => response.json())
+                .then(data => {
+                    if (Array.isArray(data)) {
+                        const found = data.find(item => item.serviceListing?.id === serviceNameId && item.name === "Introduction");
+                        if (found) {
+                            // get data in form when press button
+                            document.getElementById("headlineIntroduction").value = found.headline || "";
+                            document.getElementById("subheadlineIntroduction").value = found.subheadline || "";
+                            document.getElementById("descriptionIntroduction").value = found.description || "";
+
+                        }
+                    }
+                })
+                .catch(error => console.error("Error fetching introduction info for form:", error));
+        });
+    }
 });
 const introductionId = localStorage.getItem("introductionId");
 console.log("ID introduction SERIVCE:", introductionId);
+//Get Id
+document.addEventListener("introductionIDUpdated", (event) => {
+    introduction_Id = event.detail;
+});
 //EDIT INTRODUCTION
 async function submitFormIntroEdit() {
     const headline = document.getElementById('headlineIntroduction').value.trim() || '';
@@ -670,7 +709,7 @@ async function submitFormIntroEdit() {
     //     formData.append("icon_display", icon_display.files[0]); 
     // }
     try {
-        const response = await fetch(`${url}/serviceinfo/${introductionId}`, {
+        const response = await fetch(`${url}/serviceinfo/${introduction_Id}`, {
             method: 'PUT',
             body: formData
         });
@@ -742,7 +781,7 @@ async function submitFormIntroduction() {
     const headline = document.getElementById('headlineIntro').value.trim();
     const description = document.getElementById('descriptionIntro').value.trim();
     const fileInput = document.getElementById('imageIntro');
-    const lang = "en";
+    const lang = langSelected;
     const ServiceListing_ID = serviceNameId;
 
 
@@ -781,6 +820,7 @@ async function submitFormIntroduction() {
 }
 
 //////////////////////DOCUMENT BANNER//////////////////////////
+var documentBanner_Id = null;
 //Get infomartion
 document.addEventListener("DOMContentLoaded", function () {
     fetch(`${url}/serviceinfo`)
@@ -795,14 +835,41 @@ document.addEventListener("DOMContentLoaded", function () {
                     document.querySelector(".content-info-description .bannerdoc").textContent = found.description || "N/A";
 
                     localStorage.setItem("documentBannerId", found.id);
+                    documentBanner_Id = found.id;
+                    document.dispatchEvent(new CustomEvent("documentIDUpdated", { detail: documentBanner_Id }));
 
                 }
             }
         })
         .catch(error => console.error("Error fetching service info:", error));
+    //get data in form
+    const editBtn = document.getElementById("editBtn-document");
+    if (editBtn) { 
+        editBtn.addEventListener("click", function () {
+            fetch(`${url}/serviceinfo`)
+            .then(response => response.json())
+                .then(data => {
+                    if (Array.isArray(data)) {
+                        const found = data.find(item => item.serviceListing?.id === serviceNameId && item.name === "Document Banner");
+                        if (found) {
+                            // get data in form when press button
+                            document.getElementById("headlineDocument").value = found.headline || "";
+                            document.getElementById("subheadlineDocument").value = found.subheadline || "";
+                            document.getElementById("descriptionDocument").value = found.description || "";
+
+                        }
+                    }
+                })
+                .catch(error => console.error("Error fetching introduction info for form:", error));
+        });
+    }
 });
 const documentBannerId = localStorage.getItem("documentBannerId");
 console.log("ID document banner SERVICE:", documentBannerId);
+//Get Id
+document.addEventListener("documentIDUpdated", (event) => {
+    documentBanner_Id = event.detail;
+});
 //EDIT DOCUMENT BANNER
 async function submitFormDocumentBanner() {
     const headline = document.getElementById('headlineDocument').value.trim() || '';
@@ -815,12 +882,12 @@ async function submitFormDocumentBanner() {
     formData.append("subheadlne", subheadline);
     formData.append("description", description);
     formData.append("ServiceListing_ID", serviceNameId);
-
+   
     if (image.files.length > 0) {
         formData.append("image", image.files[0]);
     }
     try {
-        const response = await fetch(`${url}/serviceinfo/${documentBannerId}`, {
+        const response = await fetch(`${url}/serviceinfo/${documentBanner_Id}`, {
             method: 'PUT',
             body: formData
         });
@@ -923,6 +990,7 @@ async function submitFormAttachement() {
 }
 
 //////////////////////KEY FEATURE//////////////////////////
+var key_Id = null;
 //Get infomartion
 document.addEventListener("DOMContentLoaded", function () {
     fetch(`${url}/serviceinfo`)
@@ -933,16 +1001,41 @@ document.addEventListener("DOMContentLoaded", function () {
                 if (found) {
                     document.querySelector(".headline .keyfeature").textContent = found.headline || "N/A";
                     document.querySelector(".sub .keyfeature").textContent = found.subheadline || "N/A";
-
                     localStorage.setItem("keyId", found.id);
+                    key_Id = found.id;
+                    document.dispatchEvent(new CustomEvent("keyIDUpdated", { detail: key_Id }));
 
                 }
             }
         })
         .catch(error => console.error("Error fetching service info:", error));
+    //get data in form
+    const editBtn = document.getElementById("editBtn-key");
+    if (editBtn) { 
+        editBtn.addEventListener("click", function () {
+            fetch(`${url}/serviceinfo`)
+            .then(response => response.json())
+                .then(data => {
+                    if (Array.isArray(data)) {
+                        const found = data.find(item => item.serviceListing?.id === serviceNameId && item.name === "Key features");
+                        if (found) {
+                            // get data in form when press button
+                            document.getElementById("headlineKeyFeature").value = found.headline || "";
+                            document.getElementById("subheadlineKeyFeature").value = found.subheadline || "";
+
+                        }
+                    }
+                })
+                .catch(error => console.error("Error fetching introduction info for form:", error));
+        });
+    }
 });
 const keyId = localStorage.getItem("keyId");
 console.log("ID key feature SERVICE :", keyId);
+//Get Id
+document.addEventListener("keyIDUpdated", (event) => {
+    key_Id = event.detail;
+});
 //EDIT KEY FEATURE
 async function submitFormKeyFeatureEdit() {
     const headline = document.getElementById('headlineKeyFeature').value.trim() || '';
@@ -957,7 +1050,7 @@ async function submitFormKeyFeatureEdit() {
     //     formData.append("icon_display", icon_display.files[0]); 
     // }
     try {
-        const response = await fetch(`${url}/serviceinfo/${keyId}`, {
+        const response = await fetch(`${url}/serviceinfo/${key_Id}`, {
             method: 'PUT',
             body: formData
         });
@@ -1028,7 +1121,7 @@ async function submitFormKeyFeature() {
     const description = document.getElementById('descriptionKeyFeature').value.trim();
     const link = document.getElementById('btnLink').value.trim();
     const btnText = document.getElementById('btnText').value.trim();
-    const lang = "en";
+    const lang = langSelected;
     const ServiceListing_ID = serviceNameId;
 
     const formData = new FormData();
@@ -1068,6 +1161,7 @@ async function submitFormKeyFeature() {
 }
 
 //////////////////////BRAND//////////////////////////
+var brand_Id = null;
 //Get data table
 document.addEventListener("DOMContentLoaded", function () {
     fetch(`${url}/servicebrand`)
@@ -1093,6 +1187,7 @@ document.addEventListener("DOMContentLoaded", function () {
             });
         })
         .catch(error => console.error("Error fetching data:", error));
+        
 });
 //delete
 function deleteBrand(id) {
@@ -1121,13 +1216,41 @@ document.addEventListener("DOMContentLoaded", function () {
                     document.querySelector(".headline .brand").textContent = found.headline || "N/A";
                     document.querySelector(".sub .brand").textContent = found.subheadline || "N/A";
                     localStorage.setItem("brandId", found.id);
+                    brand_Id = found.id;
+                    document.dispatchEvent(new CustomEvent("brandIDUpdated", { detail: brand_Id }));
+
                 }
             }
         })
         .catch(error => console.error("Error fetching service info:", error));
+    //get data in form
+    const editBtn = document.getElementById("editBtn-brand");
+    if (editBtn) { 
+        editBtn.addEventListener("click", function () {
+            fetch(`${url}/serviceinfo`)
+            .then(response => response.json())
+                .then(data => {
+                    if (Array.isArray(data)) {
+                        const found = data.find(item => item.serviceListing?.id === serviceNameId && item.name === "Brand");
+                        if (found) {
+                            // get data in form when press button
+                            document.getElementById("headlineBrand").value = found.headline || "";
+                            document.getElementById("subheadlineBrand").value = found.subheadline || "";
+
+                        }
+                    }
+                })
+                .catch(error => console.error("Error fetching introduction info for form:", error));
+        });
+    }
+        
 });
 const brandId = localStorage.getItem("brandId");
 console.log("ID brand SERVICE:", brandId);
+//Get Id
+document.addEventListener("brandIDUpdated", (event) => {
+    brand_Id = event.detail;
+});
 //EDIT BRAND
 async function submitFormEditBrand() {
     const headline = document.getElementById('headlineBrand').value.trim() || '';
@@ -1142,7 +1265,7 @@ async function submitFormEditBrand() {
     //     formData.append("icon_display", icon_display.files[0]); 
     // }
     try {
-        const response = await fetch(`${url}/serviceinfo/${brandId}`, {
+        const response = await fetch(`${url}/serviceinfo/${brand_Id}`, {
             method: 'PUT',
             body: formData
         });
@@ -1168,6 +1291,7 @@ async function submitFormEditBrand() {
 
 
 //////////////////////CTA BANNER//////////////////////////
+var CTABanner_Id = null;
 //Get infomartion
 document.addEventListener("DOMContentLoaded", function () {
     fetch(`${url}/serviceinfo`)
@@ -1182,13 +1306,41 @@ document.addEventListener("DOMContentLoaded", function () {
                     document.querySelector(".content-info-description .ctabannerr").textContent = found.description || "N/A";
                     localStorage.setItem("keyCTABanner", found.id);
 
+                    CTABanner_Id = found.id;
+                    document.dispatchEvent(new CustomEvent("CtaIDUpdated", { detail: CTABanner_Id }));
+
                 }
             }
         })
         .catch(error => console.error("Error fetching service info:", error));
+            //get data in form
+    const editBtn = document.getElementById("editBtn-ctaBanner");
+    if (editBtn) { 
+        editBtn.addEventListener("click", function () {
+            fetch(`${url}/serviceinfo`)
+            .then(response => response.json())
+                .then(data => {
+                    if (Array.isArray(data)) {
+                        const found = data.find(item => item.serviceListing?.id === serviceNameId && item.name === "CTA Banner");
+                        if (found) {
+                            // get data in form when press button
+                            document.getElementById("headlineCTAEdit").value = found.headline || "";
+                            document.getElementById("subheadlineCTAEdit").value = found.subheadline || "";
+                            document.getElementById("descriptionCTAEdit").value = found.description || "";
+
+                        }
+                    }
+                })
+                .catch(error => console.error("Error fetching introduction info for form:", error));
+        });
+    }
 });
 const keyCTABanner = localStorage.getItem("keyCTABanner");
 console.log("ID CTA Banner SERVICE:", keyCTABanner);
+//Get Id
+document.addEventListener("CtaIDUpdated", (event) => {
+    CTABanner_Id = event.detail;
+});
 //EDIT CTA BANNER
 async function submitFormEditCta() {
     const headline = document.getElementById('headlineCTAEdit').value.trim() || '';
@@ -1207,7 +1359,7 @@ async function submitFormEditCta() {
         formData.append("image", image.files[0]);
     }
     try {
-        const response = await fetch(`${url}/serviceinfo/${keyCTABanner}`, {
+        const response = await fetch(`${url}/serviceinfo/${CTABanner_Id}`, {
             method: 'PUT',
             body: formData
         });
@@ -1232,12 +1384,12 @@ async function submitFormEditCta() {
 }
 
 //////////////////////RELATE NEW//////////////////////////
+var news_Id = null;
 //Get data table
 document.addEventListener("DOMContentLoaded", function () {
     fetch(`${url}/servicerelatednew`)
         .then(response => response.json())
         .then(data => {
-            console.log(data)
             const tableBody = document.getElementById("media-list");
             tableBody.innerHTML = "";
             const filteredData = data.filter(item => item.serviceListing?.id === serviceNameId);
@@ -1287,14 +1439,40 @@ document.addEventListener("DOMContentLoaded", function () {
                     document.querySelector(".headline .relatenew").textContent = found.headline || "N/A";
                     document.querySelector(".sub .relatenew").textContent = found.subheadline || "N/A";
                     localStorage.setItem("newsId", found.id);
+                    news_Id = found.id;
+                    document.dispatchEvent(new CustomEvent("newsIDUpdated", { detail: news_Id }));
 
                 }
             }
         })
         .catch(error => console.error("Error fetching service info:", error));
+    //get data in form
+    const editBtn = document.getElementById("editBtn-news");
+    if (editBtn) { 
+        editBtn.addEventListener("click", function () {
+            fetch(`${url}/serviceinfo`)
+            .then(response => response.json())
+                .then(data => {
+                    if (Array.isArray(data)) {
+                        const found = data.find(item => item.serviceListing?.id === serviceNameId && item.name === "New");
+                        if (found) {
+                            // get data in form when press button
+                            document.getElementById("headlineRelateNewEdit").value = found.headline || "";
+                            document.getElementById("subheadlineRelateNewEdit").value = found.subheadline || "";
+
+                        }
+                    }
+                })
+                .catch(error => console.error("Error fetching introduction info for form:", error));
+        });
+    }
 });
 const newsId = localStorage.getItem("newsId");
 console.log("ID Relatenew SERVICE:", newsId);
+//Get Id
+document.addEventListener("newsIDUpdated", (event) => {
+    news_Id = event.detail;
+});
 //EDIT RELATE NEW
 async function submitFormEditRelatenew() {
     const headline = document.getElementById('headlineRelateNewEdit').value.trim() || '';
@@ -1306,7 +1484,7 @@ async function submitFormEditRelatenew() {
     formData.append("ServiceListing_ID", serviceNameId);
 
     try {
-        const response = await fetch(`${url}/serviceinfo/${newsId}`, {
+        const response = await fetch(`${url}/serviceinfo/${news_Id}`, {
             method: 'PUT',
             body: formData
         });
