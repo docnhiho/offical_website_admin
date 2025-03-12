@@ -22,110 +22,6 @@ let langSelected = $('#pageSetting').data('lang');
         this.ajaxUtil = new ajaxCaller();
         this.timeUtil = new timeUtil();
 
-        this.loadStatistic = function () {
-            this.ajaxUtil.reset()
-                .setUrl('AdminDashboardAPI/statistic')
-                .setMethod('get')
-                .setError(function () {
-                    addDialog('An error has occurred!', 'Please try again later.');
-                })
-                .setSuccess(function (rawResult) {
-                    result = JSON.parse(rawResult);
-                    self.onLoadStatistic(result);
-                })
-                .ajaxCall();
-        };
-
-        this.onLoadStatistic = function (result) {
-            if (result.status == 'OK') {
-                this.selector.statisticTotalAccess.text(result.data.total_access);
-                this.selector.statisticTotalUser.text(result.data.total_user);
-                this.selector.statisticTotalContact.text(result.data.total_contact);
-            }
-        };
-
-        this.loadNewUser = function () {
-            this.ajaxUtil.reset()
-                .setUrl('AdminDashboardAPI/newUser')
-                .setMethod('get')
-                .setError(function () {
-                    addDialog('An error has occurred!', 'Please try again later.');
-                })
-                .setSuccess(function (rawResult) {
-                    result = JSON.parse(rawResult);
-                    self.onLoadNewUser(result);
-                })
-                .ajaxCall();
-        };
-
-        this.onLoadNewUser = function (result) {
-            if (result.status == 'NG') {
-                this.selector.listNewUser.text(result.msg);
-            } else if (result.data.length == 0) {
-                this.selector.listNewUser.text('Empty list');
-            } else {
-                this.selector.listNewUser.html("");
-                result.data.forEach(function (item, idx) {
-                    var timeCreateInfo = '--';
-                    var dateCreateInfo = '--';
-
-                    if (item.m_time_create != null) {
-                        var timeCreate = self.timeUtil.toLocal(item.m_time_create * 1000);
-                        dateCreateInfo = self.timeUtil.getInfoFromDate(timeCreate).dateString;
-                    }
-                    var str = self.templateUtil.render(self.templates.newUserItem, {
-                        'avatar': item.r_avatar.small,
-                        'name': item.m_name,
-                        'register-date': dateCreateInfo
-                    });
-                    self.selector.listNewUser.append(str);
-                });
-                this.selector.listNewUser.find('img.lazyload').lazyLoadImages();
-            }
-        };
-
-        this.loadOnlineUser = function () {
-            this.ajaxUtil.reset()
-                .setUrl('AdminDashboardAPI/onlineUser')
-                .setMethod('get')
-                .setError(function () {
-                    addDialog('An error has occurred!', 'Please try again later.');
-                })
-                .setSuccess(function (rawResult) {
-                    result = JSON.parse(rawResult);
-                    self.onLoadOnlineUser(result);
-                })
-                .ajaxCall();
-        };
-
-        this.onLoadOnlineUser = function (result) {
-            if (result.status == 'NG') {
-                this.selector.listOnlineUser.text(result.msg);
-            } else if (result.data.length == 0) {
-                this.selector.listOnlineUser.text('Empty list');
-            } else {
-                this.selector.listOnlineUser.html("");
-                result.data.forEach(function (item, idx) {
-                    var timeOnlineInfo = '--';
-                    if (item.m_time_online != null) {
-                        var timeOnline = self.timeUtil.toLocal(item.m_time_online * 1000);
-                        timeOnlineInfo = self.timeUtil.getInfoFromDate(timeOnline).timeago;
-                    }
-                    var str = self.templateUtil.render(self.templates.onlineUserItem, {
-                        'avatar': item.r_avatar.small,
-                        'name': item.m_name,
-                        'online-time': timeOnlineInfo
-                    });
-                    self.selector.listOnlineUser.append(str);
-                });
-                this.selector.listOnlineUser.find('img.lazyload').lazyLoadImages();
-            }
-        };
-
-
-        this.loadStatistic();
-        this.loadNewUser();
-        this.loadOnlineUser();
 
 
 
@@ -150,7 +46,6 @@ let langSelected = $('#pageSetting').data('lang');
                 .setSuccess(function (result) {
                     let rendered = self.temp.render("edit-dropdown-content", "");
                     addDialog("EDIT DROPDOWN MENU", rendered);
-                    console.log(result)
                     $.each(result, function (idx, item) {
                         $("#techForm #category-name").append('<option value="' + item.id + '">' + item.name + '</option>');
                     })
@@ -379,25 +274,6 @@ let langSelected = $('#pageSetting').data('lang');
 
 
 
-
-document.addEventListener("DOMContentLoaded", function () {
-    const fileInput = document.getElementById("icon_display");
-    const fileNameSpan = document.getElementById("fileName");
-    const uploadBox = document.querySelector(".upload-box");
-
-    uploadBox.addEventListener("click", function () {
-        fileInput.click();
-    });
-
-    fileInput.addEventListener("change", function () {
-        if (fileInput.files.length > 0) {
-            fileNameSpan.textContent = fileInput.files[0].name;
-        } else {
-            fileNameSpan.textContent = "";
-        }
-    });
-});
-
 // DATASET
 const technologyName = localStorage.getItem("selectedTech");
 const technologyNameId = Number(localStorage.getItem("selectedTechId"));
@@ -409,7 +285,7 @@ if (technologyCategory) {
     document.getElementById("tech-title-name-tech-category").textContent = technologyCategory;
 }
 var section_id = 9;
-
+console.log("tech id:" , technologyNameId)
 //////////////// GET API ///////////////////////
 //////////////// GET API SEO///////////////////////
 //get SEO
@@ -450,6 +326,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 dropdownmenu_Id = technology.id;
                 document.dispatchEvent(new CustomEvent("dropdownIDUpdated", { detail: dropdownmenu_Id }));
+                console.log("ID dropdown menu:", dropdownmenu_Id);
 
                 localStorage.setItem("dropdownmenuId", technology.id);
 
@@ -464,7 +341,6 @@ const dropdownmenuId = localStorage.getItem("dropdownmenuId");
 document.addEventListener("dropdownIDUpdated", (event) => {
     dropdownmenu_Id = event.detail;
 });
-console.log("ID dropdown menu:", dropdownmenuId);
 //EDIT DROPDOWN MENU
 async function submitFormEditDropdown() {
     console.log(dropdownmenu_Id)
@@ -513,7 +389,7 @@ async function submitFormEditDropdown() {
 var introduction_Id = null;
 //Get infomartion
 document.addEventListener("DOMContentLoaded", function () {
-    fetch(`${url}/techinfo`)
+    fetch(`${url}/techinfo/search?id=${technologyNameId}&lang=${langSelected}`)
         .then(response => response.json())
         .then(data => {
             if (Array.isArray(data)) {
@@ -526,6 +402,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                     introduction_Id = found.id;
                     document.dispatchEvent(new CustomEvent("introductionIDUpdated", { detail: introduction_Id }));
+                    console.log("ID introduction:", introduction_Id);
                 }
             }
         })
@@ -534,7 +411,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const editBtn = document.getElementById("editBtn-introduction");
     if (editBtn) {
         editBtn.addEventListener("click", function () {
-            fetch(`${url}/techinfo`)
+            fetch(`${url}/techinfo/search?id=${technologyNameId}&lang=${langSelected}`)
                 .then(response => response.json())
                 .then(data => {
                     if (Array.isArray(data)) {
@@ -554,7 +431,6 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 const introductionId = localStorage.getItem("introductionId");
-console.log("ID introduction:", introductionId);
 
 //Get Id
 document.addEventListener("introductionIDUpdated", (event) => {
@@ -787,7 +663,7 @@ async function submitFormBanner() {
 var key_Id = null;
 //Get infomartion
 document.addEventListener("DOMContentLoaded", function () {
-    fetch(`${url}/techinfo`)
+    fetch(`${url}/techinfo/search?id=${technologyNameId}&lang=${langSelected}`)
         .then(response => response.json())
         .then(data => {
             if (Array.isArray(data)) {
@@ -799,7 +675,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                     key_Id = found.id;
                     document.dispatchEvent(new CustomEvent("keyIDUpdated", { detail: key_Id }));
-
+                    console.log("ID key feature:", key_Id);
                 }
             }
         })
@@ -808,7 +684,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const editBtn = document.getElementById("editBtn-keyFeature");
     if (editBtn) {
         editBtn.addEventListener("click", function () {
-            fetch(`${url}/techinfo`)
+            fetch(`${url}/techinfo/search?id=${technologyNameId}&lang=${langSelected}`)
                 .then(response => response.json())
                 .then(data => {
                     if (Array.isArray(data)) {
@@ -826,7 +702,6 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 const keyId = localStorage.getItem("keyId");
-console.log("ID key feature:", keyId);
 //Get Id
 document.addEventListener("keyIDUpdated", (event) => {
     key_Id = event.detail;
@@ -1000,7 +875,7 @@ function deleteBrand(id) {
 
 //Get infomartion
 document.addEventListener("DOMContentLoaded", function () {
-    fetch(`${url}/techinfo`)
+    fetch(`${url}/techinfo/search?id=${technologyNameId}&lang=${langSelected}`)
         .then(response => response.json())
         .then(data => {
             if (Array.isArray(data)) {
@@ -1011,6 +886,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     localStorage.setItem("brandId", found.id);
                     brand_Id = found.id;
                     document.dispatchEvent(new CustomEvent("brandIDUpdated", { detail: brand_Id }));
+                    console.log("ID brand:", brand_Id);
 
                 }
             }
@@ -1021,7 +897,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const editBtn = document.getElementById("editBtn-brand");
     if (editBtn) {
         editBtn.addEventListener("click", function () {
-            fetch(`${url}/techinfo`)
+            fetch(`${url}/techinfo/search?id=${technologyNameId}&lang=${langSelected}`)
                 .then(response => response.json())
                 .then(data => {
                     if (Array.isArray(data)) {
@@ -1038,7 +914,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 });
 const brandId = localStorage.getItem("brandId");
-console.log("ID brand:", brandId);
 //Get Id
 document.addEventListener("brandIDUpdated", (event) => {
     brand_Id = event.detail;
@@ -1086,7 +961,7 @@ async function submitFormEditBrand() {
 var keyCTABanner_Id = null
 //Get infomartion
 document.addEventListener("DOMContentLoaded", function () {
-    fetch(`${url}/techinfo`)
+    fetch(`${url}/techinfo/search?id=${technologyNameId}&lang=${langSelected}`)
         .then(response => response.json())
         .then(data => {
             if (Array.isArray(data)) {
@@ -1100,6 +975,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     localStorage.setItem("keyCTABanner", found.id);
                     keyCTABanner_Id = found.id;
                     document.dispatchEvent(new CustomEvent("CtaBannerIDUpdated", { detail: keyCTABanner_Id }));
+                    console.log("ID CTA Banner:", keyCTABanner_Id);
 
                 }
             }
@@ -1109,7 +985,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const editBtn = document.getElementById("editBtn-cta");
     if (editBtn) {
         editBtn.addEventListener("click", function () {
-            fetch(`${url}/techinfo`)
+            fetch(`${url}/techinfo/search?id=${technologyNameId}&lang=${langSelected}`)
                 .then(response => response.json())
                 .then(data => {
                     if (Array.isArray(data)) {
@@ -1129,7 +1005,6 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 const keyCTABanner = localStorage.getItem("keyCTABanner");
-console.log("ID CTA Banner:", keyCTABanner);
 
 //Get Id
 document.addEventListener("CtaBannerIDUpdated", (event) => {
@@ -1183,7 +1058,6 @@ document.addEventListener("DOMContentLoaded", function () {
     fetch(`${url}/techrelatenew`)
         .then(response => response.json())
         .then(data => {
-            console.log(data)
             const tableBody = document.getElementById("media-list");
             tableBody.innerHTML = "";
             const filteredData = data.filter(item => item.techListing.id === technologyNameId);
@@ -1225,7 +1099,7 @@ function deleteMedia(id) {
 
 //Get infomartion
 document.addEventListener("DOMContentLoaded", function () {
-    fetch(`${url}/techinfo`)
+    fetch(`${url}/techinfo/search?id=${technologyNameId}&lang=${langSelected}`)
         .then(response => response.json())
         .then(data => {
             if (Array.isArray(data)) {
@@ -1236,6 +1110,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     localStorage.setItem("newsId", found.id);
                     news_Id = found.id;
                     document.dispatchEvent(new CustomEvent("newsIDUpdated", { detail: news_Id }));
+                    console.log("ID Relatenew:", news_Id);
 
                 }
             }
@@ -1245,7 +1120,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const editBtn = document.getElementById("editBtn-relatednew");
     if (editBtn) {
         editBtn.addEventListener("click", function () {
-            fetch(`${url}/techinfo`)
+            fetch(`${url}/techinfo/search?id=${technologyNameId}&lang=${langSelected}`)
                 .then(response => response.json())
                 .then(data => {
                     if (Array.isArray(data)) {
@@ -1263,7 +1138,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 });
 const newsId = localStorage.getItem("newsId");
-console.log("ID Relatenew:", newsId);
 
 //Get Id
 document.addEventListener("newsIDUpdated", (event) => {
