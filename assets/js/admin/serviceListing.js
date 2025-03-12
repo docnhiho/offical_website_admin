@@ -22,110 +22,6 @@ var langSelected = $('#pageSetting').data('lang');
         this.ajaxUtil = new ajaxCaller();
         this.timeUtil = new timeUtil();
 
-        this.loadStatistic = function () {
-            this.ajaxUtil.reset()
-                .setUrl('AdminDashboardAPI/statistic')
-                .setMethod('get')
-                .setError(function () {
-                    addDialog('An error has occurred!', 'Please try again later.');
-                })
-                .setSuccess(function (rawResult) {
-                    result = JSON.parse(rawResult);
-                    self.onLoadStatistic(result);
-                })
-                .ajaxCall();
-        };
-
-        this.onLoadStatistic = function (result) {
-            if (result.status == 'OK') {
-                this.selector.statisticTotalAccess.text(result.data.total_access);
-                this.selector.statisticTotalUser.text(result.data.total_user);
-                this.selector.statisticTotalContact.text(result.data.total_contact);
-            }
-        };
-
-        this.loadNewUser = function () {
-            this.ajaxUtil.reset()
-                .setUrl('AdminDashboardAPI/newUser')
-                .setMethod('get')
-                .setError(function () {
-                    addDialog('An error has occurred!', 'Please try again later.');
-                })
-                .setSuccess(function (rawResult) {
-                    result = JSON.parse(rawResult);
-                    self.onLoadNewUser(result);
-                })
-                .ajaxCall();
-        };
-
-        this.onLoadNewUser = function (result) {
-            if (result.status == 'NG') {
-                this.selector.listNewUser.text(result.msg);
-            } else if (result.data.length == 0) {
-                this.selector.listNewUser.text('Empty list');
-            } else {
-                this.selector.listNewUser.html("");
-                result.data.forEach(function (item, idx) {
-                    var timeCreateInfo = '--';
-                    var dateCreateInfo = '--';
-
-                    if (item.m_time_create != null) {
-                        var timeCreate = self.timeUtil.toLocal(item.m_time_create * 1000);
-                        dateCreateInfo = self.timeUtil.getInfoFromDate(timeCreate).dateString;
-                    }
-                    var str = self.templateUtil.render(self.templates.newUserItem, {
-                        'avatar': item.r_avatar.small,
-                        'name': item.m_name,
-                        'register-date': dateCreateInfo
-                    });
-                    self.selector.listNewUser.append(str);
-                });
-                this.selector.listNewUser.find('img.lazyload').lazyLoadImages();
-            }
-        };
-
-        this.loadOnlineUser = function () {
-            this.ajaxUtil.reset()
-                .setUrl('AdminDashboardAPI/onlineUser')
-                .setMethod('get')
-                .setError(function () {
-                    addDialog('An error has occurred!', 'Please try again later.');
-                })
-                .setSuccess(function (rawResult) {
-                    result = JSON.parse(rawResult);
-                    self.onLoadOnlineUser(result);
-                })
-                .ajaxCall();
-        };
-
-        this.onLoadOnlineUser = function (result) {
-            if (result.status == 'NG') {
-                this.selector.listOnlineUser.text(result.msg);
-            } else if (result.data.length == 0) {
-                this.selector.listOnlineUser.text('Empty list');
-            } else {
-                this.selector.listOnlineUser.html("");
-                result.data.forEach(function (item, idx) {
-                    var timeOnlineInfo = '--';
-                    if (item.m_time_online != null) {
-                        var timeOnline = self.timeUtil.toLocal(item.m_time_online * 1000);
-                        timeOnlineInfo = self.timeUtil.getInfoFromDate(timeOnline).timeago;
-                    }
-                    var str = self.templateUtil.render(self.templates.onlineUserItem, {
-                        'avatar': item.r_avatar.small,
-                        'name': item.m_name,
-                        'online-time': timeOnlineInfo
-                    });
-                    self.selector.listOnlineUser.append(str);
-                });
-                this.selector.listOnlineUser.find('img.lazyload').lazyLoadImages();
-            }
-        };
-
-
-        this.loadStatistic();
-        this.loadNewUser();
-        this.loadOnlineUser();
 
         // Events
 
@@ -189,6 +85,7 @@ document.addEventListener("DOMContentLoaded", function () {
                          data-name ="${tech.name}" 
                          data-id=${tech.id}
                          data-serviceCategory="${tech.serviceCategory.name}"
+                         data-serviceCategoryId="${tech.serviceCategory.id}"
                          onclick="saveServiceName(event)">
                             ${tech.name}
                          </a>
@@ -271,30 +168,6 @@ async function submitForm() {
         formData.append("thumbnail", fileInput.files[0]);
     }
 
-    // try {
-    //     const response = await fetch(`${url}/servicelisting`, {
-    //         method: 'POST',
-    //         body: formData
-    //     });
-
-    //     if (response.ok) {
-    //         alert('Service listing saved successfully!');
-    //         location.reload();
-    //     } else {
-    //         let errorData;
-    //         try {
-    //             errorData = await response.json();
-    //             console.error('Error data:', errorData);
-    //             alert(`Failed to save. Server error: ${response.status} - ${errorData.message || response.statusText}`);
-    //         } catch (err) {
-    //             alert(`Failed to save. Server returned: ${response.status} - ${response.statusText}`);
-    //         }
-    //     }
-    // } catch (error) {
-    //     console.error('Error:', error);
-    //     alert('There was an error with the request.');
-    // }
-
     try {
         // servicelisting
         const response = await fetch(`${url}/servicelisting`, {
@@ -369,10 +242,14 @@ function saveServiceName(event) {
     const serviceName = event.target.getAttribute("data-name");
     const serviceID = event.target.getAttribute("data-id");
     const serviceCategory = event.target.getAttribute("data-serviceCategory");
+    const serviceCategoryId = event.target.getAttribute("data-serviceCategoryId");
+
 
     localStorage.setItem("selectedService", serviceName);
     localStorage.setItem("selectedServiceId", serviceID);
     localStorage.setItem("selectedServiceCategory", serviceCategory);
+    localStorage.setItem("selectedServiceCategoryId", serviceCategoryId);
+
 
 
     window.location.href = "admin/service";

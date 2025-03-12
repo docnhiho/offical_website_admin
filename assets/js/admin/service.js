@@ -22,112 +22,6 @@ let langSelected = $('#pageSetting').data('lang');
         this.ajaxUtil = new ajaxCaller();
         this.timeUtil = new timeUtil();
 
-        this.loadStatistic = function () {
-            this.ajaxUtil.reset()
-                .setUrl('AdminDashboardAPI/statistic')
-                .setMethod('get')
-                .setError(function () {
-                    addDialog('An error has occurred!', 'Please try again later.');
-                })
-                .setSuccess(function (rawResult) {
-                    result = JSON.parse(rawResult);
-                    self.onLoadStatistic(result);
-                })
-                .ajaxCall();
-        };
-
-        this.onLoadStatistic = function (result) {
-            if (result.status == 'OK') {
-                this.selector.statisticTotalAccess.text(result.data.total_access);
-                this.selector.statisticTotalUser.text(result.data.total_user);
-                this.selector.statisticTotalContact.text(result.data.total_contact);
-            }
-        };
-
-        this.loadNewUser = function () {
-            this.ajaxUtil.reset()
-                .setUrl('AdminDashboardAPI/newUser')
-                .setMethod('get')
-                .setError(function () {
-                    addDialog('An error has occurred!', 'Please try again later.');
-                })
-                .setSuccess(function (rawResult) {
-                    result = JSON.parse(rawResult);
-                    self.onLoadNewUser(result);
-                })
-                .ajaxCall();
-        };
-
-        this.onLoadNewUser = function (result) {
-            if (result.status == 'NG') {
-                this.selector.listNewUser.text(result.msg);
-            } else if (result.data.length == 0) {
-                this.selector.listNewUser.text('Empty list');
-            } else {
-                this.selector.listNewUser.html("");
-                result.data.forEach(function (item, idx) {
-                    var timeCreateInfo = '--';
-                    var dateCreateInfo = '--';
-
-                    if (item.m_time_create != null) {
-                        var timeCreate = self.timeUtil.toLocal(item.m_time_create * 1000);
-                        dateCreateInfo = self.timeUtil.getInfoFromDate(timeCreate).dateString;
-                    }
-                    var str = self.templateUtil.render(self.templates.newUserItem, {
-                        'avatar': item.r_avatar.small,
-                        'name': item.m_name,
-                        'register-date': dateCreateInfo
-                    });
-                    self.selector.listNewUser.append(str);
-                });
-                this.selector.listNewUser.find('img.lazyload').lazyLoadImages();
-            }
-        };
-
-        this.loadOnlineUser = function () {
-            this.ajaxUtil.reset()
-                .setUrl('AdminDashboardAPI/onlineUser')
-                .setMethod('get')
-                .setError(function () {
-                    addDialog('An error has occurred!', 'Please try again later.');
-                })
-                .setSuccess(function (rawResult) {
-                    result = JSON.parse(rawResult);
-                    self.onLoadOnlineUser(result);
-                })
-                .ajaxCall();
-        };
-
-        this.onLoadOnlineUser = function (result) {
-            if (result.status == 'NG') {
-                this.selector.listOnlineUser.text(result.msg);
-            } else if (result.data.length == 0) {
-                this.selector.listOnlineUser.text('Empty list');
-            } else {
-                this.selector.listOnlineUser.html("");
-                result.data.forEach(function (item, idx) {
-                    var timeOnlineInfo = '--';
-                    if (item.m_time_online != null) {
-                        var timeOnline = self.timeUtil.toLocal(item.m_time_online * 1000);
-                        timeOnlineInfo = self.timeUtil.getInfoFromDate(timeOnline).timeago;
-                    }
-                    var str = self.templateUtil.render(self.templates.onlineUserItem, {
-                        'avatar': item.r_avatar.small,
-                        'name': item.m_name,
-                        'online-time': timeOnlineInfo
-                    });
-                    self.selector.listOnlineUser.append(str);
-                });
-                this.selector.listOnlineUser.find('img.lazyload').lazyLoadImages();
-            }
-        };
-
-
-        this.loadStatistic();
-        this.loadNewUser();
-        this.loadOnlineUser();
-
-
 
         /////////////////////////////////////////////
         // Events
@@ -388,6 +282,11 @@ var seo_id = 4;
 const serviceName = localStorage.getItem("selectedService");
 const serviceNameId = Number(localStorage.getItem("selectedServiceId"));
 const serviceCategory = localStorage.getItem("selectedServiceCategory");
+const serviceCategoryId = Number(localStorage.getItem("selectedServiceCategoryId"));
+
+console.log("id category: ", serviceCategoryId)
+console.log("id service: ", serviceNameId)
+
 
 if (serviceName) {
     document.getElementById("service-title-name1").textContent = serviceName;
@@ -565,6 +464,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 localStorage.setItem("dropdownmenuId", service.id);
                 dropdownmenu_Id = service.id;
                 document.dispatchEvent(new CustomEvent("dropdownIDUpdated", { detail: dropdownmenu_Id }));
+                console.log("ID dropdown menu SERVICE:", serviceNameId);
 
 
             } else {
@@ -595,7 +495,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 });
 const dropdownmenuId = localStorage.getItem("dropdownmenuId");
-console.log("ID dropdown menu SERVICE:", dropdownmenuId);
+// console.log("ID dropdown menu SERVICE:", dropdownmenuId);
 
 //Get Id
 document.addEventListener("dropdownIDUpdated", (event) => {
@@ -647,7 +547,7 @@ async function submitFormEditDropdown() {
 var introduction_Id = null;
 //Get infomartion
 document.addEventListener("DOMContentLoaded", function () {
-    fetch(`${url}/serviceinfo`)
+    fetch(`${url}/serviceinfo/search/${serviceNameId}`)
         .then(response => response.json())
         .then(data => {
             if (Array.isArray(data)) {
@@ -660,6 +560,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     localStorage.seCtaID = found.id;
                     introduction_Id = found.id
                     document.dispatchEvent(new CustomEvent("introductionIDUpdated", { detail: introduction_Id }));
+                    console.log("ID introduction SERIVCE:", introduction_Id);
 
                 }
             }
@@ -669,7 +570,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const editBtn = document.getElementById("editBtn-introduction");
     if (editBtn) {
         editBtn.addEventListener("click", function () {
-            fetch(`${url}/serviceinfo`)
+            fetch(`${url}/serviceinfo/search/${serviceNameId}`)
                 .then(response => response.json())
                 .then(data => {
                     if (Array.isArray(data)) {
@@ -688,7 +589,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 });
 const introductionId = localStorage.getItem("introductionId");
-console.log("ID introduction SERIVCE:", introductionId);
 //Get Id
 document.addEventListener("introductionIDUpdated", (event) => {
     introduction_Id = event.detail;
@@ -823,7 +723,7 @@ async function submitFormIntroduction() {
 var documentBanner_Id = null;
 //Get infomartion
 document.addEventListener("DOMContentLoaded", function () {
-    fetch(`${url}/serviceinfo`)
+    fetch(`${url}/serviceinfo/search/${serviceNameId}`)
         .then(response => response.json())
         .then(data => {
             if (Array.isArray(data)) {
@@ -837,6 +737,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     localStorage.setItem("documentBannerId", found.id);
                     documentBanner_Id = found.id;
                     document.dispatchEvent(new CustomEvent("documentIDUpdated", { detail: documentBanner_Id }));
+                    console.log("ID document banner SERVICE:", documentBanner_Id);
 
                 }
             }
@@ -846,7 +747,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const editBtn = document.getElementById("editBtn-document");
     if (editBtn) { 
         editBtn.addEventListener("click", function () {
-            fetch(`${url}/serviceinfo`)
+            fetch(`${url}/serviceinfo/search/${serviceNameId}`)
             .then(response => response.json())
                 .then(data => {
                     if (Array.isArray(data)) {
@@ -865,7 +766,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 });
 const documentBannerId = localStorage.getItem("documentBannerId");
-console.log("ID document banner SERVICE:", documentBannerId);
+// console.log("ID document banner SERVICE:", documentBannerId);
 //Get Id
 document.addEventListener("documentIDUpdated", (event) => {
     documentBanner_Id = event.detail;
@@ -993,7 +894,7 @@ async function submitFormAttachement() {
 var key_Id = null;
 //Get infomartion
 document.addEventListener("DOMContentLoaded", function () {
-    fetch(`${url}/serviceinfo`)
+    fetch(`${url}/serviceinfo/search/${serviceNameId}`)
         .then(response => response.json())
         .then(data => {
             if (Array.isArray(data)) {
@@ -1004,7 +905,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     localStorage.setItem("keyId", found.id);
                     key_Id = found.id;
                     document.dispatchEvent(new CustomEvent("keyIDUpdated", { detail: key_Id }));
-
+                    console.log("ID key feature SERVICE :", key_Id);
                 }
             }
         })
@@ -1013,7 +914,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const editBtn = document.getElementById("editBtn-key");
     if (editBtn) { 
         editBtn.addEventListener("click", function () {
-            fetch(`${url}/serviceinfo`)
+            fetch(`${url}/serviceinfo/search/${serviceNameId}`)
             .then(response => response.json())
                 .then(data => {
                     if (Array.isArray(data)) {
@@ -1031,7 +932,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 });
 const keyId = localStorage.getItem("keyId");
-console.log("ID key feature SERVICE :", keyId);
+// console.log("ID key feature SERVICE :", keyId);
 //Get Id
 document.addEventListener("keyIDUpdated", (event) => {
     key_Id = event.detail;
@@ -1207,7 +1108,7 @@ function deleteBrand(id) {
 
 //Get infomartion
 document.addEventListener("DOMContentLoaded", function () {
-    fetch(`${url}/serviceinfo`)
+    fetch(`${url}/serviceinfo/search/${serviceNameId}`)
         .then(response => response.json())
         .then(data => {
             if (Array.isArray(data)) {
@@ -1218,6 +1119,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     localStorage.setItem("brandId", found.id);
                     brand_Id = found.id;
                     document.dispatchEvent(new CustomEvent("brandIDUpdated", { detail: brand_Id }));
+                    console.log("ID brand SERVICE:", brand_Id);
 
                 }
             }
@@ -1227,7 +1129,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const editBtn = document.getElementById("editBtn-brand");
     if (editBtn) { 
         editBtn.addEventListener("click", function () {
-            fetch(`${url}/serviceinfo`)
+            fetch(`${url}/serviceinfo/search/${serviceNameId}`)
             .then(response => response.json())
                 .then(data => {
                     if (Array.isArray(data)) {
@@ -1246,7 +1148,7 @@ document.addEventListener("DOMContentLoaded", function () {
         
 });
 const brandId = localStorage.getItem("brandId");
-console.log("ID brand SERVICE:", brandId);
+// console.log("ID brand SERVICE:", brandId);
 //Get Id
 document.addEventListener("brandIDUpdated", (event) => {
     brand_Id = event.detail;
@@ -1294,7 +1196,7 @@ async function submitFormEditBrand() {
 var CTABanner_Id = null;
 //Get infomartion
 document.addEventListener("DOMContentLoaded", function () {
-    fetch(`${url}/serviceinfo`)
+    fetch(`${url}/serviceinfo/search/${serviceNameId}`)
         .then(response => response.json())
         .then(data => {
             if (Array.isArray(data)) {
@@ -1308,6 +1210,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                     CTABanner_Id = found.id;
                     document.dispatchEvent(new CustomEvent("CtaIDUpdated", { detail: CTABanner_Id }));
+                    console.log("ID CTA Banner SERVICE:", CTABanner_Id);
 
                 }
             }
@@ -1317,7 +1220,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const editBtn = document.getElementById("editBtn-ctaBanner");
     if (editBtn) { 
         editBtn.addEventListener("click", function () {
-            fetch(`${url}/serviceinfo`)
+            fetch(`${url}/serviceinfo/search/${serviceNameId}`)
             .then(response => response.json())
                 .then(data => {
                     if (Array.isArray(data)) {
@@ -1336,7 +1239,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 });
 const keyCTABanner = localStorage.getItem("keyCTABanner");
-console.log("ID CTA Banner SERVICE:", keyCTABanner);
+// console.log("ID CTA Banner SERVICE:", keyCTABanner);
 //Get Id
 document.addEventListener("CtaIDUpdated", (event) => {
     CTABanner_Id = event.detail;
@@ -1430,7 +1333,7 @@ function deleteMedia(id) {
 }
 //Get infomartion
 document.addEventListener("DOMContentLoaded", function () {
-    fetch(`${url}/serviceinfo`)
+    fetch(`${url}/serviceinfo/search/${serviceNameId}`)
         .then(response => response.json())
         .then(data => {
             if (Array.isArray(data)) {
@@ -1441,6 +1344,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     localStorage.setItem("newsId", found.id);
                     news_Id = found.id;
                     document.dispatchEvent(new CustomEvent("newsIDUpdated", { detail: news_Id }));
+                    console.log("ID Relatenew SERVICE:", news_Id);
 
                 }
             }
@@ -1450,7 +1354,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const editBtn = document.getElementById("editBtn-news");
     if (editBtn) { 
         editBtn.addEventListener("click", function () {
-            fetch(`${url}/serviceinfo`)
+            fetch(`${url}/serviceinfo/search/${serviceNameId}`)
             .then(response => response.json())
                 .then(data => {
                     if (Array.isArray(data)) {
@@ -1468,7 +1372,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 });
 const newsId = localStorage.getItem("newsId");
-console.log("ID Relatenew SERVICE:", newsId);
+// console.log("ID Relatenew SERVICE:", newsId);
 //Get Id
 document.addEventListener("newsIDUpdated", (event) => {
     news_Id = event.detail;
