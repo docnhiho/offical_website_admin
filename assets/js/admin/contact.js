@@ -37,6 +37,12 @@ var langSelected = $('#pageSetting').data('lang');
         //ADD CONTACT
         $('.admin-contact-add-content-button').on("click", function () {
             let rendered = temp.render("add-new-contact", "");
+            addDialog("ADD CONTACT", rendered);
+        })
+
+        //EDIT CONTACT
+        $('.admin-contact-edit-content-button').on("click", function () {
+            let rendered = temp.render("edit-new-contact", "");
             addDialog("EDIT CONTACT", rendered);
         })
 
@@ -84,7 +90,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const addBtn = document.getElementById("add-btn-seo");
     const saveBtn = document.getElementById("save-seo");
 
-    
+
     // Call API when press "Update SEO"
     addBtn.addEventListener("click", function () {
         fetch(`${url}/ceosetting/${seo_id}`)
@@ -103,6 +109,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 //////////////// GET API ///////////////////////
+var sectionId = null;
 //Get infomartion
 var page_Id = 7
 document.addEventListener("DOMContentLoaded", function () {
@@ -115,10 +122,55 @@ document.addEventListener("DOMContentLoaded", function () {
                     document.querySelector(".headline .contact").textContent = found.headLine || "N/A";
                     document.querySelector(".sub .contact").textContent = found.subHeadline || "N/A";
                     // document.querySelector(".content-info-description .technology").textContent = found.description || "N/A";
+                    sectionId = found.id;
+                    document.dispatchEvent(new CustomEvent("IDUpdated", { detail: sectionId }));        
+                    console.log("id: ", sectionId)
                 }
             }
         })
-    });
+});
+//Get Id
+document.addEventListener("IDUpdated", (event) => {
+    sectionId = event.detail;
+});
+
+//Edit information
+async function submitFormEditContact() {
+    console.log("id in form : ", sectionId)
+
+    const headline = document.getElementById('headlineEditLivi').value.trim() || '';
+    const subheadline = document.getElementById('subheadlineEditLivi').value.trim();
+
+    const formData = new FormData();
+    formData.append("headline", headline);
+    formData.append("subheadline", subheadline);
+    // if (icon_display.files.length > 0) {
+    //     formData.append("icon_display", icon_display.files[0]); 
+    // }
+    try {
+        const response = await fetch(`${url}/section/${sectionId}`, {
+            method: 'PUT',
+            body: formData
+        });
+
+        if (response.ok) {
+            alert('Information saved successfully!');
+            location.reload();
+        } else {
+            let errorData;
+            try {
+                errorData = await response.json();
+                console.error('Error data:', errorData);
+                alert(`Failed to save. Server error: ${response.status} - ${errorData.message || response.statusText}`);
+            } catch (err) {
+                alert(`Failed to save. Server returned: ${response.status} - ${response.statusText}`);
+            }
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        alert('There was an error with the request.');
+    }
+}
 
 //Get table
 document.addEventListener("DOMContentLoaded", function () {
