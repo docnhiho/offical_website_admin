@@ -688,7 +688,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 .then(response => response.json())
                 .then(data => {
                     if (Array.isArray(data)) {
-                        const found = data.find(item => item.techListing?.id === technologyNameId && item.name === "Introduction");
+                        const found = data.find(item => item.techListing?.id === technologyNameId && item.name === "Key");
                         if (found) {
                             // get data in form when press button
                             document.getElementById("headlineKeyEdit").value = found.headline || "";

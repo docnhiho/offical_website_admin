@@ -154,38 +154,41 @@ var langSelected = $('#pageSetting').data('lang');
                     let rendered = temp.render("add-suggBlog", "");
                     addDialog("ADD INFOMARTION", rendered);
                     let container = $(".form-container");
-
+  
                     $.each(result, function (idx, item) {
-                        let imageSrc = base64ToImgTag(item?.image);
+                        if (item?.mediaType?.type === "Blog") {
+                            let imageSrc = base64ToImgTag(item?.image);
 
-                        let brandHtml = `
-                            <div class="option-list">
-                                <div class="option-image">
-                                    <img src="${imageSrc}" alt="">
+                            let brandHtml = `
+                                <div class="option-list">
+                                    <div class="option-image">
+                                        <img src="${imageSrc}" alt="">
+                                    </div>
+                                    <div class="option-item">
+                                        <p class="client-name">${item?.title}</p>
+                                        <span class="clients-type">${item.mediaType?.name}</span>
+                                    </div>
+                                    <div class="option-checkbox">
+                                        <input type="checkbox" data-id="${item?.id}">
+                                    </div>
                                 </div>
-                                <div class="option-item">
-                                    <p class="client-name">${item?.title}</p>
-                                    <span class="clients-type">${item.mediaType?.name}</span>
-                                </div>
-                                <div class="option-checkbox">
-                                    <input type="checkbox" data-id="${item?.id}">
-                                </div>
-                            </div>
-                                       
-
-                        `;
-                        container.append(brandHtml);
-
-                        $(".option-checkbox input").on("change", function () {
-                            let technologyId = $(this).data("id");
-
-                            if ($(this).is(":checked")) {
-                                if (!$(this).data("submitted")) {
-                                    $(this).data("submitted", true);
-                                    editSuggBlog(technologyId, $(this));
+                                           
+    
+                            `;
+                            container.append(brandHtml);
+    
+                            $(".option-checkbox input").on("change", function () {
+                                let technologyId = $(this).data("id");
+    
+                                if ($(this).is(":checked")) {
+                                    if (!$(this).data("submitted")) {
+                                        $(this).data("submitted", true);
+                                        editSuggBlog(technologyId, $(this));
+                                    }
                                 }
-                            }
-                        });
+                            });
+                        }
+
                     });
                 })
                 .ajaxCall();
@@ -228,36 +231,38 @@ var langSelected = $('#pageSetting').data('lang');
                     let container = $(".form-container");
 
                     $.each(result, function (idx, item) {
-                        let imageSrc = base64ToImgTag(item?.image);
+                        if (item?.mediaType?.type === "Video") {
+                            let imageSrc = base64ToImgTag(item?.image);
 
-                        let brandHtml = `
-                            <div class="option-list">
-                                <div class="option-image">
-                                    <img src="${imageSrc}" alt="">
+                            let brandHtml = `
+                                <div class="option-list">
+                                    <div class="option-image">
+                                        <img src="${imageSrc}" alt="">
+                                    </div>
+                                    <div class="option-item">
+                                        <p class="client-name">${item?.title}</p>
+                                        <span class="clients-type">${item.mediaType?.name}</span>
+                                    </div>
+                                    <div class="option-checkbox">
+                                        <input type="checkbox" data-id="${item?.id}">
+                                    </div>
                                 </div>
-                                <div class="option-item">
-                                    <p class="client-name">${item?.title}</p>
-                                    <span class="clients-type">${item.mediaType?.name}</span>
-                                </div>
-                                <div class="option-checkbox">
-                                    <input type="checkbox" data-id="${item?.id}">
-                                </div>
-                            </div>
-                                       
-
-                        `;
-                        container.append(brandHtml);
-
-                        $(".option-checkbox input").on("change", function () {
-                            let technologyId = $(this).data("id");
-
-                            if ($(this).is(":checked")) {
-                                if (!$(this).data("submitted")) {
-                                    $(this).data("submitted", true);
-                                    editSuggVideo(technologyId, $(this));
+                                           
+    
+                            `;
+                            container.append(brandHtml);
+    
+                            $(".option-checkbox input").on("change", function () {
+                                let technologyId = $(this).data("id");
+    
+                                if ($(this).is(":checked")) {
+                                    if (!$(this).data("submitted")) {
+                                        $(this).data("submitted", true);
+                                        editSuggVideo(technologyId, $(this));
+                                    }
                                 }
-                            }
-                        });
+                            });
+                        }
                     });
                 })
                 .ajaxCall();
@@ -502,7 +507,7 @@ document.addEventListener("DOMContentLoaded", function () {
         .then(data => {
             const tableBody = document.getElementById("suggVideo-list");
             tableBody.innerHTML = "";
-            const filteredData = data.filter(tech => tech.suggVideo === true);
+            const filteredData = data.filter(tech => tech.suggVideo === true) ;
 
             filteredData.forEach((tech, index) => {
                 const suggBlog = tech.suggBlog ? `<span class="suggestSection sugg-blog">Sugg blog</span>` : "";
