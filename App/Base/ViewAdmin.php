@@ -98,6 +98,11 @@ abstract class ViewAdmin extends View
                 'quyen' => 2,
                 'link'  => 'admin/dashboard'
             ],
+            'ctaForm' => [
+                'label' => "<i class='far fa-home'></i><span class='margin-left submenu-item-title title-active'> Cta Form</span>",
+                'quyen' => 2,
+                'link'  => 'admin/ctaForm'
+            ],
             // 'homepage' => [
             //     'label' => "<i class='fa fa-line-chart'></i><span class='margin-left submenu-item-title title-active'> Homepage</span>",
             //     'quyen' => 2,

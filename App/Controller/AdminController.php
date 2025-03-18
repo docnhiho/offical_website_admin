@@ -21,6 +21,13 @@ class AdminController extends \App\Base\Controller {
         $this->view($view);
     }
 
+    public function ctaForm() {
+        $this->checkRole(UserModel::VALUE_ROLE__ASSISTANT);
+        
+        $view = new \App\View\Admin\CtaForm();
+        $this->view($view);
+    }
+
     public function technology() {
         $this->checkRole(UserModel::VALUE_ROLE__ASSISTANT);
         
