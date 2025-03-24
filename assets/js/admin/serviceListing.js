@@ -1,4 +1,4 @@
-var url = "http://localhost:8080";
+var url = CONFIG.apiUrl;
 var langSelected = $('#pageSetting').data('lang');
 (function ($) {
     var dashboard = function () {

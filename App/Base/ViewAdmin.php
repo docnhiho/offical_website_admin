@@ -337,5 +337,7 @@ abstract class ViewAdmin extends View
         $this->metaData->addJS(MetaData::ASSET_FOLDER . "js/common.js");
         $this->metaData->addJS(MetaData::ASSET_FOLDER . "js/mustache.js");
         $this->metaData->addJS(MetaData::ASSET_FOLDER . 'js/admin/common.js');
+        $this->metaData->addJS(MetaData::ASSET_FOLDER . 'js/config.js');
+
     }
 }

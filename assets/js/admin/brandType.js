@@ -1,3 +1,5 @@
+var url = CONFIG.apiUrl;
+
 (function ($) {
     var dashboard = function () {
         var self = this;
@@ -136,7 +138,6 @@
         new dashboard();
     });
 })($);
-var url = "http://localhost:8080";
 
 //Get data table
 document.addEventListener("DOMContentLoaded", function () {
